@@ -1,0 +1,13 @@
+node_modules
+.next
+next-env.d.ts
+package-lock.json
+drizzle/meta
+docs/research
+# Evidencias históricas de B00: conservar su formato.
+docs/B00_REPORT.md
+docs/DATA_SOURCES.md
+playwright-report
+test-results
+coverage
+.impeccable

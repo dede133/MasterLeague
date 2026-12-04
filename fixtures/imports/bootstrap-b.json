@@ -1,0 +1,899 @@
+{
+  "version": 1,
+  "organization": {
+    "slug": "demo-b",
+    "targetId": "85d696b7-b962-4ab5-a9f8-34f49dd4befe",
+    "data": {
+      "name": "Organización B · sintética",
+      "timezone": "Europe/Madrid",
+      "locale": "es",
+      "dataKind": "synthetic",
+      "branding": null
+    }
+  },
+  "source": {
+    "key": "synthetic-fixtures-v1",
+    "targetId": "a3b0cfd1-3971-4048-a007-9f7d2f89a00c",
+    "name": "Fixtures propios — NO OFICIALES",
+    "adapter": "local-synthetic-fixtures",
+    "adapterVersion": "1",
+    "uri": "fixture:src/db/fixtures.ts#v1",
+    "dataKind": "synthetic",
+    "permission": "synthetic"
+  },
+  "observedAt": "2099-01-01T00:00:00Z",
+  "records": [
+    {
+      "type": "season",
+      "externalId": "dea927fa-666c-4f05-a19b-6bfb5829450d",
+      "targetId": "dea927fa-666c-4f05-a19b-6bfb5829450d",
+      "locator": "fixtures/season/dea927fa-666c-4f05-a19b-6bfb5829450d",
+      "data": {
+        "slug": "b-2098",
+        "label": "2098–2099 · sintética",
+        "startsOn": null,
+        "endsOn": null
+      }
+    },
+    {
+      "type": "season",
+      "externalId": "f8a39592-8e35-44f4-a704-df4f1364ba4d",
+      "targetId": "f8a39592-8e35-44f4-a704-df4f1364ba4d",
+      "locator": "fixtures/season/f8a39592-8e35-44f4-a704-df4f1364ba4d",
+      "data": {
+        "slug": "b-2099",
+        "label": "2099–2100 · sintética",
+        "startsOn": null,
+        "endsOn": null
+      }
+    },
+    {
+      "type": "competition",
+      "externalId": "055b0306-4335-45b3-a461-498f5ef404c6",
+      "targetId": "055b0306-4335-45b3-a461-498f5ef404c6",
+      "locator": "fixtures/competition/055b0306-4335-45b3-a461-498f5ef404c6",
+      "data": {
+        "season": {
+          "externalId": "dea927fa-666c-4f05-a19b-6bfb5829450d"
+        },
+        "slug": "torneo-b",
+        "name": "Torneo B · sintético",
+        "winPoints": 2,
+        "drawPoints": 1,
+        "lossPoints": 0,
+        "tieBreakers": ["goalDifference", "goalsFor"]
+      }
+    },
+    {
+      "type": "competition",
+      "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f",
+      "targetId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f",
+      "locator": "fixtures/competition/7a73dff6-f5c1-40ed-a7de-53c273294f4f",
+      "data": {
+        "season": {
+          "externalId": "f8a39592-8e35-44f4-a704-df4f1364ba4d"
+        },
+        "slug": "liga-b",
+        "name": "Liga B · sintética",
+        "winPoints": 4,
+        "drawPoints": 2,
+        "lossPoints": 0,
+        "tieBreakers": ["wins", "goalDifference"]
+      }
+    },
+    {
+      "type": "stage",
+      "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d",
+      "targetId": "5ba93948-4baa-4bf7-a68b-58daedf0927d",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/stage/5ba93948-4baa-4bf7-a68b-58daedf0927d",
+      "data": {
+        "division": null,
+        "name": "Fase de grupos",
+        "order": 1,
+        "kind": "groups"
+      }
+    },
+    {
+      "type": "stage",
+      "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd",
+      "targetId": "33837764-a89d-4031-a91b-db3d6ec51fcd",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/stage/33837764-a89d-4031-a91b-db3d6ec51fcd",
+      "data": {
+        "division": null,
+        "name": "Eliminatorias",
+        "order": 2,
+        "kind": "knockout"
+      }
+    },
+    {
+      "type": "stage",
+      "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b",
+      "targetId": "975cd2ee-76cc-4414-a590-33cc8bdb658b",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/stage/975cd2ee-76cc-4414-a590-33cc8bdb658b",
+      "data": {
+        "division": null,
+        "name": "Liga de la segunda temporada",
+        "order": 1,
+        "kind": "round_robin"
+      }
+    },
+    {
+      "type": "group",
+      "externalId": "8bf640c5-a820-4d98-ae08-3b9ad1c305d9",
+      "targetId": "8bf640c5-a820-4d98-ae08-3b9ad1c305d9",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/group/8bf640c5-a820-4d98-ae08-3b9ad1c305d9",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "name": "Grupo Norte",
+        "order": 1
+      }
+    },
+    {
+      "type": "group",
+      "externalId": "386c7af0-2127-42e2-a627-1f0a4ed349e1",
+      "targetId": "386c7af0-2127-42e2-a627-1f0a4ed349e1",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/group/386c7af0-2127-42e2-a627-1f0a4ed349e1",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "name": "Grupo Sur",
+        "order": 2
+      }
+    },
+    {
+      "type": "team",
+      "externalId": "c18f1dd2-b058-431a-afec-f09e8e6ecd00",
+      "targetId": "c18f1dd2-b058-431a-afec-f09e8e6ecd00",
+      "locator": "fixtures/team/c18f1dd2-b058-431a-afec-f09e8e6ecd00",
+      "data": {
+        "slug": "b-team-1",
+        "name": "Brisa demo"
+      }
+    },
+    {
+      "type": "team",
+      "externalId": "93171792-b159-4778-a239-21b974955783",
+      "targetId": "93171792-b159-4778-a239-21b974955783",
+      "locator": "fixtures/team/93171792-b159-4778-a239-21b974955783",
+      "data": {
+        "slug": "b-team-2",
+        "name": "Marea demo"
+      }
+    },
+    {
+      "type": "team",
+      "externalId": "c3716c1f-b5a2-431f-adc0-57a22305801a",
+      "targetId": "c3716c1f-b5a2-431f-adc0-57a22305801a",
+      "locator": "fixtures/team/c3716c1f-b5a2-431f-adc0-57a22305801a",
+      "data": {
+        "slug": "b-team-3",
+        "name": "Duna demo"
+      }
+    },
+    {
+      "type": "team",
+      "externalId": "4adeb1f5-56d9-44c9-a05e-98b19c66b8d3",
+      "targetId": "4adeb1f5-56d9-44c9-a05e-98b19c66b8d3",
+      "locator": "fixtures/team/4adeb1f5-56d9-44c9-a05e-98b19c66b8d3",
+      "data": {
+        "slug": "b-team-4",
+        "name": "Faro demo"
+      }
+    },
+    {
+      "type": "facility",
+      "externalId": "0251854f-7ed4-4144-aa75-46796ddc09ac",
+      "targetId": "0251854f-7ed4-4144-aa75-46796ddc09ac",
+      "locator": "fixtures/facility/0251854f-7ed4-4144-aa75-46796ddc09ac",
+      "data": {
+        "name": "Instalación ficticia demo-b"
+      }
+    },
+    {
+      "type": "pitch",
+      "externalId": "814e190f-42a8-487d-a2d1-a411c86cdefa",
+      "targetId": "814e190f-42a8-487d-a2d1-a411c86cdefa",
+      "locator": "fixtures/pitch/814e190f-42a8-487d-a2d1-a411c86cdefa",
+      "data": {
+        "facility": {
+          "externalId": "0251854f-7ed4-4144-aa75-46796ddc09ac"
+        },
+        "name": "Campo demo"
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "1739e750-b129-4eed-a238-6f627d5cb6f4",
+      "targetId": "1739e750-b129-4eed-a238-6f627d5cb6f4",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/entry/1739e750-b129-4eed-a238-6f627d5cb6f4",
+      "data": {
+        "team": {
+          "externalId": "c18f1dd2-b058-431a-afec-f09e8e6ecd00"
+        }
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "80e7bbb4-3330-467d-a414-83ccd3d08051",
+      "targetId": "80e7bbb4-3330-467d-a414-83ccd3d08051",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/entry/80e7bbb4-3330-467d-a414-83ccd3d08051",
+      "data": {
+        "team": {
+          "externalId": "93171792-b159-4778-a239-21b974955783"
+        }
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "a9b417e5-18f3-42a2-a472-23e58dcac6fa",
+      "targetId": "a9b417e5-18f3-42a2-a472-23e58dcac6fa",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/entry/a9b417e5-18f3-42a2-a472-23e58dcac6fa",
+      "data": {
+        "team": {
+          "externalId": "c3716c1f-b5a2-431f-adc0-57a22305801a"
+        }
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "3bb92d6e-0fca-4991-ae58-d72c15536f1b",
+      "targetId": "3bb92d6e-0fca-4991-ae58-d72c15536f1b",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/entry/3bb92d6e-0fca-4991-ae58-d72c15536f1b",
+      "data": {
+        "team": {
+          "externalId": "4adeb1f5-56d9-44c9-a05e-98b19c66b8d3"
+        }
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "13ccd3bb-91ba-453b-ab89-6691edd45cb2",
+      "targetId": "13ccd3bb-91ba-453b-ab89-6691edd45cb2",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/entry/13ccd3bb-91ba-453b-ab89-6691edd45cb2",
+      "data": {
+        "team": {
+          "externalId": "c18f1dd2-b058-431a-afec-f09e8e6ecd00"
+        }
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "e8b315ac-012a-42d3-a0e7-ae13645a46e5",
+      "targetId": "e8b315ac-012a-42d3-a0e7-ae13645a46e5",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/entry/e8b315ac-012a-42d3-a0e7-ae13645a46e5",
+      "data": {
+        "team": {
+          "externalId": "93171792-b159-4778-a239-21b974955783"
+        }
+      }
+    },
+    {
+      "type": "entry",
+      "externalId": "74d8d24a-537c-4aa9-a335-f90b3e5c7f5a",
+      "targetId": "74d8d24a-537c-4aa9-a335-f90b3e5c7f5a",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/entry/74d8d24a-537c-4aa9-a335-f90b3e5c7f5a",
+      "data": {
+        "team": {
+          "externalId": "c3716c1f-b5a2-431f-adc0-57a22305801a"
+        }
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "1069ffb8-9949-43a3-a769-3d108d586062",
+      "targetId": "1069ffb8-9949-43a3-a769-3d108d586062",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/1069ffb8-9949-43a3-a769-3d108d586062",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "entry": {
+          "externalId": "1739e750-b129-4eed-a238-6f627d5cb6f4"
+        },
+        "group": {
+          "externalId": "8bf640c5-a820-4d98-ae08-3b9ad1c305d9"
+        }
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "99847338-1fa0-43ac-a8f7-4d61e2b86da0",
+      "targetId": "99847338-1fa0-43ac-a8f7-4d61e2b86da0",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/99847338-1fa0-43ac-a8f7-4d61e2b86da0",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "entry": {
+          "externalId": "80e7bbb4-3330-467d-a414-83ccd3d08051"
+        },
+        "group": {
+          "externalId": "8bf640c5-a820-4d98-ae08-3b9ad1c305d9"
+        }
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "d46b970f-de24-4cfa-ae42-a1498b32954b",
+      "targetId": "d46b970f-de24-4cfa-ae42-a1498b32954b",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/d46b970f-de24-4cfa-ae42-a1498b32954b",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "entry": {
+          "externalId": "a9b417e5-18f3-42a2-a472-23e58dcac6fa"
+        },
+        "group": {
+          "externalId": "386c7af0-2127-42e2-a627-1f0a4ed349e1"
+        }
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "29042601-1668-4264-aa28-47b25d2cacef",
+      "targetId": "29042601-1668-4264-aa28-47b25d2cacef",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/29042601-1668-4264-aa28-47b25d2cacef",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "entry": {
+          "externalId": "3bb92d6e-0fca-4991-ae58-d72c15536f1b"
+        },
+        "group": {
+          "externalId": "386c7af0-2127-42e2-a627-1f0a4ed349e1"
+        }
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "1a167f75-3596-45a5-a31e-e203e74770ff",
+      "targetId": "1a167f75-3596-45a5-a31e-e203e74770ff",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/1a167f75-3596-45a5-a31e-e203e74770ff",
+      "data": {
+        "stage": {
+          "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd"
+        },
+        "entry": {
+          "externalId": "1739e750-b129-4eed-a238-6f627d5cb6f4"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "2b651d27-983e-4af5-a437-30f0db8642d1",
+      "targetId": "2b651d27-983e-4af5-a437-30f0db8642d1",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/2b651d27-983e-4af5-a437-30f0db8642d1",
+      "data": {
+        "stage": {
+          "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd"
+        },
+        "entry": {
+          "externalId": "80e7bbb4-3330-467d-a414-83ccd3d08051"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "5d5b6998-7c1c-4fb2-aa1e-77226ffd49d3",
+      "targetId": "5d5b6998-7c1c-4fb2-aa1e-77226ffd49d3",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/5d5b6998-7c1c-4fb2-aa1e-77226ffd49d3",
+      "data": {
+        "stage": {
+          "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd"
+        },
+        "entry": {
+          "externalId": "a9b417e5-18f3-42a2-a472-23e58dcac6fa"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "d34ec015-7003-43eb-a035-3be8cf9d3bea",
+      "targetId": "d34ec015-7003-43eb-a035-3be8cf9d3bea",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/participant/d34ec015-7003-43eb-a035-3be8cf9d3bea",
+      "data": {
+        "stage": {
+          "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd"
+        },
+        "entry": {
+          "externalId": "3bb92d6e-0fca-4991-ae58-d72c15536f1b"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "163f81b9-5091-4602-af24-bed688bad714",
+      "targetId": "163f81b9-5091-4602-af24-bed688bad714",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/participant/163f81b9-5091-4602-af24-bed688bad714",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "entry": {
+          "externalId": "13ccd3bb-91ba-453b-ab89-6691edd45cb2"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "a1faf42b-d0f2-4f75-a2a0-f3048e4d9e66",
+      "targetId": "a1faf42b-d0f2-4f75-a2a0-f3048e4d9e66",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/participant/a1faf42b-d0f2-4f75-a2a0-f3048e4d9e66",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "entry": {
+          "externalId": "e8b315ac-012a-42d3-a0e7-ae13645a46e5"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "11ad9a17-3930-4841-a658-5ee55cb08cef",
+      "targetId": "11ad9a17-3930-4841-a658-5ee55cb08cef",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/participant/11ad9a17-3930-4841-a658-5ee55cb08cef",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "entry": {
+          "externalId": "74d8d24a-537c-4aa9-a335-f90b3e5c7f5a"
+        },
+        "group": null
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "216e73f4-4f95-40c3-a7a8-a3f20b330c38",
+      "targetId": "216e73f4-4f95-40c3-a7a8-a3f20b330c38",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/round/216e73f4-4f95-40c3-a7a8-a3f20b330c38",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "label": "Jornada 1",
+        "order": 1
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "d38c2f86-99c8-4448-af76-fbc12c9dacf2",
+      "targetId": "d38c2f86-99c8-4448-af76-fbc12c9dacf2",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/round/d38c2f86-99c8-4448-af76-fbc12c9dacf2",
+      "data": {
+        "stage": {
+          "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd"
+        },
+        "label": "Jornada 1",
+        "order": 1
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "f8675f4d-86be-4bd2-a3f5-643436f0b5a1",
+      "targetId": "f8675f4d-86be-4bd2-a3f5-643436f0b5a1",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/round/f8675f4d-86be-4bd2-a3f5-643436f0b5a1",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "label": "Jornada 1",
+        "order": 1
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "da421ff4-71cd-43ad-a310-a5c56a1d42e7",
+      "targetId": "da421ff4-71cd-43ad-a310-a5c56a1d42e7",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/round/da421ff4-71cd-43ad-a310-a5c56a1d42e7",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "label": "Jornada 2",
+        "order": 2
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "920e8ac5-72d3-4fcc-a274-4cacf9d5b253",
+      "targetId": "920e8ac5-72d3-4fcc-a274-4cacf9d5b253",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/round/920e8ac5-72d3-4fcc-a274-4cacf9d5b253",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "label": "Jornada 3",
+        "order": 3
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "f4be5110-56e6-4e5f-a2ae-1870d2422f73",
+      "targetId": "f4be5110-56e6-4e5f-a2ae-1870d2422f73",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/match/f4be5110-56e6-4e5f-a2ae-1870d2422f73",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "group": {
+          "externalId": "8bf640c5-a820-4d98-ae08-3b9ad1c305d9"
+        },
+        "round": {
+          "externalId": "216e73f4-4f95-40c3-a7a8-a3f20b330c38"
+        },
+        "home": {
+          "externalId": "1069ffb8-9949-43a3-a769-3d108d586062"
+        },
+        "away": {
+          "externalId": "99847338-1fa0-43ac-a8f7-4d61e2b86da0"
+        },
+        "homeSlot": null,
+        "awaySlot": null,
+        "scheduledDate": null,
+        "scheduledTime": null,
+        "timezone": "Europe/Madrid",
+        "dateRaw": null,
+        "pitch": null,
+        "status": "finished",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 0
+        }
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "6e072850-72a4-4abd-a6e5-aa137ff28d2f",
+      "targetId": "6e072850-72a4-4abd-a6e5-aa137ff28d2f",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/match/6e072850-72a4-4abd-a6e5-aa137ff28d2f",
+      "data": {
+        "stage": {
+          "externalId": "5ba93948-4baa-4bf7-a68b-58daedf0927d"
+        },
+        "group": {
+          "externalId": "386c7af0-2127-42e2-a627-1f0a4ed349e1"
+        },
+        "round": {
+          "externalId": "216e73f4-4f95-40c3-a7a8-a3f20b330c38"
+        },
+        "home": {
+          "externalId": "d46b970f-de24-4cfa-ae42-a1498b32954b"
+        },
+        "away": {
+          "externalId": "29042601-1668-4264-aa28-47b25d2cacef"
+        },
+        "homeSlot": null,
+        "awaySlot": null,
+        "scheduledDate": null,
+        "scheduledTime": null,
+        "timezone": "Europe/Madrid",
+        "dateRaw": null,
+        "pitch": null,
+        "status": "finished",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 2
+        }
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "fd5fa282-9cf1-4077-ab9e-1ce4bf5c4fb7",
+      "targetId": "fd5fa282-9cf1-4077-ab9e-1ce4bf5c4fb7",
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "locator": "fixtures/match/fd5fa282-9cf1-4077-ab9e-1ce4bf5c4fb7",
+      "data": {
+        "stage": {
+          "externalId": "33837764-a89d-4031-a91b-db3d6ec51fcd"
+        },
+        "group": null,
+        "round": {
+          "externalId": "d38c2f86-99c8-4448-af76-fbc12c9dacf2"
+        },
+        "home": null,
+        "away": null,
+        "homeSlot": "Plaza pendiente",
+        "awaySlot": "Plaza pendiente",
+        "scheduledDate": null,
+        "scheduledTime": null,
+        "timezone": "Europe/Madrid",
+        "dateRaw": null,
+        "pitch": null,
+        "status": "pending",
+        "result": null
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "6d91e4e7-637f-41c2-ac3a-c057ce3b335b",
+      "targetId": "6d91e4e7-637f-41c2-ac3a-c057ce3b335b",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/match/6d91e4e7-637f-41c2-ac3a-c057ce3b335b",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "group": null,
+        "round": {
+          "externalId": "f8675f4d-86be-4bd2-a3f5-643436f0b5a1"
+        },
+        "home": {
+          "externalId": "163f81b9-5091-4602-af24-bed688bad714"
+        },
+        "away": {
+          "externalId": "a1faf42b-d0f2-4f75-a2a0-f3048e4d9e66"
+        },
+        "homeSlot": null,
+        "awaySlot": null,
+        "scheduledDate": null,
+        "scheduledTime": null,
+        "timezone": "Europe/Madrid",
+        "dateRaw": null,
+        "pitch": null,
+        "status": "finished",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 2
+        }
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "2710555b-60fe-49d8-a4e9-0952ebb46344",
+      "targetId": "2710555b-60fe-49d8-a4e9-0952ebb46344",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/match/2710555b-60fe-49d8-a4e9-0952ebb46344",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "group": null,
+        "round": {
+          "externalId": "da421ff4-71cd-43ad-a310-a5c56a1d42e7"
+        },
+        "home": {
+          "externalId": "a1faf42b-d0f2-4f75-a2a0-f3048e4d9e66"
+        },
+        "away": {
+          "externalId": "11ad9a17-3930-4841-a658-5ee55cb08cef"
+        },
+        "homeSlot": null,
+        "awaySlot": null,
+        "scheduledDate": null,
+        "scheduledTime": null,
+        "timezone": "Europe/Madrid",
+        "dateRaw": null,
+        "pitch": null,
+        "status": "postponed",
+        "result": null
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "32818dcf-d691-4e17-af69-97c4f8336c1c",
+      "targetId": "32818dcf-d691-4e17-af69-97c4f8336c1c",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/match/32818dcf-d691-4e17-af69-97c4f8336c1c",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "group": null,
+        "round": {
+          "externalId": "920e8ac5-72d3-4fcc-a274-4cacf9d5b253"
+        },
+        "home": {
+          "externalId": "11ad9a17-3930-4841-a658-5ee55cb08cef"
+        },
+        "away": {
+          "externalId": "163f81b9-5091-4602-af24-bed688bad714"
+        },
+        "homeSlot": null,
+        "awaySlot": null,
+        "scheduledDate": null,
+        "scheduledTime": null,
+        "timezone": "Europe/Madrid",
+        "dateRaw": null,
+        "pitch": null,
+        "status": "cancelled",
+        "result": null
+      }
+    },
+    {
+      "type": "bye",
+      "externalId": "b0c12c92-e181-4878-aede-e15f1f904d1a",
+      "targetId": "b0c12c92-e181-4878-aede-e15f1f904d1a",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/bye/b0c12c92-e181-4878-aede-e15f1f904d1a",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "group": null,
+        "round": {
+          "externalId": "f8675f4d-86be-4bd2-a3f5-643436f0b5a1"
+        },
+        "participant": {
+          "externalId": "11ad9a17-3930-4841-a658-5ee55cb08cef"
+        }
+      }
+    },
+    {
+      "type": "bye",
+      "externalId": "6d5fe00b-2dbe-472a-aff8-d314d2a7b7df",
+      "targetId": "6d5fe00b-2dbe-472a-aff8-d314d2a7b7df",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/bye/6d5fe00b-2dbe-472a-aff8-d314d2a7b7df",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "group": null,
+        "round": {
+          "externalId": "da421ff4-71cd-43ad-a310-a5c56a1d42e7"
+        },
+        "participant": {
+          "externalId": "163f81b9-5091-4602-af24-bed688bad714"
+        }
+      }
+    },
+    {
+      "type": "bye",
+      "externalId": "93a8b4ad-7054-45ed-a225-812ce37eda34",
+      "targetId": "93a8b4ad-7054-45ed-a225-812ce37eda34",
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "locator": "fixtures/bye/93a8b4ad-7054-45ed-a225-812ce37eda34",
+      "data": {
+        "stage": {
+          "externalId": "975cd2ee-76cc-4414-a590-33cc8bdb658b"
+        },
+        "group": null,
+        "round": {
+          "externalId": "920e8ac5-72d3-4fcc-a274-4cacf9d5b253"
+        },
+        "participant": {
+          "externalId": "a1faf42b-d0f2-4f75-a2a0-f3048e4d9e66"
+        }
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "competition": {
+        "externalId": "055b0306-4335-45b3-a461-498f5ef404c6"
+      },
+      "name": "Alias Brisa demo",
+      "team": {
+        "externalId": "c18f1dd2-b058-431a-afec-f09e8e6ecd00"
+      },
+      "locator": "fixtures/aliases/055b0306-4335-45b3-a461-498f5ef404c6/c18f1dd2-b058-431a-afec-f09e8e6ecd00"
+    },
+    {
+      "competition": {
+        "externalId": "7a73dff6-f5c1-40ed-a7de-53c273294f4f"
+      },
+      "name": "Alias Brisa demo",
+      "team": {
+        "externalId": "c18f1dd2-b058-431a-afec-f09e8e6ecd00"
+      },
+      "locator": "fixtures/aliases/7a73dff6-f5c1-40ed-a7de-53c273294f4f/c18f1dd2-b058-431a-afec-f09e8e6ecd00"
+    }
+  ]
+}

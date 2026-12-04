@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "organization": {
+    "slug": "demo-a",
+    "data": {}
+  },
+  "source": {
+    "key": "synthetic-fixtures-v1",
+    "name": "Fixtures propios — NO OFICIALES",
+    "adapter": "local-synthetic-fixtures",
+    "adapterVersion": "1",
+    "uri": "fixture:src/db/fixtures.ts#v1",
+    "dataKind": "synthetic",
+    "permission": "synthetic"
+  },
+  "observedAt": "2099-01-02T00:00:00Z",
+  "records": [],
+  "aliases": [
+    {
+      "competition": {
+        "externalId": "7ae60478-51f2-4468-a7a7-e6974299e1e8"
+      },
+      "name": "Alias ambiguo",
+      "team": {
+        "externalId": "711dc5f1-a144-4a4b-a0e2-f2333118a975"
+      },
+      "locator": "alias/1"
+    },
+    {
+      "competition": {
+        "externalId": "7ae60478-51f2-4468-a7a7-e6974299e1e8"
+      },
+      "name": " ALIAS AMBIGUO ",
+      "team": {
+        "externalId": "f947309d-4aeb-45c6-aed2-aaa1d09ac91e"
+      },
+      "locator": "alias/2"
+    }
+  ]
+}

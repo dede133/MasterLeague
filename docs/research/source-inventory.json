@@ -1,0 +1,681 @@
+{
+  "observedOn": "2026-12-04",
+  "method": "Lectura acotada de HTML público; solo metadatos conservados. No se descargaron imágenes, PDFs ni el contenido de Sheets.",
+  "pages": [
+    {
+      "path": "/1a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/1a",
+      "links": [
+        "/",
+        "/2a",
+        "/3a",
+        "/calendari1a",
+        "/classificacio1a",
+        "/contacte2",
+        "/f7",
+        "/golejadors1",
+        "/home",
+        "/politicacookies",
+        "/resultats1a"
+      ],
+      "images": [
+        "/img/album/element_16_cat.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_calendar-01.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_scoreboard-01.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_trophy-01.jpg",
+        "http://estadiatletisme.cat/img/album/250_50d0_GOLEJADOR.jpg"
+      ],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/2a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/2a",
+      "links": [
+        "/",
+        "/1a",
+        "/3a",
+        "/calendari2a",
+        "/classificacio2a",
+        "/contacte2",
+        "/f7",
+        "/golejadors2",
+        "/home",
+        "/politicacookies",
+        "/resutlats2a"
+      ],
+      "images": [
+        "/img/album/element_26_cat.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_calendar-01.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_scoreboard-01.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_trophy-01.jpg",
+        "http://estadiatletisme.cat/img/album/250_50d0_GOLEJADOR.jpg"
+      ],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/3a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/3a",
+      "links": [
+        "/",
+        "/1a",
+        "/2a",
+        "/calendari3a",
+        "/classificacio3a",
+        "/contacte2",
+        "/f7",
+        "/golejadors3",
+        "/home",
+        "/politicacookies",
+        "/resultats3a"
+      ],
+      "images": [
+        "/img/album/element_33_cat.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_calendar-01.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_scoreboard-01.jpg",
+        "http://estadiatletisme.cat/img/album/3dta_trophy-01.jpg",
+        "http://estadiatletisme.cat/img/album/250_502p_GOLEJADOR.png"
+      ],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/calendari2a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/calendari2a",
+      "links": [
+        "/",
+        "/2a",
+        "/classificacio2a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies",
+        "/resutlats2a"
+      ],
+      "images": [
+        "/img/album/element_260_cat_5505.jpg",
+        "/img/album/element_278_cat_3027.jpg",
+        "/img/album/element_308_cat_6160.jpg",
+        "/img/album/element_309_cat_7536.jpg",
+        "/img/album/element_310_cat_3215.jpg"
+      ],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/resutlats2a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/resutlats2a",
+      "links": [
+        "/",
+        "/2a",
+        "/calendari2a",
+        "/classificacio2a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [
+        "/img/album/element_332_cat_5161.jpg",
+        "/img/album/element_334_cat_9940.jpg",
+        "/img/album/element_336_cat_6768.jpg",
+        "/img/album/element_345_cat_6139.jpg",
+        "/img/album/element_347_cat_3480.jpg",
+        "/img/album/element_349_cat_9262.jpg",
+        "/img/album/element_368_cat_8275.jpg",
+        "/img/album/element_370_cat_8106.jpg",
+        "/img/album/element_372_cat_9095.jpg"
+      ],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/classificacio2a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/classificacio2a",
+      "links": [
+        "/",
+        "/2a",
+        "/calendari2a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies",
+        "/resutlats2a"
+      ],
+      "images": [
+        "/img/album/element_51_cat_4119.jpg"
+      ],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/copa",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/copa",
+      "links": [
+        "/",
+        "/contacte2",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/copa2",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/copa2",
+      "links": [
+        "/",
+        "/contacte2",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [],
+      "embeds": [
+        {
+          "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7o6ukqmd_zOLyByvLMyvZk-Me8LKQ8ejPqu28m2zl8iyl-pxTa2lXMReLPXeZrIJDF2GVyJKVPE4n/pubhtml?gid=1463788845&single=true&widget=true&headers=false",
+          "width": "1100",
+          "height": "900"
+        }
+      ],
+      "tables": 0
+    },
+    {
+      "path": "/comite",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/comite",
+      "links": [
+        "/",
+        "/contacte2",
+        "/doc/pagines/35_COMITE-DE-COMPETICIO.pdf",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": 0
+    },
+    {
+      "path": "/calendari1a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/calendari1a",
+      "links": [
+        "/",
+        "/1a",
+        "/classificacio1a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies",
+        "/resultats1a"
+      ],
+      "images": [
+        "/img/album/element_301_cat_6672.jpg",
+        "/img/album/element_311_cat_4131.jpg",
+        "/img/album/element_312_cat_6061.jpg",
+        "/img/album/element_313_cat_6102.jpg",
+        "/img/album/element_314_cat_6197.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/resultats1a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/resultats1a",
+      "links": [
+        "/",
+        "/1a",
+        "/calendari1a",
+        "/classificacio1a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [
+        "/img/album/element_326_cat_9618.jpg",
+        "/img/album/element_328_cat_3995.jpg",
+        "/img/album/element_330_cat_3636.jpg",
+        "/img/album/element_337_cat_2516.jpg",
+        "/img/album/element_339_cat_7832.jpg",
+        "/img/album/element_352_cat_3424.jpg",
+        "/img/album/element_354_cat_8025.jpg",
+        "/img/album/element_360_cat_2695.jpg",
+        "/img/album/element_362_cat_1910.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/classificacio1a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/classificacio1a",
+      "links": [
+        "/",
+        "/1a",
+        "/calendari1a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies",
+        "/resultats1a"
+      ],
+      "images": [
+        "/img/album/element_257_cat_5095.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/golejadors1",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/golejadors1",
+      "links": [
+        "/",
+        "/1a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [
+        "/img/album/element_304_cat_2961.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/golejadors2",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/golejadors2",
+      "links": [
+        "/",
+        "/2a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [
+        "/img/album/element_178_cat_9878.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/calendari3a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/calendari3a",
+      "links": [
+        "/",
+        "/3a",
+        "/classificacio3a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies",
+        "/resultats3a"
+      ],
+      "images": [
+        "/img/album/element_54_cat_1973.jpg",
+        "/img/album/element_315_cat_8742.jpg",
+        "/img/album/element_316_cat_1087.jpg",
+        "/img/album/element_317_cat_7244.jpg",
+        "/img/album/element_318_cat_6269.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/resultats3a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/resultats3a",
+      "links": [
+        "/",
+        "/3a",
+        "/calendari3a",
+        "/classificacio3a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [
+        "/img/album/element_320_cat_5430.jpg",
+        "/img/album/element_322_cat_1373.jpg",
+        "/img/album/element_324_cat_8537.jpg",
+        "/img/album/element_341_cat_9668.jpg",
+        "/img/album/element_343_cat_8198.jpg",
+        "/img/album/element_356_cat_7100.jpg",
+        "/img/album/element_358_cat_3039.jpg",
+        "/img/album/element_375_cat_7053.jpg",
+        "/img/album/element_377_cat_6065.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/classificacio3a",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/classificacio3a",
+      "links": [
+        "/",
+        "/3a",
+        "/calendari3a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies",
+        "/resultats3a"
+      ],
+      "images": [
+        "/img/album/element_60_cat_9960.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/golejadors3",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/golejadors3",
+      "links": [
+        "/",
+        "/3a",
+        "/contacte2",
+        "/f7",
+        "/home",
+        "/politicacookies"
+      ],
+      "images": [
+        "/img/album/element_176_cat_9032.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/copa3",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/home",
+      "links": [
+        "/",
+        "/1a",
+        "/2a",
+        "/3a",
+        "/contacte2",
+        "/f7",
+        "/politicacookies"
+      ],
+      "images": [
+        "http://estadiatletisme.cat/img/album/5r9p_banner de peu de pagina.jpg"
+      ],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    },
+    {
+      "path": "/contacte2",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/contacte2",
+      "links": [
+        "/",
+        "/contacte2",
+        "/home",
+        "/lestadi",
+        "/politicacookies"
+      ],
+      "images": [],
+      "embeds": [],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/login"
+        },
+        {
+          "action": "/contacte2/enviarContacte",
+          "method": "post"
+        }
+      ],
+      "tables": 0,
+      "charset_declarations": []
+    }
+    ,
+    {
+      "path": "/f7",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/f7",
+      "links": [
+        "/1a",
+        "/2a",
+        "/3a",
+        "/copa",
+        "/copa2",
+        "/copa3",
+        "/doc/pagines/33_Reglament-de-competicio-vigent.pdf",
+        "/doc/pagines/39_Reglament-disciplinari-vigent.pdf",
+        "/contacte2",
+        "condicionsdus"
+      ],
+      "images": [
+        "/img/album/element_69_cat_9408.jpg"
+      ],
+      "embeds": [],
+      "tables": 0,
+      "note": "Se omiten imágenes de iconos de navegación."
+    },
+    {
+      "path": "/reglament",
+      "status": 200,
+      "links": [
+        "/doc/pagines/34_REGLAMENT-DE-COMPETICIO.pdf"
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": 0,
+      "final": "https://www.estadiatletisme.cat/reglament"
+    },
+    {
+      "path": "/sancions",
+      "status": 200,
+      "links": [
+        "/doc/pagines/36_REGLAMENT-DISCIPLINARI.pdf"
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": 0,
+      "final": "https://www.estadiatletisme.cat/sancions"
+    },
+    {
+      "path": "/zamora3",
+      "status": 200,
+      "final": "https://www.estadiatletisme.cat/home",
+      "links": [],
+      "images": [],
+      "embeds": [],
+      "tables": 0,
+      "note": "Ruta del sitemap redirigida; contenido destino omitido."
+    },
+    {
+      "path": "/campsfutbol7",
+      "status": 200,
+      "links": [
+        "/espais2"
+      ],
+      "images": [
+        "http://estadiatletisme.cat/img/album/6g19_IMG_20170523_171225.jpg"
+      ],
+      "embeds": [],
+      "tables": 0,
+      "final": "https://www.estadiatletisme.cat/campsfutbol7"
+    },
+    {
+      "path": "/ubicacio",
+      "status": 200,
+      "links": [
+        "/lestadi"
+      ],
+      "images": [],
+      "embeds": [
+        {
+          "type": "Google Maps",
+          "src": "https://www.google.com/maps/embed",
+          "note": "Parámetros omitidos; iframe observado, no solicitado."
+        }
+      ],
+      "tables": 0,
+      "final": "https://www.estadiatletisme.cat/ubicacio"
+    },
+    {
+      "path": "/lestadi",
+      "status": 200,
+      "links": [
+        "/ensmovem",
+        "/contacte2"
+      ],
+      "note": "Página informativa HTML; no se conservó el contenido.",
+      "final": "https://www.estadiatletisme.cat/lestadi"
+    },
+    {
+      "path": "/avislegal",
+      "status": 200,
+      "links": [
+        "condicionsdus"
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": 0,
+      "note": "Inventario de metadatos; contenido legal detallado no evaluado.",
+      "final": "https://www.estadiatletisme.cat/avislegal"
+    },
+    {
+      "path": "/condicions",
+      "status": 200,
+      "links": [
+        "condicionsdus"
+      ],
+      "images": [],
+      "embeds": [],
+      "tables": 0,
+      "note": "Inventario de metadatos; contenido legal detallado no evaluado.",
+      "final": "https://www.estadiatletisme.cat/condicions"
+    },
+    {
+      "path": "/condicionsdus",
+      "status": 200,
+      "links": [],
+      "note": "Condiciones inspeccionadas antes del inventario deportivo. Decisión conservadora: no reutilizar contenido real sin autorización.",
+      "final": "https://www.estadiatletisme.cat/condicionsdus"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "disallow": [
+        "/ajax.php",
+        "/backup.php",
+        "/pasarella.php",
+        "/api/",
+        "/ckcm/",
+        "/doc/personals/",
+        "/ical/",
+        "/lib/"
+      ],
+      "sitemapAdvertised": "http://estadiatletisme.cat/sitemap.xml",
+      "final": "https://www.estadiatletisme.cat/robots.txt"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "note": "Se consultó HTTPS. Solo se siguieron rutas públicas relevantes; no rutas internas o de gestión.",
+      "discoveredRelevant": [
+        "/zamora3",
+        "/reglament",
+        "/sancions",
+        "/campsfutbol7",
+        "/ubicacio",
+        "/avislegal",
+        "/condicions"
+      ],
+      "final": "https://www.estadiatletisme.cat/sitemap.xml"
+    }
+  ]
+}

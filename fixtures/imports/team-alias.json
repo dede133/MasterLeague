@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "organization": {
+    "slug": "demo-a",
+    "data": {}
+  },
+  "source": {
+    "key": "synthetic-fixtures-v1",
+    "name": "Fixtures propios — NO OFICIALES",
+    "adapter": "local-synthetic-fixtures",
+    "adapterVersion": "1",
+    "uri": "fixture:src/db/fixtures.ts#v1",
+    "dataKind": "synthetic",
+    "permission": "synthetic"
+  },
+  "observedAt": "2099-01-02T00:00:00Z",
+  "records": [
+    {
+      "type": "entry",
+      "externalId": "5551000b-7b79-463f-a685-78d83c655179",
+      "competition": {
+        "externalId": "7ae60478-51f2-4468-a7a7-e6974299e1e8"
+      },
+      "locator": "synthetic/entry-alias",
+      "data": {
+        "team": {
+          "name": "  ALIAS   AZUL DEMO  "
+        }
+      }
+    }
+  ],
+  "aliases": []
+}

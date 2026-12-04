@@ -1,0 +1,2693 @@
+{
+  "id": "6df5ec93-ffc3-46e1-8833-e1ce18f227e4",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.byes": {
+      "name": "byes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "round_id": {
+          "name": "round_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidence_id": {
+          "name": "evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "byes_organization_id_organizations_id_fk": {
+          "name": "byes_organization_id_organizations_id_fk",
+          "tableFrom": "byes",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "byes_organization_id_stage_id_round_id_rounds_organization_id_stage_id_id_fk": {
+          "name": "byes_organization_id_stage_id_round_id_rounds_organization_id_stage_id_id_fk",
+          "tableFrom": "byes",
+          "tableTo": "rounds",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "round_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "byes_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk": {
+          "name": "byes_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk",
+          "tableFrom": "byes",
+          "tableTo": "groups",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "group_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "byes_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk": {
+          "name": "byes_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk",
+          "tableFrom": "byes",
+          "tableTo": "stage_entries",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "participant_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "byes_organization_id_evidence_id_evidence_organization_id_id_fk": {
+          "name": "byes_organization_id_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "byes",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "byes_round_id_participant_id_unique": {
+          "name": "byes_round_id_participant_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "round_id",
+            "participant_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.competitions": {
+      "name": "competitions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "season_id": {
+          "name": "season_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "win_points": {
+          "name": "win_points",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "draw_points": {
+          "name": "draw_points",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "loss_points": {
+          "name": "loss_points",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tie_breakers": {
+          "name": "tie_breakers",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "competitions_organization_id_season_id_index": {
+          "name": "competitions_organization_id_season_id_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "season_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "competitions_organization_id_organizations_id_fk": {
+          "name": "competitions_organization_id_organizations_id_fk",
+          "tableFrom": "competitions",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "competitions_organization_id_season_id_seasons_organization_id_id_fk": {
+          "name": "competitions_organization_id_season_id_seasons_organization_id_id_fk",
+          "tableFrom": "competitions",
+          "tableTo": "seasons",
+          "columnsFrom": [
+            "organization_id",
+            "season_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "competitions_organization_id_id_unique": {
+          "name": "competitions_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        },
+        "competitions_organization_id_season_id_slug_unique": {
+          "name": "competitions_organization_id_season_id_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "season_id",
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "supported_tie_breakers": {
+          "name": "supported_tie_breakers",
+          "value": "\"competitions\".\"tie_breakers\" IS NULL OR \"competitions\".\"tie_breakers\" <@ ARRAY['goalDifference','goalsFor','goalsAgainst','wins']::text[]"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.divisions": {
+      "name": "divisions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "competition_id": {
+          "name": "competition_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "divisions_organization_id_organizations_id_fk": {
+          "name": "divisions_organization_id_organizations_id_fk",
+          "tableFrom": "divisions",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "divisions_organization_id_competition_id_competitions_organization_id_id_fk": {
+          "name": "divisions_organization_id_competition_id_competitions_organization_id_id_fk",
+          "tableFrom": "divisions",
+          "tableTo": "competitions",
+          "columnsFrom": [
+            "organization_id",
+            "competition_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "divisions_organization_id_competition_id_id_unique": {
+          "name": "divisions_organization_id_competition_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "competition_id",
+            "id"
+          ]
+        },
+        "divisions_competition_id_slug_unique": {
+          "name": "divisions_competition_id_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "competition_id",
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.entries": {
+      "name": "entries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "competition_id": {
+          "name": "competition_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "team_id": {
+          "name": "team_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "entries_organization_id_team_id_index": {
+          "name": "entries_organization_id_team_id_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "team_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "entries_organization_id_organizations_id_fk": {
+          "name": "entries_organization_id_organizations_id_fk",
+          "tableFrom": "entries",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "entries_organization_id_competition_id_competitions_organization_id_id_fk": {
+          "name": "entries_organization_id_competition_id_competitions_organization_id_id_fk",
+          "tableFrom": "entries",
+          "tableTo": "competitions",
+          "columnsFrom": [
+            "organization_id",
+            "competition_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "entries_organization_id_team_id_teams_organization_id_id_fk": {
+          "name": "entries_organization_id_team_id_teams_organization_id_id_fk",
+          "tableFrom": "entries",
+          "tableTo": "teams",
+          "columnsFrom": [
+            "organization_id",
+            "team_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "entries_organization_id_competition_id_id_unique": {
+          "name": "entries_organization_id_competition_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "competition_id",
+            "id"
+          ]
+        },
+        "entries_competition_id_team_id_unique": {
+          "name": "entries_competition_id_team_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "competition_id",
+            "team_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.evidence": {
+      "name": "evidence",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "import_run_id": {
+          "name": "import_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locator": {
+          "name": "locator",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "original": {
+          "name": "original",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "evidence_organization_id_organizations_id_fk": {
+          "name": "evidence_organization_id_organizations_id_fk",
+          "tableFrom": "evidence",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "evidence_organization_id_import_run_id_import_runs_organization_id_id_fk": {
+          "name": "evidence_organization_id_import_run_id_import_runs_organization_id_id_fk",
+          "tableFrom": "evidence",
+          "tableTo": "import_runs",
+          "columnsFrom": [
+            "organization_id",
+            "import_run_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "evidence_organization_id_id_unique": {
+          "name": "evidence_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        },
+        "evidence_import_run_id_locator_unique": {
+          "name": "evidence_import_run_id_locator_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "import_run_id",
+            "locator"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.facilities": {
+      "name": "facilities",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "facilities_organization_id_organizations_id_fk": {
+          "name": "facilities_organization_id_organizations_id_fk",
+          "tableFrom": "facilities",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "facilities_organization_id_id_unique": {
+          "name": "facilities_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.groups": {
+      "name": "groups",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "groups_organization_id_organizations_id_fk": {
+          "name": "groups_organization_id_organizations_id_fk",
+          "tableFrom": "groups",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "groups_organization_id_stage_id_stages_organization_id_id_fk": {
+          "name": "groups_organization_id_stage_id_stages_organization_id_id_fk",
+          "tableFrom": "groups",
+          "tableTo": "stages",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "groups_organization_id_stage_id_id_unique": {
+          "name": "groups_organization_id_stage_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ]
+        },
+        "groups_stage_id_name_unique": {
+          "name": "groups_stage_id_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "stage_id",
+            "name"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.import_runs": {
+      "name": "import_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "adapter_version": {
+          "name": "adapter_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_hash": {
+          "name": "input_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observed_at": {
+          "name": "observed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "import_runs_organization_id_source_id_observed_at_index": {
+          "name": "import_runs_organization_id_source_id_observed_at_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "observed_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "import_runs_organization_id_organizations_id_fk": {
+          "name": "import_runs_organization_id_organizations_id_fk",
+          "tableFrom": "import_runs",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "import_runs_organization_id_source_id_sources_organization_id_id_fk": {
+          "name": "import_runs_organization_id_source_id_sources_organization_id_id_fk",
+          "tableFrom": "import_runs",
+          "tableTo": "sources",
+          "columnsFrom": [
+            "organization_id",
+            "source_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "import_runs_organization_id_id_unique": {
+          "name": "import_runs_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "import_status_value": {
+          "name": "import_status_value",
+          "value": "\"import_runs\".\"status\" IN ('pending','accepted','failed')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.matches": {
+      "name": "matches",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "round_id": {
+          "name": "round_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "home_participant_id": {
+          "name": "home_participant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "away_participant_id": {
+          "name": "away_participant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "home_slot": {
+          "name": "home_slot",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "away_slot": {
+          "name": "away_slot",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scheduled_date": {
+          "name": "scheduled_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scheduled_time": {
+          "name": "scheduled_time",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timezone": {
+          "name": "timezone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_raw": {
+          "name": "date_raw",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pitch_id": {
+          "name": "pitch_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "match_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "home_goals": {
+          "name": "home_goals",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "away_goals": {
+          "name": "away_goals",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_id": {
+          "name": "evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "result_evidence_id": {
+          "name": "result_evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "matches_organization_id_stage_id_group_id_round_id_index": {
+          "name": "matches_organization_id_stage_id_group_id_round_id_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stage_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "round_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "matches_organization_id_scheduled_date_index": {
+          "name": "matches_organization_id_scheduled_date_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "scheduled_date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "matches_organization_id_organizations_id_fk": {
+          "name": "matches_organization_id_organizations_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_stage_id_round_id_rounds_organization_id_stage_id_id_fk": {
+          "name": "matches_organization_id_stage_id_round_id_rounds_organization_id_stage_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "rounds",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "round_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk": {
+          "name": "matches_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "groups",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "group_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_stage_id_home_participant_id_stage_entries_organization_id_stage_id_id_fk": {
+          "name": "matches_organization_id_stage_id_home_participant_id_stage_entries_organization_id_stage_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "stage_entries",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "home_participant_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_stage_id_away_participant_id_stage_entries_organization_id_stage_id_id_fk": {
+          "name": "matches_organization_id_stage_id_away_participant_id_stage_entries_organization_id_stage_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "stage_entries",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "away_participant_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_pitch_id_pitches_organization_id_id_fk": {
+          "name": "matches_organization_id_pitch_id_pitches_organization_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "pitches",
+          "columnsFrom": [
+            "organization_id",
+            "pitch_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_evidence_id_evidence_organization_id_id_fk": {
+          "name": "matches_organization_id_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "matches_organization_id_result_evidence_id_evidence_organization_id_id_fk": {
+          "name": "matches_organization_id_result_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "matches",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "result_evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "matches_organization_id_id_unique": {
+          "name": "matches_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "different_opponents": {
+          "name": "different_opponents",
+          "value": "\"matches\".\"home_participant_id\" IS NULL OR \"matches\".\"away_participant_id\" IS NULL OR \"matches\".\"home_participant_id\" <> \"matches\".\"away_participant_id\""
+        },
+        "confirmed_result_state": {
+          "name": "confirmed_result_state",
+          "value": "(\"matches\".\"status\" = 'finished' AND \"matches\".\"home_participant_id\" IS NOT NULL AND \"matches\".\"away_participant_id\" IS NOT NULL AND \"matches\".\"home_goals\" IS NOT NULL AND \"matches\".\"away_goals\" IS NOT NULL AND \"matches\".\"home_goals\" >= 0 AND \"matches\".\"away_goals\" >= 0 AND \"matches\".\"result_evidence_id\" IS NOT NULL) OR (\"matches\".\"status\" <> 'finished' AND \"matches\".\"home_goals\" IS NULL AND \"matches\".\"away_goals\" IS NULL AND \"matches\".\"result_evidence_id\" IS NULL)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.organizations": {
+      "name": "organizations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "timezone": {
+          "name": "timezone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale": {
+          "name": "locale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_kind": {
+          "name": "data_kind",
+          "type": "data_kind",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "branding": {
+          "name": "branding",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "organizations_slug_unique": {
+          "name": "organizations_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pitches": {
+      "name": "pitches",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "facility_id": {
+          "name": "facility_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pitches_organization_id_organizations_id_fk": {
+          "name": "pitches_organization_id_organizations_id_fk",
+          "tableFrom": "pitches",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "pitches_organization_id_facility_id_facilities_organization_id_id_fk": {
+          "name": "pitches_organization_id_facility_id_facilities_organization_id_id_fk",
+          "tableFrom": "pitches",
+          "tableTo": "facilities",
+          "columnsFrom": [
+            "organization_id",
+            "facility_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "pitches_organization_id_id_unique": {
+          "name": "pitches_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        },
+        "pitches_facility_id_name_unique": {
+          "name": "pitches_facility_id_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "facility_id",
+            "name"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.point_adjustments": {
+      "name": "point_adjustments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "points": {
+          "name": "points",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_round_order": {
+          "name": "effective_round_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidence_id": {
+          "name": "evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "point_adjustments_organization_id_stage_id_participant_id_index": {
+          "name": "point_adjustments_organization_id_stage_id_participant_id_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stage_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "participant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "point_adjustments_organization_id_organizations_id_fk": {
+          "name": "point_adjustments_organization_id_organizations_id_fk",
+          "tableFrom": "point_adjustments",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "point_adjustments_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk": {
+          "name": "point_adjustments_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk",
+          "tableFrom": "point_adjustments",
+          "tableTo": "stage_entries",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "participant_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "point_adjustments_organization_id_evidence_id_evidence_organization_id_id_fk": {
+          "name": "point_adjustments_organization_id_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "point_adjustments",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "adjustment_reason_required": {
+          "name": "adjustment_reason_required",
+          "value": "length(trim(\"point_adjustments\".\"reason\")) > 0"
+        },
+        "positive_effective_round": {
+          "name": "positive_effective_round",
+          "value": "\"point_adjustments\".\"effective_round_order\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ranking_snapshots": {
+      "name": "ranking_snapshots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "ranking_kind",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "through_round_order": {
+          "name": "through_round_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_id": {
+          "name": "evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "ranking_snapshots_organization_id_stage_id_kind_index": {
+          "name": "ranking_snapshots_organization_id_stage_id_kind_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stage_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ranking_snapshots_organization_id_organizations_id_fk": {
+          "name": "ranking_snapshots_organization_id_organizations_id_fk",
+          "tableFrom": "ranking_snapshots",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ranking_snapshots_organization_id_stage_id_stages_organization_id_id_fk": {
+          "name": "ranking_snapshots_organization_id_stage_id_stages_organization_id_id_fk",
+          "tableFrom": "ranking_snapshots",
+          "tableTo": "stages",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ranking_snapshots_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk": {
+          "name": "ranking_snapshots_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk",
+          "tableFrom": "ranking_snapshots",
+          "tableTo": "groups",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "group_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ranking_snapshots_organization_id_evidence_id_evidence_organization_id_id_fk": {
+          "name": "ranking_snapshots_organization_id_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "ranking_snapshots",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ranking_snapshots_organization_id_stage_id_id_unique": {
+          "name": "ranking_snapshots_organization_id_stage_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "positive_snapshot_cutoff": {
+          "name": "positive_snapshot_cutoff",
+          "value": "\"ranking_snapshots\".\"through_round_order\" IS NULL OR \"ranking_snapshots\".\"through_round_order\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.rounds": {
+      "name": "rounds",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "rounds_organization_id_organizations_id_fk": {
+          "name": "rounds_organization_id_organizations_id_fk",
+          "tableFrom": "rounds",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "rounds_organization_id_stage_id_stages_organization_id_id_fk": {
+          "name": "rounds_organization_id_stage_id_stages_organization_id_id_fk",
+          "tableFrom": "rounds",
+          "tableTo": "stages",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "rounds_organization_id_stage_id_id_unique": {
+          "name": "rounds_organization_id_stage_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ]
+        },
+        "rounds_stage_id_sort_order_unique": {
+          "name": "rounds_stage_id_sort_order_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "stage_id",
+            "sort_order"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "positive_round_order": {
+          "name": "positive_round_order",
+          "value": "\"rounds\".\"sort_order\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.scorer_rows": {
+      "name": "scorer_rows",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot_id": {
+          "name": "snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_player_key": {
+          "name": "source_player_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rank": {
+          "name": "rank",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "goals": {
+          "name": "goals",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidence_id": {
+          "name": "evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "scorer_rows_snapshot_id_index": {
+          "name": "scorer_rows_snapshot_id_index",
+          "columns": [
+            {
+              "expression": "snapshot_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "scorer_rows_organization_id_organizations_id_fk": {
+          "name": "scorer_rows_organization_id_organizations_id_fk",
+          "tableFrom": "scorer_rows",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "scorer_rows_organization_id_stage_id_snapshot_id_ranking_snapshots_organization_id_stage_id_id_fk": {
+          "name": "scorer_rows_organization_id_stage_id_snapshot_id_ranking_snapshots_organization_id_stage_id_id_fk",
+          "tableFrom": "scorer_rows",
+          "tableTo": "ranking_snapshots",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "snapshot_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "scorer_rows_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk": {
+          "name": "scorer_rows_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk",
+          "tableFrom": "scorer_rows",
+          "tableTo": "stage_entries",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "participant_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "scorer_rows_organization_id_evidence_id_evidence_organization_id_id_fk": {
+          "name": "scorer_rows_organization_id_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "scorer_rows",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "valid_scorer_counts": {
+          "name": "valid_scorer_counts",
+          "value": "\"scorer_rows\".\"goals\" >= 0 AND (\"scorer_rows\".\"rank\" IS NULL OR \"scorer_rows\".\"rank\" > 0)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.seasons": {
+      "name": "seasons",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "starts_on": {
+          "name": "starts_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ends_on": {
+          "name": "ends_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "seasons_organization_id_organizations_id_fk": {
+          "name": "seasons_organization_id_organizations_id_fk",
+          "tableFrom": "seasons",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "seasons_organization_id_id_unique": {
+          "name": "seasons_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        },
+        "seasons_organization_id_slug_unique": {
+          "name": "seasons_organization_id_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "season_date_order": {
+          "name": "season_date_order",
+          "value": "\"seasons\".\"starts_on\" IS NULL OR \"seasons\".\"ends_on\" IS NULL OR \"seasons\".\"starts_on\" <= \"seasons\".\"ends_on\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sources": {
+      "name": "sources",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "adapter": {
+          "name": "adapter",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uri": {
+          "name": "uri",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data_kind": {
+          "name": "data_kind",
+          "type": "data_kind",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "permission": {
+          "name": "permission",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "sources_organization_id_organizations_id_fk": {
+          "name": "sources_organization_id_organizations_id_fk",
+          "tableFrom": "sources",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "sources_organization_id_id_unique": {
+          "name": "sources_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "source_permission_value": {
+          "name": "source_permission_value",
+          "value": "\"sources\".\"permission\" IN ('synthetic','pending','authorized')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.stage_entries": {
+      "name": "stage_entries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "competition_id": {
+          "name": "competition_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entry_id": {
+          "name": "entry_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "stage_entries_organization_id_stage_id_group_id_index": {
+          "name": "stage_entries_organization_id_stage_id_group_id_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "stage_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "stage_entries_organization_id_organizations_id_fk": {
+          "name": "stage_entries_organization_id_organizations_id_fk",
+          "tableFrom": "stage_entries",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stage_entries_organization_id_competition_id_stage_id_stages_organization_id_competition_id_id_fk": {
+          "name": "stage_entries_organization_id_competition_id_stage_id_stages_organization_id_competition_id_id_fk",
+          "tableFrom": "stage_entries",
+          "tableTo": "stages",
+          "columnsFrom": [
+            "organization_id",
+            "competition_id",
+            "stage_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "competition_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stage_entries_organization_id_competition_id_entry_id_entries_organization_id_competition_id_id_fk": {
+          "name": "stage_entries_organization_id_competition_id_entry_id_entries_organization_id_competition_id_id_fk",
+          "tableFrom": "stage_entries",
+          "tableTo": "entries",
+          "columnsFrom": [
+            "organization_id",
+            "competition_id",
+            "entry_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "competition_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stage_entries_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk": {
+          "name": "stage_entries_organization_id_stage_id_group_id_groups_organization_id_stage_id_id_fk",
+          "tableFrom": "stage_entries",
+          "tableTo": "groups",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "group_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "stage_entries_organization_id_stage_id_id_unique": {
+          "name": "stage_entries_organization_id_stage_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ]
+        },
+        "stage_entries_stage_id_entry_id_unique": {
+          "name": "stage_entries_stage_id_entry_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "stage_id",
+            "entry_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.stages": {
+      "name": "stages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "competition_id": {
+          "name": "competition_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "division_id": {
+          "name": "division_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "stage_kind",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "stages_organization_id_competition_id_index": {
+          "name": "stages_organization_id_competition_id_index",
+          "columns": [
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "competition_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "stages_organization_id_organizations_id_fk": {
+          "name": "stages_organization_id_organizations_id_fk",
+          "tableFrom": "stages",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stages_organization_id_competition_id_competitions_organization_id_id_fk": {
+          "name": "stages_organization_id_competition_id_competitions_organization_id_id_fk",
+          "tableFrom": "stages",
+          "tableTo": "competitions",
+          "columnsFrom": [
+            "organization_id",
+            "competition_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stages_organization_id_competition_id_division_id_divisions_organization_id_competition_id_id_fk": {
+          "name": "stages_organization_id_competition_id_division_id_divisions_organization_id_competition_id_id_fk",
+          "tableFrom": "stages",
+          "tableTo": "divisions",
+          "columnsFrom": [
+            "organization_id",
+            "competition_id",
+            "division_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "competition_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "stages_organization_id_id_unique": {
+          "name": "stages_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        },
+        "stages_organization_id_competition_id_id_unique": {
+          "name": "stages_organization_id_competition_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "competition_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.standing_rows": {
+      "name": "standing_rows",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage_id": {
+          "name": "stage_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot_id": {
+          "name": "snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_id": {
+          "name": "participant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rank": {
+          "name": "rank",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "played": {
+          "name": "played",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "won": {
+          "name": "won",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "drawn": {
+          "name": "drawn",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lost": {
+          "name": "lost",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "goals_for": {
+          "name": "goals_for",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "goals_against": {
+          "name": "goals_against",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "goal_difference": {
+          "name": "goal_difference",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "points": {
+          "name": "points",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_id": {
+          "name": "evidence_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "standing_rows_organization_id_organizations_id_fk": {
+          "name": "standing_rows_organization_id_organizations_id_fk",
+          "tableFrom": "standing_rows",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "standing_rows_organization_id_stage_id_snapshot_id_ranking_snapshots_organization_id_stage_id_id_fk": {
+          "name": "standing_rows_organization_id_stage_id_snapshot_id_ranking_snapshots_organization_id_stage_id_id_fk",
+          "tableFrom": "standing_rows",
+          "tableTo": "ranking_snapshots",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "snapshot_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "standing_rows_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk": {
+          "name": "standing_rows_organization_id_stage_id_participant_id_stage_entries_organization_id_stage_id_id_fk",
+          "tableFrom": "standing_rows",
+          "tableTo": "stage_entries",
+          "columnsFrom": [
+            "organization_id",
+            "stage_id",
+            "participant_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "stage_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "standing_rows_organization_id_evidence_id_evidence_organization_id_id_fk": {
+          "name": "standing_rows_organization_id_evidence_id_evidence_organization_id_id_fk",
+          "tableFrom": "standing_rows",
+          "tableTo": "evidence",
+          "columnsFrom": [
+            "organization_id",
+            "evidence_id"
+          ],
+          "columnsTo": [
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "standing_rows_snapshot_id_participant_id_unique": {
+          "name": "standing_rows_snapshot_id_participant_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "snapshot_id",
+            "participant_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "nonnegative_published_counts": {
+          "name": "nonnegative_published_counts",
+          "value": "(\"standing_rows\".\"rank\" IS NULL OR \"standing_rows\".\"rank\" > 0) AND (\"standing_rows\".\"played\" IS NULL OR \"standing_rows\".\"played\" >= 0) AND (\"standing_rows\".\"won\" IS NULL OR \"standing_rows\".\"won\" >= 0) AND (\"standing_rows\".\"drawn\" IS NULL OR \"standing_rows\".\"drawn\" >= 0) AND (\"standing_rows\".\"lost\" IS NULL OR \"standing_rows\".\"lost\" >= 0) AND (\"standing_rows\".\"goals_for\" IS NULL OR \"standing_rows\".\"goals_for\" >= 0) AND (\"standing_rows\".\"goals_against\" IS NULL OR \"standing_rows\".\"goals_against\" >= 0)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.teams": {
+      "name": "teams",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "teams_organization_id_organizations_id_fk": {
+          "name": "teams_organization_id_organizations_id_fk",
+          "tableFrom": "teams",
+          "tableTo": "organizations",
+          "columnsFrom": [
+            "organization_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "teams_organization_id_id_unique": {
+          "name": "teams_organization_id_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "id"
+          ]
+        },
+        "teams_organization_id_slug_unique": {
+          "name": "teams_organization_id_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.data_kind": {
+      "name": "data_kind",
+      "schema": "public",
+      "values": [
+        "official",
+        "synthetic"
+      ]
+    },
+    "public.match_status": {
+      "name": "match_status",
+      "schema": "public",
+      "values": [
+        "pending",
+        "finished",
+        "postponed",
+        "cancelled"
+      ]
+    },
+    "public.ranking_kind": {
+      "name": "ranking_kind",
+      "schema": "public",
+      "values": [
+        "standings",
+        "scorers"
+      ]
+    },
+    "public.stage_kind": {
+      "name": "stage_kind",
+      "schema": "public",
+      "values": [
+        "round_robin",
+        "groups",
+        "knockout"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

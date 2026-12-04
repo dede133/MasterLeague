@@ -1,0 +1,54 @@
+# Dependencias y salidas regenerables
+node_modules/
+.next/
+out/
+dist/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Credenciales locales; compartir solo la plantilla sin secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pgpass
+
+# Pruebas, cobertura y registros de ejecución
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.log
+
+# Capturas generadas: conservar informes, índices y scripts de reproducción
+docs/validation/**/*.png
+docs/validation/**/*.jpg
+docs/validation/**/*.jpeg
+docs/validation/**/*.webp
+docs/validation/**/*.webm
+docs/validation/**/*.mp4
+docs/validation/**/*.zip
+docs/research/*.png
+
+# Herramientas de diseño: compartir el sistema y los contratos, no las sesiones
+.impeccable/*
+!.impeccable/design.json
+!.impeccable/surfaces/
+
+# Datos locales y copias de seguridad; las migraciones drizzle/ sí se versionan
+/.local/
+/backups/
+/postgres-data/
+*.dump
+*.backup
+
+# Archivos de editor, sistema y Python
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc

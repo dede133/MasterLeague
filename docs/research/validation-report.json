@@ -1,0 +1,71 @@
+{
+  "dataKind": "synthetic-derived",
+  "checks": {
+    "unique_team_ids": true,
+    "known_teams": true,
+    "different_opponents": true,
+    "unique_schedule_ids": true,
+    "no_duplicate_scheduled_matches": true,
+    "no_duplicate_results": true,
+    "results_match_schedule": true,
+    "valid_scores": true,
+    "dates_transcribed": true,
+    "explicit_byes_consistent": true,
+    "each_team_once_per_round": true,
+    "calculated_pj_equals_ved": true,
+    "calculated_gf_equals_ga": true,
+    "reported_pj_equals_ved": true,
+    "reported_points_match_rule": true
+  },
+  "calculatedStandings": {
+    "blue": {
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "gf": 2,
+      "ga": 1,
+      "points": 3
+    },
+    "green": {
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "gf": 1,
+      "ga": 2,
+      "points": 1
+    },
+    "red": {
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "gf": 0,
+      "ga": 0,
+      "points": 1
+    }
+  },
+  "pendingMatches": [
+    "m3"
+  ],
+  "explicitByes": 3,
+  "discrepancies": [
+    {
+      "team": "blue",
+      "field": "gf",
+      "reported": 3,
+      "calculated": 2,
+      "action": "retain-both-pending-review"
+    },
+    {
+      "scope": "reported-standings",
+      "field": "sum-gf-vs-ga",
+      "gf": 4,
+      "ga": 3,
+      "action": "retain-source-pending-review"
+    }
+  ],
+  "sourceImageSha256": "6afb40508d6e9e36ba4c1e15435864f7e07547e40a4ae5f2592caec2c4c78a68",
+  "limits": "No valida datos oficiales, desempates, sanciones, alias reales ni completitud histórica. Discrepancias deliberadas conservadas."
+}

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T14:22:21.729Z",
+  "title": "Design System: Football League",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Fondo neutro",
+        "tonalRamp": [
+          "oklch(15.00% 0.00250 165.08)",
+          "oklch(26.43% 0.00250 165.08)",
+          "oklch(37.86% 0.00250 165.08)",
+          "oklch(49.29% 0.00250 165.08)",
+          "oklch(60.71% 0.00250 165.08)",
+          "oklch(72.14% 0.00250 165.08)",
+          "oklch(83.57% 0.00250 165.08)",
+          "oklch(95.00% 0.00250 165.08)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Superficie",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.43% 0.00000 89.88)",
+          "oklch(37.86% 0.00000 89.88)",
+          "oklch(49.29% 0.00000 89.88)",
+          "oklch(60.71% 0.00000 89.88)",
+          "oklch(72.14% 0.00000 89.88)",
+          "oklch(83.57% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Superficie secundaria",
+        "tonalRamp": [
+          "oklch(15% 0.00501 165.01)",
+          "oklch(26.43% 0.00501 165.01)",
+          "oklch(37.86% 0.00501 165.01)",
+          "oklch(49.29% 0.00501 165.01)",
+          "oklch(60.71% 0.00501 165.01)",
+          "oklch(72.14% 0.00501 165.01)",
+          "oklch(83.57% 0.00501 165.01)",
+          "oklch(95% 0.00501 165.01)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Tinta principal",
+        "tonalRamp": [
+          "oklch(15% 0.02038 162.70)",
+          "oklch(26.43% 0.02038 162.70)",
+          "oklch(37.86% 0.02038 162.70)",
+          "oklch(49.29% 0.02038 162.70)",
+          "oklch(60.71% 0.02038 162.70)",
+          "oklch(72.14% 0.02038 162.70)",
+          "oklch(83.57% 0.02038 162.70)",
+          "oklch(95% 0.02038 162.70)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Tinta secundaria",
+        "tonalRamp": [
+          "oklch(15% 0.01935 162.17)",
+          "oklch(26.43% 0.01935 162.17)",
+          "oklch(37.86% 0.01935 162.17)",
+          "oklch(49.29% 0.01935 162.17)",
+          "oklch(60.71% 0.01935 162.17)",
+          "oklch(72.14% 0.01935 162.17)",
+          "oklch(83.57% 0.01935 162.17)",
+          "oklch(95% 0.01935 162.17)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Separador",
+        "tonalRamp": [
+          "oklch(15.00% 0.00669 160.07)",
+          "oklch(26.43% 0.00669 160.07)",
+          "oklch(37.86% 0.00669 160.07)",
+          "oklch(49.29% 0.00669 160.07)",
+          "oklch(60.71% 0.00669 160.07)",
+          "oklch(72.14% 0.00669 160.07)",
+          "oklch(83.57% 0.00669 160.07)",
+          "oklch(95.00% 0.00669 160.07)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Acento configurable; verde inicial",
+        "tonalRamp": [
+          "oklch(15% 0.08549 164.61)",
+          "oklch(26.43% 0.08549 164.61)",
+          "oklch(37.86% 0.08549 164.61)",
+          "oklch(49.29% 0.08549 164.61)",
+          "oklch(60.71% 0.08549 164.61)",
+          "oklch(72.14% 0.08549 164.61)",
+          "oklch(83.57% 0.08549 164.61)",
+          "oklch(95% 0.08549 164.61)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "Texto sobre acento; blanco inicial",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.43% 0.00000 89.88)",
+          "oklch(37.86% 0.00000 89.88)",
+          "oklch(49.29% 0.00000 89.88)",
+          "oklch(60.71% 0.00000 89.88)",
+          "oklch(72.14% 0.00000 89.88)",
+          "oklch(83.57% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "win": {
+        "displayName": "Finalizado y victoria",
+        "tonalRamp": [
+          "oklch(15% 0.09125 160.06)",
+          "oklch(26.43% 0.09125 160.06)",
+          "oklch(37.86% 0.09125 160.06)",
+          "oklch(49.29% 0.09125 160.06)",
+          "oklch(60.71% 0.09125 160.06)",
+          "oklch(72.14% 0.09125 160.06)",
+          "oklch(83.57% 0.09125 160.06)",
+          "oklch(95% 0.09125 160.06)"
+        ]
+      },
+      "draw": {
+        "displayName": "Empate; preparado sin insignias",
+        "tonalRamp": [
+          "oklch(15% 0.01935 162.17)",
+          "oklch(26.43% 0.01935 162.17)",
+          "oklch(37.86% 0.01935 162.17)",
+          "oklch(49.29% 0.01935 162.17)",
+          "oklch(60.71% 0.01935 162.17)",
+          "oklch(72.14% 0.01935 162.17)",
+          "oklch(83.57% 0.01935 162.17)",
+          "oklch(95% 0.01935 162.17)"
+        ]
+      },
+      "loss": {
+        "displayName": "Derrota; preparado sin insignias",
+        "tonalRamp": [
+          "oklch(15% 0.14951 22.32)",
+          "oklch(26.43% 0.14951 22.32)",
+          "oklch(37.86% 0.14951 22.32)",
+          "oklch(49.29% 0.14951 22.32)",
+          "oklch(60.71% 0.14951 22.32)",
+          "oklch(72.14% 0.14951 22.32)",
+          "oklch(83.57% 0.14951 22.32)",
+          "oklch(95% 0.14951 22.32)"
+        ]
+      },
+      "warning": {
+        "displayName": "Aplazado",
+        "tonalRamp": [
+          "oklch(15% 0.09415 69.23)",
+          "oklch(26.43% 0.09415 69.23)",
+          "oklch(37.86% 0.09415 69.23)",
+          "oklch(49.29% 0.09415 69.23)",
+          "oklch(60.71% 0.09415 69.23)",
+          "oklch(72.14% 0.09415 69.23)",
+          "oklch(83.57% 0.09415 69.23)",
+          "oklch(95% 0.09415 69.23)"
+        ]
+      },
+      "cancelled": {
+        "displayName": "Cancelado",
+        "tonalRamp": [
+          "oklch(15% 0.12085 14.45)",
+          "oklch(26.43% 0.12085 14.45)",
+          "oklch(37.86% 0.12085 14.45)",
+          "oklch(49.29% 0.12085 14.45)",
+          "oklch(60.71% 0.12085 14.45)",
+          "oklch(72.14% 0.12085 14.45)",
+          "oklch(83.57% 0.12085 14.45)",
+          "oklch(95% 0.12085 14.45)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Título de página",
+        "purpose": "Título contextual; 23px a 700px o menos."
+      },
+      "title": {
+        "displayName": "Título de sección",
+        "purpose": "Secciones; 16px por debajo de 1200px."
+      },
+      "body": {
+        "displayName": "Lectura compacta",
+        "purpose": "Texto y equipos con fuentes locales del sistema."
+      },
+      "score": {
+        "displayName": "Marcador",
+        "purpose": "Numerales tabulares: 22px/28px en escritorio y 21px/26px en móvil; alineados con cada equipo."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "interaction",
+        "value": "background-color 120ms ease-out, border-color 120ms ease-out",
+        "purpose": "Enlaces, botones y selectores solo con prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "horizontal-navigation",
+        "value": "1199px"
+      },
+      {
+        "name": "complete-table-scroll",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción de recuperación; muestra aislada de herramienta.",
+      "html": "<button class=\"ds-button\">Reintentar</button>",
+      "css": ".ds-button{font:14px/1.5 'Segoe UI','Helvetica Neue',sans-serif;border:0;border-radius:4px;background:var(--accent,#166348);color:var(--on-accent,#fff);padding:10px 18px;cursor:pointer}.ds-button:focus-visible{outline:3px solid var(--accent-ink,var(--accent,#166348));outline-offset:3px}@media(prefers-reduced-motion:no-preference){a,button,select{transition:background-color 120ms ease-out,border-color 120ms ease-out}}"
+    },
+    {
+      "name": "Selector de contexto",
+      "kind": "input",
+      "refersTo": "context-select",
+      "description": "Selector nativo del menú contextual; la muestra no navega.",
+      "html": "<label class=\"ds-context\">Organización<select class=\"ds-select\"><option>Organización sintética A</option><option>Organización sintética B</option></select></label>",
+      "css": ".ds-context{display:grid;gap:6px;max-width:100%;font:12px/1.5 'Segoe UI','Helvetica Neue',sans-serif;color:var(--muted,#59665f)}.ds-select{font:14px/1.5 'Segoe UI','Helvetica Neue',sans-serif;color:var(--text,#17231d);background:var(--surface,#fff);border:1px solid #b7c2bb;border-radius:4px;padding:10px 26px 10px 10px;width:100%;min-width:0;cursor:pointer}.ds-select:hover{border-color:var(--text,#17231d)}.ds-select:focus-visible{outline:3px solid var(--accent-ink,var(--accent,#166348));outline-offset:3px}.ds-select[aria-busy=true]{background:var(--surface-muted,#edf1ef)}@media(prefers-reduced-motion:no-preference){a,button,select{transition:background-color 120ms ease-out,border-color 120ms ease-out}}"
+    },
+    {
+      "name": "Navegación de divisiones",
+      "kind": "nav",
+      "description": "Enlaces del rail lateral; muestra aislada con nombres sintéticos.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Divisiones\"><a href=\"#inicio\" aria-current=\"page\">Inicio</a><a href=\"#primera\">Primera división</a><a href=\"#segunda\">Segunda división</a></nav>",
+      "css": ".ds-nav{display:grid;gap:8px;width:196px;font:13px/1.5 'Segoe UI','Helvetica Neue',sans-serif;color:var(--text,#17231d)}.ds-nav a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:4px;font-weight:600;min-height:24px}.ds-nav a[aria-current]{background:#e3ebe6;color:var(--accent-ink,var(--accent,#166348));font-weight:750}.ds-nav a:hover{background:#e6ece8}.ds-nav a:focus-visible{outline:3px solid var(--accent-ink,var(--accent,#166348));outline-offset:3px}@media(prefers-reduced-motion:no-preference){a,button,select{transition:background-color 120ms ease-out,border-color 120ms ease-out}}"
+    },
+    {
+      "name": "Etiqueta de demostración",
+      "kind": "chip",
+      "refersTo": "data-label",
+      "description": "Identificación sintética junto a la organización; no es un filtro.",
+      "html": "<span class=\"ds-data\">Demo</span>",
+      "css": ".ds-data{font:650 10px/1.5 'Segoe UI','Helvetica Neue',sans-serif;color:#435d4d;background:#eaf0ec;border-radius:3px;padding:2px 6px}"
+    },
+    {
+      "name": "Panel deportivo vacío",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Contenedor plano con cabecera y ausencia específica de encuentros.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-heading\"><h2>Próximos partidos</h2><span>Programados</span></div><p class=\"ds-empty\">No hay encuentros en esta selección.</p></section>",
+      "css": ".ds-panel{font:14px/1.5 'Segoe UI','Helvetica Neue',sans-serif;background:var(--surface,#fff);color:var(--text,#17231d);border:1px solid var(--line,#e1e6e3);border-radius:5px;overflow:clip}.ds-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 20px 16px}.ds-heading h2{margin:0;font-size:18px;line-height:1.35;font-weight:750}.ds-heading span{font-size:11px;color:var(--muted,#59665f)}.ds-empty{margin:0;color:var(--muted,#59665f);padding:12px 20px 24px;max-width:65ch}"
+    },
+    {
+      "name": "Grupo de resultados",
+      "kind": "custom",
+      "description": "Ejemplo propio sintético con fecha, jornada, marcador y procedencia desplegable; muestra de herramienta.",
+      "html": "<section class=\"ds-results\"><header class=\"ds-round\"><span>Jornada sintética 1</span><span>Fecha pendiente</span></header><div class=\"ds-match\"><span class=\"ds-status\">Fin</span><span class=\"ds-home\">Equipo sintético local</span><span class=\"ds-away\">Equipo sintético visitante</span><span class=\"ds-home-score\">0</span><span class=\"ds-away-score\">0</span></div><details class=\"ds-details\"><summary>Detalles y procedencia</summary><p>Ejemplo sintético de previsualización, sin dato oficial.</p></details></section>",
+      "css": ".ds-results{font:14px/1.5 'Segoe UI','Helvetica Neue',sans-serif;color:var(--text,#17231d);background:var(--surface,#fff)}.ds-round{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#f7f9f8;border-block:1px solid var(--line,#e1e6e3);padding:8px 20px;color:var(--muted,#59665f);font-size:11px}.ds-match{display:grid;grid-template-columns:60px minmax(0,1fr) 34px;gap:3px 14px;align-items:center;margin:0 20px;padding:8px 0}.ds-home{grid-area:1/2}.ds-away{grid-area:2/2}.ds-home,.ds-away{overflow-wrap:anywhere;font-size:15px;line-height:1.4;font-weight:550}.ds-home-score,.ds-away-score{font-size:22px;line-height:28px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;background:#f0f3f1;border-radius:3px}.ds-home-score{grid-area:1/3}.ds-away-score{grid-area:2/3}.ds-status{grid-area:1/1/3/2;font-size:11px;line-height:1.35;color:var(--muted,#59665f)}.ds-details{padding:0 20px 8px;font-size:11px;color:var(--muted,#59665f)}.ds-details summary{cursor:pointer;min-height:32px;align-content:center}.ds-details summary:hover{color:var(--text,#17231d)}.ds-details summary:focus-visible{outline:3px solid var(--accent-ink,var(--accent,#166348));outline-offset:3px}.ds-details p{margin:6px 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Portal deportivo compacto",
+    "overview": "Índice de integración del sistema B03.1, extendido en B04 para herramientas. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) es propietario de las decisiones visuales, componentes, accesibilidad y navegación; este archivo expone sus tokens observados. La fuente ejecutable es [globals.css](src/app/globals.css), con marca resuelta por [branding.ts](src/config/branding.ts). La dirección vigente está en la [extensión B04 del portal](.impeccable/surfaces/portal.md#b04--extensión-funcional-autorizada-conservar-b031-aceptado).",
+    "keyCharacteristics": [
+      "Consulta deportiva densa con contexto explícito.",
+      "Superficies neutras y acento configurable.",
+      "Equipos y marcadores alineados; nombres completos."
+    ],
+    "rules": [],
+    "dos": [
+      "Do conservar nombres completos, contexto y procedencia visibles.",
+      "Do consultar el documento propietario antes de extender una vista."
+    ],
+    "donts": [
+      "Don't fijar la identidad de una organización en componentes compartidos.",
+      "Don't presentar datos ausentes como cero ni apartados pendientes como enlaces disponibles.",
+      "Don't añadir sombras, degradados, fotografías ni bitmaps generados a esta dirección visual."
+    ]
+  }
+}

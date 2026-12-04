@@ -1,0 +1,26 @@
+[
+  {
+    "page": "calendario",
+    "status": 200,
+    "heading": "Segunda División",
+    "title": "Calendario"
+  },
+  {
+    "page": "resultados",
+    "status": 200,
+    "heading": "Segunda División",
+    "title": "Resultados"
+  },
+  {
+    "page": "clasificacion",
+    "status": 200,
+    "heading": "Segunda División",
+    "title": "Clasificación completa"
+  },
+  {
+    "page": "clasificacion?tabla=calculada",
+    "status": 200,
+    "heading": "Segunda División",
+    "title": "Clasificación completa"
+  }
+]

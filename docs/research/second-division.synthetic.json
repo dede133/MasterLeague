@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "b00-research-1",
+  "dataKind": "synthetic",
+  "warning": "Todos los nombres, fechas, reglas y resultados son ficticios. No representan Estadi Atletisme.",
+  "source": {
+    "id": "synthetic-image-1",
+    "uri": "synthetic-source.png",
+    "method": "vision-assisted-manual-transcription",
+    "verification": "Comparación visual por el agente con el PNG generado; sin segundo revisor independiente.",
+    "observedOn": "2026-12-04"
+  },
+  "context": {
+    "organization": {
+      "id": "org-demo",
+      "name": "Organizacion ficticia"
+    },
+    "season": {
+      "id": "season-demo",
+      "label": "2099-2100"
+    },
+    "competition": {
+      "id": "league-demo",
+      "name": "Liga ficticia"
+    },
+    "division": {
+      "id": "division-demo",
+      "name": "Segunda ficticia"
+    },
+    "timezone": "Europe/Madrid",
+    "points": {
+      "win": 3,
+      "draw": 1,
+      "loss": 0
+    },
+    "tiebreakers": null
+  },
+  "teams": [
+    {
+      "id": "blue",
+      "name": "Equipo Azul"
+    },
+    {
+      "id": "green",
+      "name": "Equipo Verde"
+    },
+    {
+      "id": "red",
+      "name": "Equipo Rojo"
+    }
+  ],
+  "schedule": [
+    {
+      "id": "m1",
+      "round": 1,
+      "dateRaw": "02/11/2099",
+      "date": "2099-11-02",
+      "timeLocal": "21:00",
+      "home": "blue",
+      "away": "green",
+      "venue": null,
+      "sourceLocator": "CALENDARIO/J1"
+    },
+    {
+      "id": "m2",
+      "round": 2,
+      "dateRaw": "09/11/2099",
+      "date": "2099-11-09",
+      "timeLocal": "21:30",
+      "home": "green",
+      "away": "red",
+      "venue": null,
+      "sourceLocator": "CALENDARIO/J2"
+    },
+    {
+      "id": "m3",
+      "round": 3,
+      "dateRaw": "pendiente",
+      "date": null,
+      "timeLocal": null,
+      "home": "red",
+      "away": "blue",
+      "venue": null,
+      "sourceLocator": "CALENDARIO/J3"
+    }
+  ],
+  "byes": [
+    {
+      "round": 1,
+      "team": "red",
+      "sourceLocator": "CALENDARIO/J1/descansa"
+    },
+    {
+      "round": 2,
+      "team": "blue",
+      "sourceLocator": "CALENDARIO/J2/descansa"
+    },
+    {
+      "round": 3,
+      "team": "green",
+      "sourceLocator": "CALENDARIO/J3/descansa"
+    }
+  ],
+  "results": [
+    {
+      "matchId": "m1",
+      "round": 1,
+      "home": "blue",
+      "away": "green",
+      "homeGoals": 2,
+      "awayGoals": 1,
+      "status": "finished",
+      "sourceLocator": "RESULTADOS/J1"
+    },
+    {
+      "matchId": "m2",
+      "round": 2,
+      "home": "green",
+      "away": "red",
+      "homeGoals": 0,
+      "awayGoals": 0,
+      "status": "finished",
+      "sourceLocator": "RESULTADOS/J2"
+    }
+  ],
+  "reportedStandings": {
+    "kind": "synthetic-source-transcription",
+    "sourceLocator": "CLASIFICACION PUBLICADA FICTICIA",
+    "rows": [
+      {
+        "team": "blue",
+        "played": 1,
+        "won": 1,
+        "drawn": 0,
+        "lost": 0,
+        "gf": 3,
+        "ga": 1,
+        "points": 3
+      },
+      {
+        "team": "red",
+        "played": 1,
+        "won": 0,
+        "drawn": 1,
+        "lost": 0,
+        "gf": 0,
+        "ga": 0,
+        "points": 1
+      },
+      {
+        "team": "green",
+        "played": 2,
+        "won": 0,
+        "drawn": 1,
+        "lost": 1,
+        "gf": 1,
+        "ga": 2,
+        "points": 1
+      }
+    ]
+  },
+  "pending": [
+    {
+      "matchId": "m3",
+      "fields": [
+        "date",
+        "timeLocal",
+        "result"
+      ],
+      "reason": "Pendiente en el espécimen; no inferir."
+    },
+    {
+      "scope": "all-matches",
+      "fields": [
+        "venue"
+      ],
+      "reason": "No se publica en el espécimen."
+    },
+    {
+      "scope": "competition",
+      "fields": [
+        "tiebreakers"
+      ],
+      "reason": "No definidos."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runs": 1,
+  "targets": [
+    "src/app/globals.css",
+    "src/components/portal.tsx",
+    "src/components/sports.tsx",
+    "src/components/sports-page.tsx"
+  ],
+  "findings": 100,
+  "blocking": 0,
+  "advisory": {
+    "design-system-font-size": 86,
+    "design-system-color": 13,
+    "design-system-radius": 1
+  },
+  "note": "Raw output was in test-results and replaced by Playwright cleanup; counts preserved from tool output. No second detector run."
+}

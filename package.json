@@ -1,0 +1,68 @@
+{
+  "name": "football-league",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "env:local": "node scripts/setup-env.mjs",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:imports": "vitest run --project unit src/modules/imports",
+    "test:db": "vitest run --project database",
+    "test:e2e": "node --import tsx scripts/playwright.mjs test",
+    "test:e2e:install": "node scripts/playwright.mjs install chromium",
+    "db:up": "docker compose up -d --wait",
+    "db:stop": "docker compose stop",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file=.env --import tsx scripts/migrate.ts",
+    "db:seed": "node --env-file=.env --import tsx scripts/seed.ts",
+    "demo:generate": "node --import tsx scripts/representative-fixture.ts",
+    "demo:import": "node --import tsx scripts/import.ts apply fixtures/imports/representative.json",
+    "import:fixtures": "node --import tsx scripts/import-fixtures.ts",
+    "import:validate": "node --import tsx scripts/import.ts validate",
+    "import:preview": "node --import tsx scripts/import.ts preview",
+    "import:apply": "node --import tsx scripts/import.ts apply",
+    "import:show": "node --import tsx scripts/import.ts show"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.15.30",
+    "@types/pg": "8.15.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.16.0",
+    "@next/eslint-plugin-next": "16.5.0",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}

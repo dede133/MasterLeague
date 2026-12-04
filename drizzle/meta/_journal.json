@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796380248811,
+      "tag": "0000_optimal_johnny_blaze",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796380318577,
+      "tag": "0001_scope_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796381189662,
+      "tag": "0002_membership_locks",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796382702580,
+      "tag": "0003_regular_supreme_intelligence",
+      "breakpoints": true
+    }
+  ]
+}
