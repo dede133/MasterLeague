@@ -41,7 +41,7 @@ export function validateState(plan: Plan, touched: Set<string>) {
       if (
         registry[link.type].scoped &&
         rowCompetition(link.type, parent, state.rows) !==
-          rowCompetition(item.type, row, state.rows)
+          (row.competitionId ?? rowCompetition(item.type, row, state.rows))
       )
         error(
           'competition-mismatch',
@@ -82,6 +82,107 @@ export function validateState(plan: Plan, touched: Set<string>) {
         );
     }
   }
+  // Check all merged records: correcting one leg must also revalidate its published tie.
+  for (const tie of state.rows.tie.values()) {
+    const stage = state.rows.stage.get(String(tie.stageId));
+    const matches = [...state.rows.match.values()].filter(
+      (m) => m.tieId === tie.id,
+    );
+    if (stage?.kind !== 'knockout')
+      error('tie-format', 'Ties require a knockout phase', tie.id);
+    if (
+      matches.length > Number(tie.expectedMatches) ||
+      matches.some((m) => Number(m.leg) > Number(tie.expectedMatches))
+    )
+      error('tie-legs', 'Tie has more legs than configured', tie.id);
+    if (new Set(matches.map((m) => m.leg)).size !== matches.length)
+      error('tie-leg-duplicate', 'Repeated tie leg', tie.id);
+    const sides = new Set(
+      matches
+        .flatMap((m) => [m.homeParticipantId, m.awayParticipantId])
+        .filter(Boolean),
+    );
+    if (sides.size > 2)
+      error('tie-opponents', 'Tie contains more than two participants', tie.id);
+    if (tie.winnerParticipantId && !sides.has(tie.winnerParticipantId))
+      error(
+        'tie-winner',
+        'Published qualifier must be a participant in this tie',
+        tie.id,
+      );
+  }
+  for (const match of state.rows.match.values()) {
+    const hasPenalties =
+      match.homePenalties != null || match.awayPenalties != null;
+    if (
+      hasPenalties &&
+      (match.status !== 'finished' ||
+        typeof match.homePenalties !== 'number' ||
+        typeof match.awayPenalties !== 'number' ||
+        match.homePenalties === match.awayPenalties ||
+        state.rows.stage.get(String(match.stageId))?.kind !== 'knockout')
+    )
+      error(
+        'invalid-penalties',
+        'Penalties require a completed knockout match and two distinct counts',
+        match.id,
+      );
+    if ((match.tieId == null) !== (match.leg == null))
+      error('invalid-leg', 'Tie and leg must be provided together', match.id);
+    if (match.tieId) {
+      const tie = state.rows.tie.get(String(match.tieId));
+      if (
+        !tie ||
+        tie.stageId !== match.stageId ||
+        tie.roundId !== match.roundId
+      )
+        error(
+          'tie-scope',
+          'Leg must belong to the same phase and round as its tie',
+          match.id,
+        );
+    }
+  }
+  for (const type of [
+    'document',
+    'bulletin',
+    'sanction',
+    'recognition',
+  ] as const) {
+    for (const row of state.rows[type].values()) {
+      const competition = state.rows.competition.get(String(row.competitionId));
+      if (row.seasonId && competition && row.seasonId !== competition.seasonId)
+        error(
+          'publication-season',
+          'Publication season differs from competition season',
+          row.id,
+        );
+      if (row.documentId) {
+        const document = state.rows.document.get(String(row.documentId));
+        if (
+          (document?.competitionId &&
+            document.competitionId !== row.competitionId) ||
+          (document?.seasonId &&
+            document.seasonId !== (row.seasonId ?? competition?.seasonId))
+        )
+          error(
+            'document-scope',
+            'Associated document is outside publication scope',
+            row.id,
+          );
+      }
+      if (type === 'sanction' && row.roundId) {
+        const round = state.rows.round.get(String(row.roundId));
+        const stage = state.rows.stage.get(String(round?.stageId));
+        if (!row.competitionId || stage?.competitionId !== row.competitionId)
+          error(
+            'sanction-round',
+            'Disciplinary round requires its competition',
+            row.id,
+          );
+      }
+    }
+  }
   const uniqueness: Partial<Record<EntityType, string[]>> = {
     season: ['slug'],
     competition: ['seasonId', 'slug'],
@@ -94,6 +195,7 @@ export function validateState(plan: Plan, touched: Set<string>) {
     round: ['stageId', 'order'],
     bye: ['roundId', 'participantId'],
     standing: ['snapshotId', 'participantId'],
+    organizationInfo: ['organizationId'],
   };
   for (const type of entityTypes) {
     const fields = uniqueness[type];
@@ -169,6 +271,8 @@ export function validateState(plan: Plan, touched: Set<string>) {
             ...scope,
             id: m.id,
             roundId: m.roundId,
+            tieId: m.tieId ?? null,
+            leg: m.leg ?? null,
             homeParticipantId: m.homeParticipantId,
             awayParticipantId: m.awayParticipantId,
             status: m.status,

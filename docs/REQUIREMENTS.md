@@ -42,3 +42,11 @@ La ruta de porteros descubierta en el sitemap no funciona como página propia. N
 ## Cobertura B04
 
 F03–F05 cuentan con páginas funcionales de calendario, resultados y clasificación por competición/fase/grupo, sobre PostgreSQL sintético. Se verifican filtros, jornadas variables, descansos, desconocidos, estados, tablas publicadas/calculadas y diferencias contextualizadas. La aceptación con fuentes reales de Estadi permanece pendiente de autorización y validación deportiva; las demostraciones no acreditan esa paridad. Evidencias, comprobaciones y límites: [B04_REPORT](B04_REPORT.md).
+
+## Cobertura B05
+
+F06–F07: goleadores publicados por ámbito, equipo y nombre, posiciones originales y cálculo por goles diferenciado, empates y nulos, identidad por fila y evidencia. Consolidación de las tres divisiones con las mismas páginas B04/B05, sin variantes por nombre. Los rankings disponibles no se presentan como plantillas exhaustivas. Datos de demostración, pruebas y revisión: [B05_REPORT](B05_REPORT.md). La validación real y los permisos de Estadi continúan pendientes.
+
+## Cobertura B06
+
+F08–F15 tienen consulta funcional sobre PostgreSQL sintético: grupos, tablas B04, cruces/rondas y varios encuentros, plazas sin resolver, penaltis y clasificados publicados; reconocimientos genéricos condicionales; documentos de distintos formatos referenciados; comité, sanciones estructuradas o solo documentales y contacto opcional. Se conservan las capacidades B01–B05. El inventario comparativo y los resultados individuales están en [B06_REPORT](B06_REPORT.md), incluida la distinción entre capacidad implementada y contenido real no autorizado/verificado. F17/F18 continúan parciales por extracción/operación futura. La revisión profunda de UX/UI queda para B09.

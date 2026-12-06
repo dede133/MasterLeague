@@ -1,5 +1,6 @@
+param([ValidateSet('b04', 'b05')][string]$Block = 'b04')
 Add-Type -AssemblyName System.Drawing
-$root = Join-Path $PSScriptRoot '../docs/validation/b04'
+$root = Join-Path $PSScriptRoot "../docs/validation/$Block"
 foreach ($width in 390, 768, 1440, 1920) {
   foreach ($kind in 'full', 'viewport') {
     $files = @(Get-ChildItem -LiteralPath $root -File | Where-Object {

@@ -10,7 +10,11 @@ import {
 } from './sports';
 import { Icon } from './icon';
 import { SportsPage } from './sports-page';
+import { ScorersSummary } from './scorers-page';
+import { PublicationsPage, publicationLabels } from './publications-page';
+import { CompetitionTabs } from './competition-tabs';
 import {
+  isPublicationView,
   sportsHref,
   type PortalView,
   type Selection,
@@ -30,6 +34,12 @@ export function Portal({
   const { catalog, season, competition, stage, group, sports } = data;
   const org = catalog.organization;
   const synthetic = org.dataKind === 'synthetic';
+  const leagueTableApplies = stage
+    ? stage.kind !== 'knockout'
+    : !competition ||
+      data.stages.some(
+        (s) => s.competitionId === competition.id && s.kind !== 'knockout',
+      );
   const root = organizationPath(org.slug);
   const seasonPath = season
     ? `${root}/${encodeURIComponent(season.slug)}`
@@ -42,7 +52,15 @@ export function Portal({
     : stage
       ? `${competitionPath}/${stage.id}`
       : competitionPath;
-  const inSection = (path: string) => sportsHref(path, view);
+  const inSection = (path: string, kind?: string) =>
+    sportsHref(
+      path,
+      isPublicationView(view) ||
+        view === 'cruces' ||
+        (view === 'clasificacion' && kind === 'knockout')
+        ? 'resumen'
+        : view,
+    );
   const stageLabel = (id: string, groupId?: string | null) => {
     const item = data.stages.find((s) => s.id === id);
     const division = data.divisions.find((d) => d.id === item?.divisionId);
@@ -99,10 +117,7 @@ export function Portal({
   );
   const loosePhases = localStages.filter((s) => !s.divisionId);
   return (
-    <div
-      className="portal"
-      style={brandStyle(org.slug, org.branding?.primaryColor)}
-    >
+    <div className="portal" style={brandStyle(org.branding?.primaryColor)}>
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
@@ -164,7 +179,9 @@ export function Portal({
             <Link
               className="overview-link"
               href={seasonPath}
-              aria-current={!competition ? 'page' : undefined}
+              aria-current={
+                !competition && view === 'resumen' ? 'page' : undefined
+              }
             >
               <Icon name="home" />
               Inicio
@@ -221,9 +238,11 @@ export function Portal({
           <div className="page-heading">
             <div>
               <h1>
-                {stage
-                  ? stageLabel(stage.id, group?.id)
-                  : (competition?.name ?? 'Partidos')}
+                {isPublicationView(view)
+                  ? publicationLabels[view]
+                  : stage
+                    ? stageLabel(stage.id, group?.id)
+                    : (competition?.name ?? 'Partidos')}
               </h1>
               {stage && (
                 <Link className="competition-caption" href={competitionPath}>
@@ -232,89 +251,140 @@ export function Portal({
               )}
             </div>
           </div>
-          {competition && (
-            <>
-              {loosePhases.length > 1 && (
-                <nav className="phase-nav" aria-label="Fases">
-                  {loosePhases.map((s) => (
-                    <Link
-                      key={s.id}
-                      href={inSection(`${competitionPath}/${s.id}`)}
-                      aria-current={stage?.id === s.id ? 'page' : undefined}
-                    >
-                      {s.name}
-                    </Link>
-                  ))}
-                </nav>
-              )}
-              {stage && data.groups.some((g) => g.stageId === stage.id) && (
-                <nav className="group-nav" aria-label="Grupos">
-                  <Link
-                    href={inSection(`${competitionPath}/${stage.id}`)}
-                    aria-current={!group ? 'page' : undefined}
-                  >
-                    Todos los grupos
-                  </Link>
-                  {data.groups
-                    .filter((g) => g.stageId === stage.id)
-                    .map((g) => (
+          {competition &&
+            (!isPublicationView(view) || view === 'destacados') && (
+              <>
+                {loosePhases.length > 0 && (
+                  <nav className="phase-nav" aria-label="Fases">
+                    {loosePhases.map((s) => (
                       <Link
-                        key={g.id}
-                        href={inSection(
-                          `${competitionPath}/${stage.id}/${g.id}`,
-                        )}
-                        aria-current={group?.id === g.id ? 'page' : undefined}
+                        key={s.id}
+                        href={inSection(`${competitionPath}/${s.id}`, s.kind)}
+                        aria-current={stage?.id === s.id ? 'page' : undefined}
                       >
-                        {g.name}
+                        {s.name}
                       </Link>
                     ))}
-                </nav>
-              )}
-              <nav
-                className="competition-tabs"
-                aria-label="Apartados de competición"
-              >
-                {(
-                  [
-                    'resumen',
-                    'calendario',
-                    'resultados',
-                    'clasificacion',
-                  ] as const
-                ).map((tab) => (
-                  <Link
-                    key={tab}
-                    href={sportsHref(
-                      currentPath,
-                      tab,
-                      tab === 'clasificacion'
-                        ? { tabla: selection.tabla }
-                        : tab === 'resumen'
-                          ? {}
-                          : {
-                              jornada: selection.jornada,
-                              equipo: selection.equipo,
-                            },
-                    )}
-                    aria-current={view === tab ? 'page' : undefined}
-                  >
-                    {
-                      {
-                        resumen: 'Resumen',
-                        calendario: 'Calendario',
-                        resultados: 'Resultados',
-                        clasificacion: 'Clasificación',
-                      }[tab]
-                    }
-                  </Link>
-                ))}
-                <span aria-disabled="true">
-                  Goleadores<small>Pendiente</small>
-                </span>
-              </nav>
-            </>
+                  </nav>
+                )}
+                {stage && data.groups.some((g) => g.stageId === stage.id) && (
+                  <nav className="group-nav" aria-label="Grupos">
+                    <Link
+                      href={inSection(`${competitionPath}/${stage.id}`)}
+                      aria-current={!group ? 'page' : undefined}
+                    >
+                      Todos los grupos
+                    </Link>
+                    {data.groups
+                      .filter((g) => g.stageId === stage.id)
+                      .map((g) => (
+                        <Link
+                          key={g.id}
+                          href={inSection(
+                            `${competitionPath}/${stage.id}/${g.id}`,
+                          )}
+                          aria-current={group?.id === g.id ? 'page' : undefined}
+                        >
+                          {g.name}
+                        </Link>
+                      ))}
+                  </nav>
+                )}
+                <CompetitionTabs active={view}>
+                  {(
+                    [
+                      'resumen',
+                      'calendario',
+                      'resultados',
+                      'clasificacion',
+                      'goleadores',
+                      'cruces',
+                      'destacados',
+                    ] as const
+                  )
+                    .filter(
+                      (tab) =>
+                        (tab !== 'clasificacion' || leagueTableApplies) &&
+                        (tab !== 'cruces' ||
+                          (stage
+                            ? stage.kind === 'knockout'
+                            : localStages.some(
+                                (s) => s.kind === 'knockout',
+                              ))) &&
+                        (tab !== 'destacados' ||
+                          data.publications.recognitions.length > 0),
+                    )
+                    .map((tab) => (
+                      <Link
+                        key={tab}
+                        href={sportsHref(
+                          currentPath,
+                          tab,
+                          tab === 'goleadores'
+                            ? {
+                                equipo: selection.equipo,
+                                buscar: selection.buscar,
+                                orden: selection.orden,
+                              }
+                            : tab === 'clasificacion'
+                              ? { tabla: selection.tabla }
+                              : tab === 'resumen' ||
+                                  tab === 'cruces' ||
+                                  tab === 'destacados'
+                                ? {}
+                                : {
+                                    jornada: selection.jornada,
+                                    equipo: selection.equipo,
+                                  },
+                        )}
+                        aria-current={view === tab ? 'page' : undefined}
+                      >
+                        {
+                          {
+                            resumen: 'Resumen',
+                            calendario: 'Calendario',
+                            resultados: 'Resultados',
+                            clasificacion: 'Clasificación',
+                            goleadores: 'Goleadores',
+                            cruces: 'Cruces',
+                            destacados: 'Destacados',
+                          }[tab]
+                        }
+                      </Link>
+                    ))}
+                </CompetitionTabs>
+              </>
+            )}
+          {stage?.qualification && !isPublicationView(view) && (
+            <p className="context-note">
+              Clasificación a siguientes fases: {stage.qualification}
+            </p>
           )}
-          {view !== 'resumen' ? (
+          {stage?.kind === 'groups' && view === 'resumen' && (
+            <details className="context-note">
+              <summary>
+                Equipos participantes{group ? ` · ${group.name}` : ''}
+              </summary>
+              <ul>
+                {sports.participants.map((p) => (
+                  <li key={p.id}>
+                    {p.name}
+                    {!group
+                      ? ` · ${data.groups.find((g) => g.id === p.groupId)?.name ?? 'Sin grupo'}`
+                      : ''}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {isPublicationView(view) ? (
+            <PublicationsPage
+              data={data}
+              view={view}
+              base={currentPath}
+              selection={selection}
+            />
+          ) : view !== 'resumen' ? (
             <SportsPage
               data={data}
               view={view}
@@ -429,26 +499,35 @@ export function Portal({
                       </details>
                     )}
                   </>
-                ) : (
+                ) : leagueTableApplies ? (
                   <section className="panel">
                     <SectionHeading>Clasificación</SectionHeading>
                     <EmptyState>
                       No hay una clasificación publicada para esta selección.
                     </EmptyState>
                   </section>
+                ) : null}
+                {stage && competition && (
+                  <ScorersSummary data={data} base={currentPath} />
                 )}
                 {competition && (
                   <details className="context-note">
                     <summary>Reglas de competición</summary>
-                    <p>
-                      Victoria {competition.winPoints} · Empate{' '}
-                      {competition.drawPoints} · Derrota{' '}
-                      {competition.lossPoints}.
-                    </p>
+                    {competition.winPoints === null ||
+                    competition.drawPoints === null ||
+                    competition.lossPoints === null ? (
+                      <p>Reglas de puntuación no publicadas.</p>
+                    ) : (
+                      <p>
+                        Victoria {competition.winPoints} · Empate{' '}
+                        {competition.drawPoints} · Derrota{' '}
+                        {competition.lossPoints}.
+                      </p>
+                    )}
                     <p>
                       {competition.tieBreakers === null
                         ? 'Criterios de desempate no disponibles.'
-                        : 'Desempates configurados. El cálculo detallado todavía no está disponible.'}
+                        : 'Desempates configurados; consulta el detalle en Clasificación.'}
                     </p>
                   </details>
                 )}
@@ -461,34 +540,63 @@ export function Portal({
               <Icon name="chevron" width="16" height="16" />
             </summary>
             <ul>
-              {[
-                'Reglamentos',
-                'Comité',
-                'Sanciones',
-                'Información y contacto',
-              ].map((label) => (
-                <li key={label}>
-                  {label}
-                  <small>Pendiente</small>
-                </li>
-              ))}
+              {(
+                [
+                  'documentos',
+                  'comite',
+                  'sanciones',
+                  'informacion',
+                  'destacados',
+                ] as const
+              )
+                .filter(
+                  (v) =>
+                    v === 'informacion' ||
+                    (v === 'documentos' &&
+                      data.publications.documents.length > 0) ||
+                    (v === 'comite' &&
+                      data.publications.bulletins.length > 0) ||
+                    (v === 'sanciones' &&
+                      (data.publications.sanctions.length > 0 ||
+                        data.publications.documents.some(
+                          (d) => d.category === 'disciplinary',
+                        ))) ||
+                    (v === 'destacados' &&
+                      data.publications.recognitions.length > 0),
+                )
+                .map((v) => (
+                  <li key={v}>
+                    <Link
+                      href={sportsHref(seasonPath, v)}
+                      aria-current={view === v ? 'page' : undefined}
+                    >
+                      {publicationLabels[v]}
+                    </Link>
+                  </li>
+                ))}
             </ul>
-            <p>
-              Los cuadros completos de Copa y eliminatorias todavía no están
-              disponibles.
-            </p>
           </details>
           <footer>
             {synthetic
               ? 'Demostración con datos ficticios. Sin validez deportiva oficial.'
               : 'Consulta pública de competiciones.'}
+            {data.lastApplied && (
+              <p>
+                Última importación de la organización:{' '}
+                <time dateTime={data.lastApplied.toISOString()}>
+                  {data.lastApplied.toLocaleString(org.locale, {
+                    timeZone: org.timezone,
+                  })}
+                </time>
+              </p>
+            )}
           </footer>
         </main>
       </div>
       <nav className="mobile-nav" aria-label="Navegación móvil">
         <Link
           href={seasonPath}
-          aria-current={!competition ? 'page' : undefined}
+          aria-current={!competition && view === 'resumen' ? 'page' : undefined}
         >
           <Icon name="home" />
           <span>Inicio</span>
@@ -499,7 +607,11 @@ export function Portal({
         </a>
         <Link
           href={
-            competition ? sportsHref(currentPath, 'resultados') : '#resultados'
+            competition
+              ? sportsHref(currentPath, 'resultados')
+              : isPublicationView(view)
+                ? `${seasonPath}#resultados`
+                : '#resultados'
           }
           aria-current={view === 'resultados' ? 'page' : undefined}
         >
@@ -508,16 +620,28 @@ export function Portal({
         </Link>
         <Link
           href={
-            competition
+            competition && leagueTableApplies
               ? sportsHref(currentPath, 'clasificacion')
               : snapshots.length
-                ? '#clasificacion'
+                ? isPublicationView(view)
+                  ? `${seasonPath}#clasificacion`
+                  : '#clasificacion'
                 : '#informacion'
           }
           aria-current={view === 'clasificacion' ? 'page' : undefined}
         >
-          <Icon name={competition || snapshots.length ? 'table' : 'info'} />
-          <span>{competition || snapshots.length ? 'Tabla' : 'Info'}</span>
+          <Icon
+            name={
+              (competition && leagueTableApplies) || snapshots.length
+                ? 'table'
+                : 'info'
+            }
+          />
+          <span>
+            {(competition && leagueTableApplies) || snapshots.length
+              ? 'Tabla'
+              : 'Info'}
+          </span>
         </Link>
       </nav>
     </div>

@@ -1,6 +1,16 @@
 # Fuentes, permisos y prueba de extracción
 
-Estado tras B02: B00 y B01 aceptados por el usuario. No se han repetido consultas a las fuentes ni incorporado datos deportivos reales; autorización de reutilización, extracción y validación real siguen pendientes. Los fixtures de `src/db/fixtures.ts` y las muestras JSON de `fixtures/imports/` son propios y sintéticos, distintos del espécimen histórico de esta investigación. El adaptador local B02 transforma esos fixtures sin descargar contenido.
+## Ensayo B08.1 — muestra objetiva y puntual (2026-12-05)
+
+El usuario delimitó un uso exclusivamente personal/local, no comercial, y autorizó una prueba de una sola jornada. Se consultó el [art. 134 consolidado del RDL 1/1996 en BOE](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930&lang=es&p=20220330&tn=0): el apartado 1 regula la extracción/reutilización de partes no sustanciales por un usuario legítimo; el apartado 2 prohíbe perjudicar la explotación normal o intereses legítimos, y el apartado 3 declara nulo cualquier pacto contrario a esa disposición. El apartado 4 mantiene a salvo derechos sobre el contenido de la base. El artículo no se trata como licencia general ni como permiso para obras de terceros.
+
+La lectura de [condicionsdus](https://www.estadiatletisme.cat/condicionsdus) conserva una cláusula de uso para necesidades propias/no comerciales y restringe los actos no autorizados salvo que estén legalmente permitidos; el texto mezcla referencias a `cemvallirana.cat` y Estadi. No se obtuvo licencia expresa del titular. La prueba se realizó bajo una evaluación operativa limitada de los apartados 134.1–3 para hechos objetivos no sustanciales, sin copiar ni almacenar diseño, código, contenido gráfico o datos personales. No es asesoramiento ni conclusión jurídica general sobre otros usos.
+
+Se navegó desde [segunda división](https://www.estadiatletisme.cat/2a) a [resultados](https://www.estadiatletisme.cat/resutlats2a), se seleccionó solo la imagen enlazada a Jornada 1 y se cotejaron cinco filas. La imagen se obtuvo una vez a una ubicación temporal únicamente porque la vista web y el navegador de esta sesión no podían mostrar sus píxeles. Se borraron el original y el recorte después de la inspección; permanecen el hash, el JSON de importación, las correcciones y capturas de la aplicación en `.local/estadiatletisme-jornada1/`, excluido por Git. No se solicitaron calendario, clasificación ni otras jornadas, ni se consultaron rutas excluidas. Robots reutiliza el chequeo B07 del mismo día; su hash está en `docs/validation/b07/source-review.json`.
+
+No se invoca esta evaluación para extracción masiva, repetida/sistemática, actualización programada, otras competiciones, documentos, imágenes como contenido importado, ni datos personales. Detalle de método, resultados y límites: [B08.1](B08_1_REPORT.md).
+
+Registro histórico del estado tras B02: B00 y B01 aceptados por el usuario. En ese momento no se habían repetido consultas a las fuentes ni incorporado datos deportivos reales. La prueba B08.1 no concede licencia expresa ni cambia los límites de extracción futura. Los fixtures de `src/db/fixtures.ts` y las muestras JSON de `fixtures/imports/` son propios y sintéticos, distintos del espécimen histórico de esta investigación. El adaptador local B02 transforma esos fixtures sin descargar contenido.
 
 ## Alcance de la inspección
 
@@ -116,3 +126,19 @@ Para demostrar viabilidad real tras autorización: elegir una imagen de calendar
 7. El aviso legal contiene referencias a otro sitio, `cemvallirana.cat`; no se interpreta esa incoherencia editorial como permiso de uso.
 
 No se ha podido comprobar ninguna discrepancia **deportiva real**: identidades y alias, duplicados, calendarios frente a resultados, jornadas pendientes, descansos, V/E/D, GF/GC y clasificación oficial frente a resultados quedan pendientes. Las comprobaciones sintéticas no cierran esas tareas.
+
+## Revisión B07 — 2026-12-05
+
+Se reutilizó el inventario B00 de 27 rutas, sin repetir la descarga de páginas deportivas. Se consultaron únicamente `/condicionsdus` y `/robots.txt`: las restricciones de reutilización permanecen; no consta autorización suficiente para transformar/persistir información deportiva, imágenes, documentos o la hoja incrustada. Accesibilidad pública y ausencia de bloqueo robots no equivalen a permiso.
+
+[source-review.json](validation/b07/source-review.json) conserva fecha, estados, hashes y exclusiones, sin copiar contenido deportivo. `scripts/research-estadi-b07.ts` permite repetir esa comprobación manual limitada. No se abrió la hoja Google, se descargaron JPG/PDF deportivos ni se probaron endpoints o variantes de exportación en B07. Las redirecciones y formatos deportivos siguen siendo observaciones históricas B00, no comprobaciones actuales de contenido.
+
+El adaptador preparado `src/adapters/estadi-atletisme.ts` se entrega con permiso pendiente y red desactivada. Inventaría HTML de navegación, referencias JPG, documentos y la hoja publicada, pero no declara fiables sus filas deportivas no examinadas. El motor común admite CSV/HTML tabular/JSON configurados y OCR local de regiones; se verificaron exclusivamente con fixtures propios. Documentos/comité/sanciones/contacto pueden entrar como exportación estructurada o transcripción revisada; no existe parser PDF ni un parser verificado de cada página real.
+
+B07 sí mide OCR local sobre ocho imágenes originales y tres publicaciones estructuradas, ampliando la prueba sintética B00 sin resolver sus pendientes reales. Resultados, herramientas y límites en [B07_REPORT](B07_REPORT.md); operación y controles de permiso en [EXTRACTION](EXTRACTION.md). No extrapolar esas métricas a Estadi.
+
+## Alcance B08.2 — demo privada (2026-12-05)
+
+Se revisaron las condiciones vigentes, `/2a` y sus enlaces públicos de calendario, resultados y clasificación. La página de resultados muestra rótulos hasta Jornada 10; no se volvieron a abrir imágenes ni a transcribir datos en esta revisión. B00 ya registra múltiples imágenes de calendario/resultados y tablas de clasificación y goleadores por división. La cobertura de una temporada completa supondría una extracción mucho mayor y posiblemente sustancial del conjunto de datos; no se presume que la muestra B08.1 lo autorice. El artículo 134 LPI protege expresamente partes no sustanciales para usuarios legítimos y mantiene límites frente al perjuicio a la explotación normal. Esta documentación no decide si la base reúne los requisitos de protección ni si el usuario satisface todos los requisitos legales.
+
+Para continuar con segunda división completa, y luego otras divisiones/Copa, queda pendiente autorización escrita que cubra obtención, transformación, almacenamiento local y exhibición en demo privada, o exportación estructurada entregada por los organizadores con ese permiso. Alcance y campos concretos en [B08.2](B08_2_REPORT.md). La prueba B08.1 sigue limitada a cuatro resultados de una jornada y no se amplía por esta nueva meta.

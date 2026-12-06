@@ -1,0 +1,41 @@
+{
+  "server": "http://127.0.0.1:3001",
+  "results": [
+    {
+      "path": "/o/liga-del-parque/2026-27/copa",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/copa/cruces",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/copa/2c60065f-bdf9-4aa5-9b85-c3f15c919f68/ace8a1ba-99bf-4710-88d3-65e05dc19b93/clasificacion",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/copa/2c60065f-bdf9-4aa5-9b85-c3f15c919f68/54027f85-55d3-4e3d-9bb6-61b90ce87a1c/clasificacion",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/documentos",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/comite",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/sanciones",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/informacion",
+      "status": 200
+    },
+    {
+      "path": "/o/liga-del-parque/2026-27/copa/destacados",
+      "status": 200
+    }
+  ]
+}

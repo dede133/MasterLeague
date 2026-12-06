@@ -1,0 +1,1819 @@
+{
+  "dataKind": "synthetic",
+  "engine": "tesseract.js-7.0.0-eng-1.0.0-grid-v2",
+  "segmentation": "cells",
+  "resources": [
+    {
+      "resource": {
+        "id": "calendar-normal",
+        "uri": "fixture:images/calendar-normal.png",
+        "path": "calendar-normal.png",
+        "required": true,
+        "format": "image",
+        "kind": "calendar",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 84,
+          "rowHeight": 70,
+          "rows": 4,
+          "columns": [
+            {
+              "field": "id",
+              "left": 20,
+              "width": 80
+            },
+            {
+              "field": "round",
+              "left": 100,
+              "width": 65
+            },
+            {
+              "field": "home",
+              "left": 165,
+              "width": 430
+            },
+            {
+              "field": "away",
+              "left": 595,
+              "width": 430
+            },
+            {
+              "field": "date",
+              "left": 1025,
+              "width": 180
+            },
+            {
+              "field": "time",
+              "left": 1205,
+              "width": 130
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "34a3f22573f96fcca1d407796a3ea8d73fdfbe1dde5995bd4dbb4714ddb4eeeb",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "m1",
+            "round": "1",
+            "home": "Atletico Alameda",
+            "away": "Unién del Mirador",
+            "date": "10/12/2026",
+            "time": "18:00"
+          },
+          "confidence": {
+            "id": 79,
+            "round": 96,
+            "home": 96,
+            "away": 71,
+            "date": 95,
+            "time": 96
+          },
+          "locator": "image/region-20,84,1315,70/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "m2",
+            "round": "1",
+            "home": "Asociacion Deportiva del Puente Largo",
+            "away": "Pena del Olivo",
+            "date": "10/12/2026",
+            "time": "19:00"
+          },
+          "confidence": {
+            "id": 94,
+            "round": 96,
+            "home": 92,
+            "away": 95,
+            "date": 95,
+            "time": 96
+          },
+          "locator": "image/region-20,154,1315,70/row-2"
+        },
+        {
+          "key": "3",
+          "cells": {
+            "id": "m3",
+            "round": "2",
+            "home": "Unién del Mirador",
+            "away": "Asociacion Deportiva del Puente Largo",
+            "date": "17/12/2026",
+            "time": ""
+          },
+          "confidence": {
+            "id": 95,
+            "round": 96,
+            "home": 71,
+            "away": 92,
+            "date": 92,
+            "time": null
+          },
+          "locator": "image/region-20,224,1315,70/row-3"
+        },
+        {
+          "key": "4",
+          "cells": {
+            "id": "m4",
+            "round": "2",
+            "home": "Pena del Olivo",
+            "away": "Atlético de la Alameda",
+            "date": "17/12/2026",
+            "time": "20:00"
+          },
+          "confidence": {
+            "id": 95,
+            "round": 96,
+            "home": 95,
+            "away": 95,
+            "date": 92,
+            "time": 96
+          },
+          "locator": "image/region-20,294,1315,70/row-4"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "calendar-low-resolution-jpeg",
+        "uri": "fixture:images/calendar-low-resolution-jpeg.jpg",
+        "path": "calendar-low-resolution-jpeg.jpg",
+        "required": true,
+        "format": "image",
+        "kind": "calendar",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 43.68,
+          "rowHeight": 36.4,
+          "rows": 4,
+          "columns": [
+            {
+              "field": "id",
+              "left": 10.4,
+              "width": 41.6
+            },
+            {
+              "field": "round",
+              "left": 52,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "home",
+              "left": 85.8,
+              "width": 223.6
+            },
+            {
+              "field": "away",
+              "left": 309.40000000000003,
+              "width": 223.6
+            },
+            {
+              "field": "date",
+              "left": 533,
+              "width": 93.60000000000001
+            },
+            {
+              "field": "time",
+              "left": 626.6,
+              "width": 67.60000000000001
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9c12d951da6175037664e1bed6025d821fbf84461d36f8f8ceb2ace45278accc",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "mt",
+            "round": "",
+            "home": "Atletico Alameda",
+            "away": "Union del Mirador",
+            "date": "10/12/2026",
+            "time": "18:00"
+          },
+          "confidence": {
+            "id": 74,
+            "round": null,
+            "home": 91,
+            "away": 91,
+            "date": 92,
+            "time": 96
+          },
+          "locator": "image/region-10,43.68,685,36.4/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "m2",
+            "round": "1",
+            "home": "Asociacion Deportiva def Puente Largo",
+            "away": "Peiia del Oliva",
+            "date": "10/12/2026",
+            "time": "19:00"
+          },
+          "confidence": {
+            "id": 96,
+            "round": 97,
+            "home": 84,
+            "away": 66,
+            "date": 94,
+            "time": 95
+          },
+          "locator": "image/region-10,80.08,685,36.4/row-2"
+        },
+        {
+          "key": "3",
+          "cells": {
+            "id": "m3",
+            "round": "2",
+            "home": "Union del Mirador",
+            "away": "Asociacion Deportiva del Puente Largo",
+            "date": "17/12/2026",
+            "time": ""
+          },
+          "confidence": {
+            "id": 96,
+            "round": 96,
+            "home": 90,
+            "away": 89,
+            "date": 62,
+            "time": null
+          },
+          "locator": "image/region-10,116.47999999999999,685,36.4/row-3"
+        },
+        {
+          "key": "4",
+          "cells": {
+            "id": "m4",
+            "round": "2",
+            "home": "Pefia del Olivo",
+            "away": "Atlético de la Alameda",
+            "date": "17112i2026",
+            "time": "20:00"
+          },
+          "confidence": {
+            "id": 48,
+            "round": 96,
+            "home": 91,
+            "away": 68,
+            "date": 61,
+            "time": 90
+          },
+          "locator": "image/region-10,152.88,685,36.4/row-4"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "results-normal",
+        "uri": "fixture:images/results-normal.png",
+        "path": "results-normal.png",
+        "required": true,
+        "format": "image",
+        "kind": "results",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 84,
+          "rowHeight": 70,
+          "rows": 2,
+          "columns": [
+            {
+              "field": "id",
+              "left": 20,
+              "width": 80
+            },
+            {
+              "field": "round",
+              "left": 100,
+              "width": 65
+            },
+            {
+              "field": "home",
+              "left": 165,
+              "width": 430
+            },
+            {
+              "field": "away",
+              "left": 595,
+              "width": 430
+            },
+            {
+              "field": "homeGoals",
+              "left": 1025,
+              "width": 110
+            },
+            {
+              "field": "awayGoals",
+              "left": 1135,
+              "width": 110
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "ee30f706fdae2b756f237ea805f41289a84de48c753f59406bee87465e78bfd5",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "m1",
+            "round": "1",
+            "home": "Atlético de la Alameda",
+            "away": "Unién del Mirador",
+            "homeGoals": "2",
+            "awayGoals": "1"
+          },
+          "confidence": {
+            "id": 84,
+            "round": 96,
+            "home": 95,
+            "away": 86,
+            "homeGoals": 96,
+            "awayGoals": 96
+          },
+          "locator": "image/region-20,84,1225,70/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "m2",
+            "round": "1",
+            "home": "Asociacion Deportiva del Puente Largo",
+            "away": "Pena del Olivo",
+            "homeGoals": "0",
+            "awayGoals": "0"
+          },
+          "confidence": {
+            "id": 95,
+            "round": 96,
+            "home": 88,
+            "away": 95,
+            "homeGoals": 96,
+            "awayGoals": 96
+          },
+          "locator": "image/region-20,154,1225,70/row-2"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "results-low-resolution-jpeg",
+        "uri": "fixture:images/results-low-resolution-jpeg.jpg",
+        "path": "results-low-resolution-jpeg.jpg",
+        "required": true,
+        "format": "image",
+        "kind": "results",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 43.68,
+          "rowHeight": 36.4,
+          "rows": 2,
+          "columns": [
+            {
+              "field": "id",
+              "left": 10.4,
+              "width": 41.6
+            },
+            {
+              "field": "round",
+              "left": 52,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "home",
+              "left": 85.8,
+              "width": 223.6
+            },
+            {
+              "field": "away",
+              "left": 309.40000000000003,
+              "width": 223.6
+            },
+            {
+              "field": "homeGoals",
+              "left": 533,
+              "width": 57.2
+            },
+            {
+              "field": "awayGoals",
+              "left": 590.2,
+              "width": 57.2
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9fae1fac88b06a1278e15ef27125b296739aced7f1083cc93fbf6b5e94704a2f",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "mt",
+            "round": "1",
+            "home": "Allético de fa Alameda",
+            "away": "Union del Mirador",
+            "homeGoals": "2",
+            "awayGoals": "1"
+          },
+          "confidence": {
+            "id": 85,
+            "round": 96,
+            "home": 80,
+            "away": 94,
+            "homeGoals": 96,
+            "awayGoals": 96
+          },
+          "locator": "image/region-10,43.68,638,36.4/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "m2",
+            "round": "1",
+            "home": "Asociacién Deportiva del Puente Largo",
+            "away": "Pena del Olivo",
+            "homeGoals": "0",
+            "awayGoals": "0"
+          },
+          "confidence": {
+            "id": 96,
+            "round": 96,
+            "home": 88,
+            "away": 78,
+            "homeGoals": 93,
+            "awayGoals": 90
+          },
+          "locator": "image/region-10,80.08,638,36.4/row-2"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "standings-normal",
+        "uri": "fixture:images/standings-normal.png",
+        "path": "standings-normal.png",
+        "required": true,
+        "format": "image",
+        "kind": "standings",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 84,
+          "rowHeight": 70,
+          "rows": 4,
+          "columns": [
+            {
+              "field": "id",
+              "left": 20,
+              "width": 180
+            },
+            {
+              "field": "rank",
+              "left": 200,
+              "width": 60
+            },
+            {
+              "field": "team",
+              "left": 260,
+              "width": 440
+            },
+            {
+              "field": "played",
+              "left": 700,
+              "width": 65
+            },
+            {
+              "field": "won",
+              "left": 765,
+              "width": 65
+            },
+            {
+              "field": "drawn",
+              "left": 830,
+              "width": 65
+            },
+            {
+              "field": "lost",
+              "left": 895,
+              "width": 65
+            },
+            {
+              "field": "goalsFor",
+              "left": 960,
+              "width": 65
+            },
+            {
+              "field": "goalsAgainst",
+              "left": 1025,
+              "width": 65
+            },
+            {
+              "field": "goalDifference",
+              "left": 1090,
+              "width": 65
+            },
+            {
+              "field": "points",
+              "left": 1155,
+              "width": 65
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "snapshot": {
+            "externalId": "tabla-1"
+          },
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "9181fb1a5829ab60be55657615a3e54a6d55c544f72aeb9565b57ae69f318ef4",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "tabla-alameda",
+            "rank": "1",
+            "team": "Atlético de la Alameda",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 90,
+            "rank": 96,
+            "team": 95,
+            "played": 96,
+            "won": 96,
+            "drawn": 95,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 95,
+            "points": 96
+          },
+          "locator": "image/region-20,84,1200,70/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "tabla-mirador",
+            "rank": "2",
+            "team": "Unién del Mirador",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 90,
+            "rank": 96,
+            "team": 87,
+            "played": 96,
+            "won": 96,
+            "drawn": 95,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 95,
+            "points": 96
+          },
+          "locator": "image/region-20,154,1200,70/row-2"
+        },
+        {
+          "key": "3",
+          "cells": {
+            "id": "tabla-puente",
+            "rank": "3",
+            "team": "Asociacion Deportiva del Puente Largo",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 91,
+            "rank": 96,
+            "team": 84,
+            "played": 96,
+            "won": 96,
+            "drawn": 95,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 95,
+            "points": 96
+          },
+          "locator": "image/region-20,224,1200,70/row-3"
+        },
+        {
+          "key": "4",
+          "cells": {
+            "id": "tabla-olivo",
+            "rank": "4",
+            "team": "Pena del Olivo",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 92,
+            "rank": 96,
+            "team": 95,
+            "played": 96,
+            "won": 96,
+            "drawn": 95,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 95,
+            "points": 96
+          },
+          "locator": "image/region-20,294,1200,70/row-4"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "standings-low-resolution-jpeg",
+        "uri": "fixture:images/standings-low-resolution-jpeg.jpg",
+        "path": "standings-low-resolution-jpeg.jpg",
+        "required": true,
+        "format": "image",
+        "kind": "standings",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 43.68,
+          "rowHeight": 36.4,
+          "rows": 4,
+          "columns": [
+            {
+              "field": "id",
+              "left": 10.4,
+              "width": 93.60000000000001
+            },
+            {
+              "field": "rank",
+              "left": 104,
+              "width": 31.200000000000003
+            },
+            {
+              "field": "team",
+              "left": 135.20000000000002,
+              "width": 228.8
+            },
+            {
+              "field": "played",
+              "left": 364,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "won",
+              "left": 397.8,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "drawn",
+              "left": 431.6,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "lost",
+              "left": 465.40000000000003,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "goalsFor",
+              "left": 499.20000000000005,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "goalsAgainst",
+              "left": 533,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "goalDifference",
+              "left": 566.8000000000001,
+              "width": 33.800000000000004
+            },
+            {
+              "field": "points",
+              "left": 600.6,
+              "width": 33.800000000000004
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "snapshot": {
+            "externalId": "tabla-1"
+          },
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "6fad25b3203f6fb318d33607a0ad5d46168bf40c63093d423d2d1447dcb6e28a",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "tabla-alameda",
+            "rank": "1",
+            "team": "Atlético de la Alameda",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 89,
+            "rank": 96,
+            "team": 72,
+            "played": 96,
+            "won": 96,
+            "drawn": 94,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 89,
+            "points": 97
+          },
+          "locator": "image/region-10,43.68,625,36.4/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "tabla:mirador",
+            "rank": "2",
+            "team": "Unién del Mirador",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 27,
+            "rank": 96,
+            "team": 75,
+            "played": 96,
+            "won": 70,
+            "drawn": 95,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 91,
+            "points": 96
+          },
+          "locator": "image/region-10,80.08,625,36.4/row-2"
+        },
+        {
+          "key": "3",
+          "cells": {
+            "id": "tabla-puente",
+            "rank": "3",
+            "team": "Asaciacion Deportiva del Puente Largo",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "1",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 90,
+            "rank": 96,
+            "team": 88,
+            "played": 96,
+            "won": 85,
+            "drawn": 92,
+            "lost": 96,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 89,
+            "points": 96
+          },
+          "locator": "image/region-10,116.47999999999999,625,36.4/row-3"
+        },
+        {
+          "key": "4",
+          "cells": {
+            "id": "tabla-olivo",
+            "rank": "4",
+            "team": "Pefia del Ofivo",
+            "played": "2",
+            "won": "1",
+            "drawn": "0",
+            "lost": "",
+            "goalsFor": "3",
+            "goalsAgainst": "3",
+            "goalDifference": "0",
+            "points": "3"
+          },
+          "confidence": {
+            "id": 90,
+            "rank": 96,
+            "team": 82,
+            "played": 96,
+            "won": 96,
+            "drawn": 93,
+            "lost": null,
+            "goalsFor": 96,
+            "goalsAgainst": 96,
+            "goalDifference": 81,
+            "points": 96
+          },
+          "locator": "image/region-10,152.88,625,36.4/row-4"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "scorers-normal",
+        "uri": "fixture:images/scorers-normal.png",
+        "path": "scorers-normal.png",
+        "required": true,
+        "format": "image",
+        "kind": "scorers",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 84,
+          "rowHeight": 70,
+          "rows": 2,
+          "columns": [
+            {
+              "field": "id",
+              "left": 20,
+              "width": 150
+            },
+            {
+              "field": "rank",
+              "left": 170,
+              "width": 70
+            },
+            {
+              "field": "player",
+              "left": 240,
+              "width": 430
+            },
+            {
+              "field": "team",
+              "left": 670,
+              "width": 440
+            },
+            {
+              "field": "goals",
+              "left": 1110,
+              "width": 100
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "snapshot": {
+            "externalId": "goles-1"
+          },
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "666eef885ecec3111ab92f30eacaa4aaeedc0341e236fd381069f7012f728a27",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "goleador-1",
+            "rank": "1",
+            "player": "Aina Ejemplo",
+            "team": "Atlético de la Alameda",
+            "goals": "2"
+          },
+          "confidence": {
+            "id": 91,
+            "rank": 96,
+            "player": 92,
+            "team": 95,
+            "goals": 96
+          },
+          "locator": "image/region-20,84,1190,70/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "goleador-2",
+            "rank": "",
+            "player": "Alejandro de la Fuente del Olivar",
+            "team": "Asociacion Deportiva del Puente Largo",
+            "goals": "1"
+          },
+          "confidence": {
+            "id": 91,
+            "rank": null,
+            "player": 92,
+            "team": 92,
+            "goals": 96
+          },
+          "locator": "image/region-20,154,1190,70/row-2"
+        }
+      ]
+    },
+    {
+      "resource": {
+        "id": "scorers-low-resolution-jpeg",
+        "uri": "fixture:images/scorers-low-resolution-jpeg.jpg",
+        "path": "scorers-low-resolution-jpeg.jpg",
+        "required": true,
+        "format": "image",
+        "kind": "scorers",
+        "columns": {},
+        "delimiter": ",",
+        "encoding": "utf-8",
+        "grid": {
+          "top": 43.68,
+          "rowHeight": 36.4,
+          "rows": 2,
+          "columns": [
+            {
+              "field": "id",
+              "left": 10.4,
+              "width": 78
+            },
+            {
+              "field": "rank",
+              "left": 88.4,
+              "width": 36.4
+            },
+            {
+              "field": "player",
+              "left": 124.80000000000001,
+              "width": 223.6
+            },
+            {
+              "field": "team",
+              "left": 348.40000000000003,
+              "width": 228.8
+            },
+            {
+              "field": "goals",
+              "left": 577.2,
+              "width": 52
+            }
+          ]
+        },
+        "preprocessing": {
+          "scale": 2,
+          "grayscale": true,
+          "segmentation": "cells"
+        },
+        "requireReview": false,
+        "defaults": {},
+        "fieldTypes": {},
+        "valueMap": {},
+        "references": {},
+        "scope": {
+          "competition": {
+            "externalId": "torneo"
+          },
+          "stage": {
+            "externalId": "fase"
+          },
+          "group": null,
+          "snapshot": {
+            "externalId": "goles-1"
+          },
+          "timezone": "Europe/Madrid",
+          "dateFormat": "dmy",
+          "rounds": {
+            "1": {
+              "externalId": "j1"
+            },
+            "2": {
+              "externalId": "j2"
+            }
+          },
+          "pitches": {
+            "Principal": {
+              "externalId": "principal"
+            }
+          },
+          "teams": [
+            {
+              "names": ["Atlético de la Alameda", "Atletico Alameda"],
+              "participant": {
+                "externalId": "alameda"
+              },
+              "team": {
+                "externalId": "alameda"
+              }
+            },
+            {
+              "names": ["Unión del Mirador", "Union Mirador"],
+              "participant": {
+                "externalId": "mirador"
+              },
+              "team": {
+                "externalId": "mirador"
+              }
+            },
+            {
+              "names": ["Asociación Deportiva del Puente Largo", "AD Puente"],
+              "participant": {
+                "externalId": "puente"
+              },
+              "team": {
+                "externalId": "puente"
+              }
+            },
+            {
+              "names": ["Peña del Olivo", "Pena Olivo"],
+              "participant": {
+                "externalId": "olivo"
+              },
+              "team": {
+                "externalId": "olivo"
+              }
+            }
+          ],
+          "matches": [
+            {
+              "key": "m1",
+              "round": "1",
+              "home": "Atletico Alameda",
+              "away": "Unión del Mirador"
+            },
+            {
+              "key": "m2",
+              "round": "1",
+              "home": "Asociación Deportiva del Puente Largo",
+              "away": "Peña del Olivo"
+            },
+            {
+              "key": "m3",
+              "round": "2",
+              "home": "Unión del Mirador",
+              "away": "Asociación Deportiva del Puente Largo"
+            },
+            {
+              "key": "m4",
+              "round": "2",
+              "home": "Peña del Olivo",
+              "away": "Atlético de la Alameda"
+            }
+          ]
+        }
+      },
+      "sourceHash": "74074192a1b277ed4445b1d16f7caf796c44a436adf46a206500fa41e32f3c60",
+      "rows": [
+        {
+          "key": "1",
+          "cells": {
+            "id": "goleador-1",
+            "rank": "1",
+            "player": "Aina Ejemplo",
+            "team": "Atigtico de la Alameda",
+            "goals": "2"
+          },
+          "confidence": {
+            "id": 92,
+            "rank": 96,
+            "player": 88,
+            "team": 86,
+            "goals": 95
+          },
+          "locator": "image/region-10,43.68,620,36.4/row-1"
+        },
+        {
+          "key": "2",
+          "cells": {
+            "id": "goleador-2",
+            "rank": "",
+            "player": "Alejandro de la Fuente del Olivar",
+            "team": "Asoclacion Deportiva del Puente Largo",
+            "goals": "1"
+          },
+          "confidence": {
+            "id": 91,
+            "rank": null,
+            "player": 76,
+            "team": 83,
+            "goals": 96
+          },
+          "locator": "image/region-10,80.08,620,36.4/row-2"
+        }
+      ]
+    }
+  ]
+}

@@ -19,13 +19,13 @@ for (const viewport of [
         ),
       ).toBe(true);
       await page.screenshot({
-        path: `docs/validation/b04/regression/${name}-${viewport.width}.png`,
+        path: `docs/validation/b05/regression/regression/${name}-${viewport.width}.png`,
         fullPage: true,
         animations: 'disabled',
       });
       if (['home', 'second', 'context-menu', 'original-a'].includes(name))
         await page.screenshot({
-          path: `docs/validation/b04/regression/${name}-${viewport.width}-viewport.png`,
+          path: `docs/validation/b05/regression/regression/${name}-${viewport.width}-viewport.png`,
           fullPage: false,
           animations: 'disabled',
         });
@@ -41,7 +41,11 @@ for (const viewport of [
     await expect(
       page.getByRole('heading', { name: 'Segunda División', level: 1 }),
     ).toBeVisible();
-    await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(11);
+    await expect(
+      page
+        .getByRole('table', { name: /Clasificación publicada/ })
+        .locator('tbody tr'),
+    ).toHaveCount(11);
     await expect(page.getByRole('note')).toContainText(
       '3 partidos sin finalizar en este corte.',
     );
@@ -61,13 +65,13 @@ for (const viewport of [
     }
     await shot('second');
     await page.locator('#encuentros').screenshot({
-      path: `docs/validation/b04/regression/upcoming-${viewport.width}.png`,
+      path: `docs/validation/b05/regression/regression/upcoming-${viewport.width}.png`,
     });
     await page.locator('#resultados').screenshot({
-      path: `docs/validation/b04/regression/results-${viewport.width}.png`,
+      path: `docs/validation/b05/regression/regression/results-${viewport.width}.png`,
     });
     await page.locator('.standings-panel').screenshot({
-      path: `docs/validation/b04/regression/standings-${viewport.width}.png`,
+      path: `docs/validation/b05/regression/regression/standings-${viewport.width}.png`,
     });
     await page.locator('.organization-menu > summary').click();
     await expect(
@@ -106,7 +110,9 @@ for (const viewport of [
       .getByRole('navigation', { name: 'Fases', exact: true })
       .getByRole('link', { name: 'Eliminatorias', exact: true })
       .click();
-    await expect(page.getByText('1.º Grupo A', { exact: true })).toBeVisible();
+    await expect(
+      page.getByText('Ganador cuartos A', { exact: true }),
+    ).toBeVisible();
     await page.locator('.organization-menu > summary').click();
     await page
       .getByLabel('Organización', { exact: true })
@@ -128,7 +134,7 @@ for (const viewport of [
       '1 fila publicada necesita revisión.',
     );
     await page.locator('.standings-panel').screenshot({
-      path: `docs/validation/b04/regression/original-a-standings-${viewport.width}.png`,
+      path: `docs/validation/b05/regression/regression/original-a-standings-${viewport.width}.png`,
     });
     expect(errors).toEqual([]);
   });

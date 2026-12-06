@@ -6,10 +6,14 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { createDatabase } from '../../src/db/client';
 import { seedDatabase } from '../../src/db/seed';
 import { createFixtures } from '../../src/db/fixtures';
-import { createRepresentativeDemo } from '../../src/adapters/representative-synthetic';
+import {
+  createB06Demo,
+  createB06OrganizationExample,
+} from '../../src/adapters/b06-synthetic';
 import { adaptSyntheticFixtures } from '../../src/adapters/local-synthetic';
 import { applyImport } from '../../src/modules/imports/engine';
 import { importSchema } from '../../src/modules/imports/contract';
+import { createLeagueValidation } from '../../src/adapters/league-validation-synthetic';
 
 /** E2E owns an isolated database, including edge cases; the user's working data is never rewritten. */
 export async function prepareBrowserDatabase() {
@@ -36,9 +40,20 @@ export async function prepareBrowserDatabase() {
     try {
       await migrate(db, { migrationsFolder: './drizzle' });
       await seedDatabase(db, createFixtures());
-      const demo = await applyImport(db, createRepresentativeDemo().file);
+      for (const slug of ['demo-a', 'demo-b'] as const) {
+        const report = await applyImport(
+          db,
+          createB06OrganizationExample(slug),
+        );
+        if (report.errors.length)
+          throw new Error('B06 organization fixture rejected');
+      }
+      const demo = await applyImport(db, createB06Demo());
       if (demo.errors.length)
         throw new Error('Representative browser fixture rejected');
+      const fourth = await applyImport(db, createLeagueValidation());
+      if (fourth.errors.length)
+        throw new Error('Fourth league validation fixture rejected');
       const base = adaptSyntheticFixtures('demo-a');
       const seasonKey = base.records.find(
         (r) => r.type === 'season',

@@ -1,0 +1,9 @@
+{
+  "runs": 1,
+  "total": 110,
+  "counts": {
+    "advisory:design-system-font-size": 95,
+    "advisory:design-system-color": 14,
+    "advisory:design-system-radius": 1
+  }
+}

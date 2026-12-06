@@ -1,0 +1,87 @@
+[
+  {
+    "type": "document",
+    "externalId": "reglamento",
+    "locator": "export/document",
+    "data": {
+      "season": {
+        "externalId": "temporada"
+      },
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "title": "Normativa sintética de extracción",
+      "category": "disciplinary",
+      "href": "/examples/disciplina.html",
+      "version": "1"
+    }
+  },
+  {
+    "type": "bulletin",
+    "externalId": "comunicado",
+    "locator": "export/committee",
+    "data": {
+      "season": {
+        "externalId": "temporada"
+      },
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "title": "Comunicado del ensayo",
+      "kind": "announcement",
+      "body": "Información completamente ficticia. Sin efectos deportivos.",
+      "document": {
+        "externalId": "reglamento"
+      }
+    }
+  },
+  {
+    "type": "sanction",
+    "externalId": "aviso",
+    "competition": {
+      "externalId": "torneo"
+    },
+    "locator": "export/sanction",
+    "data": {
+      "season": {
+        "externalId": "temporada"
+      },
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "team": {
+        "externalId": "alameda"
+      },
+      "round": {
+        "externalId": "j1"
+      },
+      "kind": "Advertencia sintética",
+      "description": "Ejemplo propio; sin ajustes de puntos.",
+      "document": {
+        "externalId": "reglamento"
+      }
+    }
+  },
+  {
+    "type": "recognition",
+    "externalId": "reconocimiento",
+    "competition": {
+      "externalId": "torneo"
+    },
+    "locator": "export/recognition",
+    "data": {
+      "season": {
+        "externalId": "temporada"
+      },
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "rankingName": "Reconocimiento publicado · ensayo",
+      "playerName": "Vera Ficticia",
+      "team": {
+        "externalId": "mirador"
+      }
+    }
+  },
+  {
+    "type": "organizationInfo",
+    "externalId": "contacto",
+    "locator": "export/contact",
+    "data": {
+      "description": "Organización aislada para validar actualizaciones B07.",
+      "email": "ensayo@futbol.example"
+    }
+  }
+]

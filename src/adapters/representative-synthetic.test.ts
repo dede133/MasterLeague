@@ -5,7 +5,7 @@ import { calculateStandings } from '../modules/standings/calculate';
 describe('representative synthetic competition', () => {
   it('is deterministic and uses the existing versioned contract', () => {
     expect(createRepresentativeDemo()).toEqual(createRepresentativeDemo());
-    expect(createRepresentativeDemo().file.records).toHaveLength(539);
+    expect(createRepresentativeDemo().file.records).toHaveLength(552);
   });
   it('has a complete second division return schedule with one bye per round and no duplicate directed fixtures', () => {
     const second = createRepresentativeDemo().leagues[1]!;
@@ -87,6 +87,10 @@ describe('representative synthetic competition', () => {
         const scorers = file.records.filter(
           (r) =>
             r.type === 'scorer' &&
+            JSON.stringify(r.data.snapshot) ===
+              JSON.stringify({
+                externalId: `${league.scope.stageId}-goles-j9`,
+              }) &&
             JSON.stringify(r.data.participant) ===
               JSON.stringify({ externalId: row.participantId }),
         );
@@ -104,5 +108,48 @@ describe('representative synthetic competition', () => {
     expect(
       leagues[1]!.matches.filter((m) => m.status === 'postponed'),
     ).toHaveLength(3);
+  });
+  it('retains the complete predecessor and adds a coherent partial third-division publication, homonyms and long names', () => {
+    const { file } = createRepresentativeDemo();
+    const scorers = file.records.filter((r) => r.type === 'scorer');
+    const partial = scorers.filter(
+      (r) =>
+        JSON.stringify(r.data.snapshot) ===
+        JSON.stringify({ externalId: 'tercera-seleccion-goles-j9' }),
+    );
+    expect(partial).toHaveLength(12);
+    expect(
+      new Set(partial.map((r) => JSON.stringify(r.data.participant))).size,
+    ).toBe(6);
+    const full = scorers.filter(
+      (r) =>
+        JSON.stringify(r.data.snapshot) ===
+        JSON.stringify({ externalId: 'tercera-goles-j9' }),
+    );
+    expect(full).toHaveLength(24);
+    for (const row of partial)
+      expect(full).toContainEqual(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            sourcePlayerKey: row.data.sourcePlayerKey,
+            goals: row.data.goals,
+            rank: row.data.rank,
+          }),
+        }),
+      );
+    const second = scorers.filter(
+      (r) =>
+        JSON.stringify(r.data.snapshot) ===
+        JSON.stringify({ externalId: 'segunda-goles-j9' }),
+    );
+    expect(
+      second.filter((r) => r.data.displayName === 'Álex Cerezo'),
+    ).toHaveLength(2);
+    expect(
+      second.some(
+        (r) => r.data.displayName === 'Alejandro de la Fuente del Olivar',
+      ),
+    ).toBe(true);
+    expect(second.filter((r) => r.data.rank === null)).toHaveLength(1);
   });
 });

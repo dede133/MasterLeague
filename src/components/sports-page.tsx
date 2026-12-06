@@ -11,6 +11,8 @@ import {
 import { ContextSelect } from './context-select';
 import { EmptyState, MatchList, SectionHeading, TeamIdentity } from './sports';
 import { Icon } from './icon';
+import { KnockoutPage } from './knockout-page';
+import { ScorersPage } from './scorers-page';
 
 const fieldLabels: Record<string, string> = {
   played: 'PJ',
@@ -64,6 +66,8 @@ export function SportsPage({
   base: string;
   selection: Selection;
 }) {
+  if (view === 'cruces') return <KnockoutPage data={data} />;
+  if (view === 'goleadores') return <ScorersPage data={data} />;
   if (view === 'clasificacion')
     return <StandingsPage data={data} base={base} selection={selection} />;
   const fixture = fixtureSelection(data, view, selection);
@@ -97,70 +101,28 @@ export function SportsPage({
       </div>
       {!!data.sports.rounds.length && (
         <nav className="round-controls" aria-label="Navegación por jornadas">
-          {fixture.previous ? (
+          {data.sports.rounds.map((round) => (
             <Link
-              className="round-arrow previous"
+              key={round.id}
+              className="round-choice"
               href={sportsHref(base, view, {
                 ...effective,
-                jornada: fixture.previous.id,
+                jornada: round.id,
               })}
-              aria-label="Jornada anterior"
+              aria-current={effective.jornada === round.id ? 'page' : undefined}
             >
-              <Icon name="chevron" />
-              <span>Anterior</span>
+              {data.stage
+                ? round.label
+                : `${phaseName(data, round.stageId)} · ${round.label}`}
             </Link>
-          ) : (
-            <span
-              className="round-arrow previous"
-              aria-disabled="true"
-              aria-label="Jornada anterior"
-            >
-              <Icon name="chevron" />
-              <span>Anterior</span>
-            </span>
-          )}
-          <ContextSelect
-            label="Jornada"
-            value={sportsHref(base, view, effective)}
-            options={[
-              ...data.sports.rounds.map((round) => ({
-                label: `${data.stage ? '' : `${phaseName(data, round.stageId)} · `}${round.label}`,
-                href: sportsHref(base, view, {
-                  ...effective,
-                  jornada: round.id,
-                }),
-              })),
-              {
-                label: 'Temporada completa',
-                href: sportsHref(base, view, {
-                  ...effective,
-                  jornada: 'todas',
-                }),
-              },
-            ]}
-          />
-          {fixture.next ? (
-            <Link
-              className="round-arrow next"
-              href={sportsHref(base, view, {
-                ...effective,
-                jornada: fixture.next.id,
-              })}
-              aria-label="Jornada siguiente"
-            >
-              <span>Siguiente</span>
-              <Icon name="chevron" />
-            </Link>
-          ) : (
-            <span
-              className="round-arrow next"
-              aria-disabled="true"
-              aria-label="Jornada siguiente"
-            >
-              <span>Siguiente</span>
-              <Icon name="chevron" />
-            </span>
-          )}
+          ))}
+          <Link
+            className="round-choice"
+            href={sportsHref(base, view, { ...effective, jornada: 'todas' })}
+            aria-current={effective.jornada === 'todas' ? 'page' : undefined}
+          >
+            Temporada completa
+          </Link>
         </nav>
       )}
       <p className="fixture-context">
@@ -529,11 +491,17 @@ function FullStandings({
           )}
           <details className="standing-rules">
             <summary>Puntuación, desempates y ajustes</summary>
-            <p>
-              Victoria {table.competition.winPoints} · Empate{' '}
-              {table.competition.drawPoints} · Derrota{' '}
-              {table.competition.lossPoints}.
-            </p>
+            {table.competition.winPoints === null ||
+            table.competition.drawPoints === null ||
+            table.competition.lossPoints === null ? (
+              <p>Reglas de puntuación no publicadas.</p>
+            ) : (
+              <p>
+                Victoria {table.competition.winPoints} · Empate{' '}
+                {table.competition.drawPoints} · Derrota{' '}
+                {table.competition.lossPoints}.
+              </p>
+            )}
             <p>
               {table.competition.tieBreakers === null
                 ? 'Desempates no informados. La calculada es provisional.'

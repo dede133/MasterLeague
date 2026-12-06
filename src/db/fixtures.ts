@@ -67,7 +67,10 @@ export function createFixtures() {
       timezone: 'Europe/Madrid',
       locale: 'es',
       dataKind: 'synthetic',
-      branding: null,
+      branding:
+        key === 'demo-b'
+          ? { primaryColor: '#314ca0' }
+          : { primaryColor: '#166348' },
     });
     f.sources.push({
       id: fixtureId(`source:${id}`),

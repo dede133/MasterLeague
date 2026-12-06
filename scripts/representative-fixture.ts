@@ -1,8 +1,10 @@
+import { createB06Demo } from '../src/adapters/b06-synthetic';
 import { writeFile } from 'node:fs/promises';
 import { format, resolveConfig } from 'prettier';
 import { createRepresentativeDemo } from '../src/adapters/representative-synthetic';
 
-const { file, leagues } = createRepresentativeDemo();
+const { leagues } = createRepresentativeDemo();
+const file = createB06Demo();
 const path = 'fixtures/imports/representative.json';
 await writeFile(
   path,

@@ -1,0 +1,123 @@
+{
+  "dataKind": "synthetic",
+  "definition": "Authored expected values before CSV/HTML serialization; strict extracted text equality. JSON exports counted as records, not cells. Normalization/database correctness tested separately.",
+  "total": {
+    "records": 38,
+    "correctRecords": 38,
+    "cells": 232,
+    "correctCells": 232,
+    "milliseconds": 13.733600000000024
+  },
+  "results": [
+    {
+      "publication": 1,
+      "resource": "calendar",
+      "format": "csv",
+      "records": 4,
+      "correctRecords": 4,
+      "totalCells": 32,
+      "correctCells": 32,
+      "milliseconds": 0.5923000000000229
+    },
+    {
+      "publication": 2,
+      "resource": "calendar",
+      "format": "csv",
+      "records": 4,
+      "correctRecords": 4,
+      "totalCells": 32,
+      "correctCells": 32,
+      "milliseconds": 0.1346000000000913
+    },
+    {
+      "publication": 2,
+      "resource": "results",
+      "format": "csv",
+      "records": 2,
+      "correctRecords": 2,
+      "totalCells": 14,
+      "correctCells": 14,
+      "milliseconds": 0.0624000000000251
+    },
+    {
+      "publication": 2,
+      "resource": "standings",
+      "format": "html-table",
+      "records": 4,
+      "correctRecords": 4,
+      "totalCells": 44,
+      "correctCells": 44,
+      "milliseconds": 5.682999999999993
+    },
+    {
+      "publication": 2,
+      "resource": "scorers",
+      "format": "csv",
+      "records": 2,
+      "correctRecords": 2,
+      "totalCells": 10,
+      "correctCells": 10,
+      "milliseconds": 0.0725999999999658
+    },
+    {
+      "publication": 2,
+      "resource": "publications",
+      "format": "records-json",
+      "records": 5,
+      "correctRecords": 5,
+      "totalCells": 0,
+      "correctCells": 0,
+      "milliseconds": 5.221000000000004
+    },
+    {
+      "publication": 3,
+      "resource": "calendar",
+      "format": "csv",
+      "records": 4,
+      "correctRecords": 4,
+      "totalCells": 32,
+      "correctCells": 32,
+      "milliseconds": 0.07230000000004111
+    },
+    {
+      "publication": 3,
+      "resource": "results",
+      "format": "csv",
+      "records": 2,
+      "correctRecords": 2,
+      "totalCells": 14,
+      "correctCells": 14,
+      "milliseconds": 0.038399999999910506
+    },
+    {
+      "publication": 3,
+      "resource": "standings",
+      "format": "html-table",
+      "records": 4,
+      "correctRecords": 4,
+      "totalCells": 44,
+      "correctCells": 44,
+      "milliseconds": 1.0225000000000364
+    },
+    {
+      "publication": 3,
+      "resource": "scorers",
+      "format": "csv",
+      "records": 2,
+      "correctRecords": 2,
+      "totalCells": 10,
+      "correctCells": 10,
+      "milliseconds": 0.0545999999999367
+    },
+    {
+      "publication": 3,
+      "resource": "publications",
+      "format": "records-json",
+      "records": 5,
+      "correctRecords": 5,
+      "totalCells": 0,
+      "correctCells": 0,
+      "milliseconds": 0.7798999999999978
+    }
+  ]
+}

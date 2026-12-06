@@ -45,7 +45,9 @@ test('complete organization, season, competition, division and group navigation'
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(
+    page.getByRole('table', { name: /Clasificación publicada/ }),
+  ).toBeVisible();
   await alignedScores(page);
   await page.getByRole('link', { name: 'División Olmo', exact: true }).click();
   await expect(
@@ -158,8 +160,8 @@ test('sports states, provenance, nulls and published standings remain distinct',
     page.getByRole('link', { name: 'Calendario', exact: true }),
   ).toHaveAttribute('href', `${a}/liga-a/calendario`);
   await expect(
-    page.getByText('Goleadores', { exact: false }).first(),
-  ).toHaveAttribute('aria-disabled', 'true');
+    page.getByRole('link', { name: 'Goleadores', exact: true }).first(),
+  ).toHaveAttribute('href', `${a}/liga-a/goleadores`);
   await page.goto('/o/demo-b/b-2099/liga-b');
   await expect(page.locator('.match-status.cancelled')).toBeVisible();
 });
@@ -168,6 +170,9 @@ test('keyboard focus and skip link reach the main content', async ({
   page,
 }) => {
   await page.goto(a);
+  await expect(
+    page.getByRole('heading', { name: 'Partidos', level: 1, exact: true }),
+  ).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(
     page.getByRole('link', { name: 'Saltar al contenido' }),
@@ -207,7 +212,9 @@ test('long names remain readable without page overflow at 360px', async ({
         'Asociación Deportiva de Participantes del Barrio con un nombre extraordinariamente largo';
     }),
   );
-  await expect(page.getByRole('table')).toBeVisible();
+  await expect(
+    page.getByRole('table', { name: /Clasificación publicada/ }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -217,7 +224,7 @@ test('long names remain readable without page overflow at 360px', async ({
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   await alignedScores(page);
   await page.screenshot({
-    path: 'docs/validation/b04/regression/regression/long-names-stress-360.png',
+    path: 'docs/validation/b05/regression/regression/regression/long-names-stress-360.png',
     fullPage: true,
   });
   expect(errors).toEqual([]);
@@ -263,7 +270,7 @@ for (const viewport of [
           page.getByText('División Roble', { exact: true }),
         ).toHaveCount(0);
       await page.screenshot({
-        path: `docs/validation/b04/regression/regression/${name}-${viewport.width}.png`,
+        path: `docs/validation/b05/regression/regression/regression/${name}-${viewport.width}.png`,
         fullPage: true,
         animations: 'disabled',
       });

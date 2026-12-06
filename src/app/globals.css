@@ -1092,6 +1092,7 @@ tbody .crest svg {
 /* B04 extends the accepted sports system: filters, complete fixtures and scoped tables. */
 .competition-tabs {
   scrollbar-width: auto;
+  padding-right: 12px;
   scrollbar-color: #9baea1 var(--surface-muted);
   padding-bottom: 3px;
 }
@@ -1164,40 +1165,39 @@ tbody .crest svg {
   width: min(340px, 50%);
 }
 .round-controls {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr) 110px;
-  gap: 16px;
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
   padding: 16px;
   background: white;
   border: 1px solid var(--line);
   border-radius: 5px;
 }
-.round-controls .context-select {
-  max-width: 460px;
-  width: 100%;
-  justify-self: center;
-}
-.round-arrow {
+.round-choice {
   display: inline-flex;
-  gap: 6px;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  font-size: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
   border-radius: 4px;
+  background: white;
+  font-size: 12px;
+  text-align: center;
 }
-.round-arrow.previous svg {
-  transform: rotate(90deg);
-}
-.round-arrow.next svg {
-  transform: rotate(-90deg);
-}
-.round-arrow[href]:hover {
+.round-choice:hover {
   background: var(--surface-muted);
 }
-.round-arrow[aria-disabled] {
-  color: #64746a;
+.round-choice[aria-current] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.round-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .fixture-context {
   font-size: 11px;
@@ -1421,18 +1421,8 @@ tbody .crest svg {
     font-size: 16px;
   }
   .round-controls {
-    grid-template-columns: 36px minmax(0, 1fr) 36px;
-    padding: 12px 8px;
-    gap: 8px;
-  }
-  .round-arrow > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    padding: 10px;
+    gap: 6px;
   }
   .round-outcome {
     padding-inline: 12px;
@@ -1525,5 +1515,220 @@ tbody .crest svg {
   .full-table .rank,
   .full-table .points {
     font-size: 13px;
+  }
+}
+
+/* B05: compact published player rankings in the existing sports system. */
+.scorer-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.scorer-search label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 150px;
+  max-width: 460px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.scorer-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #b7c2bb;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  caret-color: var(--accent);
+}
+.scorer-search input::placeholder {
+  color: var(--muted);
+}
+.scorer-search button {
+  min-height: 44px;
+}
+.scorer-search > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.scorer-panel {
+  min-width: 0;
+}
+.scorer-table {
+  table-layout: fixed;
+}
+.scorer-table th,
+.scorer-table td {
+  padding: 12px 10px;
+}
+.scorer-table th:first-child,
+.scorer-table td:first-child {
+  width: 46px;
+}
+.scorer-table th:nth-child(2) {
+  width: 44%;
+  text-align: left;
+}
+.scorer-table th:nth-child(3),
+.scorer-table td:nth-child(3) {
+  text-align: left;
+}
+.scorer-table th:last-child,
+.scorer-table td:last-child {
+  width: 68px;
+}
+.scorer-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.scorer-table .points {
+  font-size: 18px;
+}
+.scorer-team-desktop .team {
+  display: flex;
+}
+.scorer-team-mobile {
+  display: none;
+}
+.scorer-summary-table th:nth-child(3),
+.scorer-summary-table td:nth-child(3) {
+  display: none;
+}
+.scorer-summary-table th:nth-child(2) {
+  width: auto;
+}
+.scorer-summary-table .scorer-team-mobile {
+  display: block;
+  margin-top: 5px;
+}
+.scorer-summary-table .scorer-team-mobile .team {
+  display: flex;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.scorer-summary-table th:last-child,
+.scorer-summary-table td:last-child {
+  width: 56px;
+}
+@media (max-width: 700px) {
+  .scorer-search {
+    padding: 12px;
+    gap: 8px;
+  }
+  .scorer-table th:first-child,
+  .scorer-table td:first-child {
+    width: 36px;
+  }
+  .scorer-table th:last-child,
+  .scorer-table td:last-child {
+    width: 52px;
+  }
+  .scorer-table th:nth-child(3),
+  .scorer-table td:nth-child(3) {
+    display: none;
+  }
+  .scorer-table th:nth-child(2) {
+    width: auto;
+  }
+  .scorer-team-mobile {
+    display: block;
+    margin-top: 5px;
+  }
+  .scorer-team-mobile .team {
+    display: flex;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .scorer-table th,
+  .scorer-table td {
+    padding: 12px 8px;
+  }
+}
+.scorers-page > .sports-toolbar {
+  margin-bottom: 12px;
+}
+@media (max-width: 700px) {
+  .scorers-page > .sports-toolbar {
+    margin-bottom: 8px;
+  }
+  .scorers-page .fixture-context {
+    margin: 6px 0 10px;
+  }
+}
+
+/* B06: functional bracket becomes a linear round list on smaller screens. */
+.knockout-rounds {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  overflow-x: auto;
+}
+.knockout-round {
+  flex: 1 0 360px;
+  min-width: 0;
+}
+.knockout-tie + .knockout-tie {
+  border-top: 1px solid var(--line);
+}
+.knockout-tie h4,
+.knockout-tie > p {
+  margin: 12px;
+}
+.publication-content {
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.publication-content h3 {
+  margin-top: 0;
+}
+.publication-content dl > div {
+  margin-block: 12px;
+}
+.publication-content dt {
+  font-weight: 700;
+}
+.publication-content dd {
+  margin: 0;
+}
+.publication-body {
+  white-space: pre-line;
+}
+.recognitions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.recognitions > li + li {
+  border-top: 1px solid var(--line);
+}
+.match-extra {
+  margin: 4px 12px 8px;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .knockout-rounds {
+    display: block;
+    overflow: visible;
+  }
+  .knockout-round {
+    width: 100%;
+    margin-bottom: 16px;
   }
 }

@@ -1,4 +1,4 @@
-# Sistema visual y navegación — B04
+# Sistema visual y navegación — B05
 
 ## Dirección y continuidad
 
@@ -11,7 +11,7 @@ Referencia principal: [FotMob](https://www.fotmob.com/) por densidad y estructur
 - Cabecera blanca compacta: marca en color configurable, nombre de organización dentro de un disclosure nativo, indicación Demo y temporada discreta. El cambio de organización se abre bajo demanda; el selector se cierra al navegar. No hay filas permanentes de formularios antes del contenido.
 - Competiciones y divisiones como enlaces de base de datos. En escritorio, rail lateral de 196 px; por debajo de 1200 px, fila horizontal con scroll propio. Si hay muchas divisiones, sigue desplazándose sin desbordar la página. Las fases sin división tienen enlaces propios dentro de la competición; los grupos conservan su subcontexto.
 - Título deportivo corto y subtítulo de competición solo cuando ayuda a situar una fase. Sin titular comercial, breadcrumbs repetidos ni repetición de temporada en el cuerpo.
-- Resumen, Calendario, Resultados y Clasificación son operativos. Goleadores muestra Pendiente, con `aria-disabled` y sin enlace ficticio. Las pestañas conservan scroll horizontal propio, foco y marca activa; los enlaces de división conservan el apartado y reinician filtros incompatibles.
+- Resumen, Calendario, Resultados, Clasificación y Goleadores son operativos. Las pestañas conservan scroll horizontal propio, foco y marca activa; un pequeño componente cliente mantiene la activa completamente visible al entrar o cambiar anchura sin desplazar verticalmente la página. Los enlaces de división conservan el apartado y reinician filtros incompatibles. En eliminatorias se omite Clasificación de la navegación, conservando la explicación de incompatibilidad en accesos directos antiguos.
 - Navegación móvil de cuatro accesos con iconos SVG de trazo 1.7 y texto: Inicio, Ligas, Resultados y Tabla (o Info cuando falta tabla). Todos conducen a una ruta o ancla implementada. Footer con reserva de espacio y `scroll-padding` para la barra fija.
 
 ## Componentes y densidad deportiva
@@ -60,14 +60,30 @@ HTML semántico, enlace de salto con foco en main, disclosure y selects nativos,
 
 `/` y `/o/:organization/:season/:competition/:stageId/:groupId`, con segmentos opcionales desde temporada. B04 añade sufijos `calendario`, `resultados` y `clasificacion` después del ámbito de competición, fase o grupo. Slugs existentes y UUID de fase/grupo porque el modelo no tiene slug para ellos. La división se obtiene desde su fase; todas las relaciones y filtros se validan.
 
-Cambiar organización/temporada reinicia el ámbito dependiente. No hay flag de temporada activa: se muestra la seleccionada. No se asume Copa ni un número fijo de divisiones. Información, reglamentos, comité y sanciones siguen como pendientes dentro de un disclosure; goleadores y cuadros completos de Copa esperan sus bloques. Datos y reproducción de la organización de referencia: [DEMO_DATA](DEMO_DATA.md).
+Cambiar organización/temporada reinicia el ámbito dependiente. No hay flag de temporada activa: se muestra la seleccionada. No se asume Copa ni un número fijo de divisiones. Información, reglamentos, comité, sanciones y cuadros completos de Copa esperan B06. Datos y reproducción de la organización de referencia: [DEMO_DATA](DEMO_DATA.md).
 
 Los avisos de calidad de tabla se derivan de filas y ámbito/corte: diferencia aritmética dentro de una fila publicada o partidos pendientes/aplazados dentro del corte conocido. Son siempre visibles cuando existen; los detalles explican la aritmética y conservan la evidencia. No recalculan posiciones ni deciden qué valor publicado corregir.
 
 ## Extensión funcional B04
 
-Se conserva el sistema B03.1. La temporada pasa a disclosure compacto que muestra su nombre completo, con selector nativo bajo demanda. Calendario y resultados comparten toolbar de equipo, navegación de jornada y fila deportiva completa: hora/estado a la izquierda, dos equipos, marcador a la derecha y campo secundario debajo. La zona horaria se indica una vez por página; los desconocidos conservan etiquetas explícitas. Descansos se presentan fuera del listado de partidos. La temporada completa se organiza en disclosures por jornada, abiertos al filtrar un equipo.
+Se conserva el sistema B03.1. La temporada pasa a disclosure compacto que muestra su nombre completo, con selector nativo bajo demanda. Calendario y resultados comparten toolbar de equipo y una lista de botones con todas las jornadas; cada botón selecciona esa jornada y la temporada completa mantiene su acceso. La fila deportiva muestra hora/estado a la izquierda, dos equipos, marcador a la derecha y campo secundario debajo. La zona horaria se indica una vez por página; los desconocidos conservan etiquetas explícitas. Descansos se presentan fuera del listado de partidos. La temporada completa se organiza en disclosures por jornada, abiertos al filtrar un equipo.
 
 La clasificación añade PJ/V/E/D/GF/GC/DG/Pts y selector Publicada/Calculada. La publicada tiene prioridad; si falta, se identifica el cálculo. Aviso de provisionalidad y diferencias/cobertura con detalle desplegable, sin afirmar incoherencia deportiva si faltan fecha, corte o resultados. Publicación y cálculo conservan sus cortes independientes. Las reglas y ajustes con evidencia están disponibles bajo demanda.
 
 Por debajo de 1100px la tabla desplaza solo su región enfocable, con indicación textual. Posición, equipo, PJ y puntos permanecen visibles; el resto se consulta con scroll táctil o teclado. Bordes separados evitan defectos de pintura de celdas sticky. Nombres completos envuelven dentro de la celda. La página completa no hereda el límite de filas del resumen. Evidencias y límites en [B04_REPORT](B04_REPORT.md).
+
+## Extensión funcional B05
+
+`ScorersPage` y `ScorerTable` reutilizan panel, tabla semántica, identidad de equipo, numerales, selectores y disclosures. Posición/Jugador/Equipo/Goles en escritorio; en móvil el equipo con escudo aparece bajo el nombre y posición/goles mantienen columnas estrechas. Nombres completos envuelven sin fotos, avatares de jugadores ni perfiles. Goles destacados a 18px, nombres a 14px y equipo secundario a 12px en móvil. No hay podio decorativo.
+
+Filtro de equipo mediante `ContextSelect` y formulario GET de búsqueda etiquetada, con botón Buscar y Limpiar filtros. Posiciones publicadas y Por goles son controles breves del mismo vocabulario que las tablas B04. Se distingue siempre el cálculo de las filas publicadas; los filtros no renumeran. El aviso de cobertura y posición desconocida es visible; los detalles amplían identidad, fuente, consulta y límites del acumulado. Se evita repetir el título de división dentro del panel cuando ya identifica toda la página, para mostrar un jugador completo en el primer viewport móvil.
+
+`ScorersSummary` muestra tres filas debajo de la clasificación del resumen cuando existen datos. La página `/goleadores` presenta una tabla sencilla con posición, jugador, equipo y goles, dentro del ámbito elegido. No añade controles ni bloques de procedencia a la vista. Mantiene la paleta, tipografía base y breakpoints generales. Revisión histórica en [B05_REPORT](B05_REPORT.md).
+
+## Extensión funcional B06
+
+Se conserva el sistema existente. Cruces reutiliza `MatchList`, paneles, estados, equipos y procedencia: columnas de rondas configuradas en escritorio, región desplazable accesible por teclado, listado vertical a 900px o menos. No se dibujan conectores ni se introduce un sistema visual independiente. Encuentro y penaltis se muestran como información complementaria, sin sustituir el resultado ni inferir clasificados.
+
+Documentos, comité, sanciones, reconocimientos y contacto reutilizan paneles, enlaces, encabezados, disclosures y controles nativos etiquetados. Los filtros disciplinarios se envían juntos mediante GET y botón Aplicar filtros; se conservan en URL. Se activan los enlaces informativos antes pendientes, según los datos aplicables; los contactos ausentes se omiten. Las nuevas páginas informativas enlazan desde la navegación móvil al resumen deportivo, evitando anclas inexistentes en la página actual.
+
+Capturas y comprobación funcional en [validación B06](validation/b06/README.md). Sin cambios de tokens, identidad, tipografías o diseño general. La revisión profunda de UX/UI y los refinamientos estéticos quedan expresamente para B09.

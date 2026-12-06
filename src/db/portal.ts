@@ -1,6 +1,8 @@
 ﻿import { and, asc, eq, inArray } from 'drizzle-orm';
+import { desc, isNotNull } from 'drizzle-orm';
 import { getDatabase, type Database } from './client';
 import { listOrganizations } from './catalog';
+import { getPublications } from './publications';
 import { getSportsSummary } from './sports';
 import * as s from './schema';
 
@@ -104,8 +106,26 @@ export async function loadPortal(
           .filter((s) => s.competitionId === competition.id)
           .map((s) => s.id)
       : ids;
-  const sports = await getSportsSummary(db, organization.id, selectedIds);
+  const [sports, publications, latestRuns] = await Promise.all([
+    getSportsSummary(db, organization.id, selectedIds),
+    getPublications(db, organization.id, season?.id, competition?.id),
+    db
+      .select({ appliedAt: s.importRuns.appliedAt })
+      .from(s.importRuns)
+      .where(
+        and(
+          eq(s.importRuns.organizationId, organization.id),
+          eq(s.importRuns.status, 'accepted'),
+          isNotNull(s.importRuns.appliedAt),
+        ),
+      )
+      .orderBy(desc(s.importRuns.appliedAt))
+      .limit(1),
+  ]);
   if (group) {
+    sports.scorers = sports.scorers.filter(
+      ({ snapshot }) => snapshot.groupId === group.id,
+    );
     sports.matches = sports.matches.filter(
       ({ match }) => match.groupId === group.id,
     );
@@ -122,6 +142,8 @@ export async function loadPortal(
     );
   }
   return {
+    lastApplied: latestRuns[0]?.appliedAt ?? null,
+    publications,
     organizations,
     catalog: {
       organization,

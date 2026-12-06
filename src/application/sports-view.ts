@@ -8,20 +8,41 @@ export const sportsViews = [
   'calendario',
   'resultados',
   'clasificacion',
+  'goleadores',
+  'cruces',
 ] as const;
 export type SportsView = (typeof sportsViews)[number];
-export type PortalView = 'resumen' | SportsView;
+export const publicationViews = [
+  'documentos',
+  'comite',
+  'sanciones',
+  'informacion',
+  'destacados',
+] as const;
+export type PublicationView = (typeof publicationViews)[number];
+export const isPublicationView = (view: string): view is PublicationView =>
+  publicationViews.some((v) => v === view);
+export type PortalView = 'resumen' | SportsView | PublicationView;
 export const selectionSchema = z.strictObject({
+  competicion: z.uuid().optional(),
   jornada: z.union([z.uuid(), z.literal('todas')]).optional(),
   equipo: z.uuid().optional(),
   tabla: z.enum(['publicada', 'calculada']).optional(),
+  buscar: z
+    .string()
+    .trim()
+    .max(100)
+    .refine((value) => !/[\u0000-\u001f\u007f]/.test(value), 'Invalid search')
+    .optional(),
+  orden: z.enum(['publicado', 'goles']).optional(),
 });
 export type Selection = z.infer<typeof selectionSchema>;
 export type Query = Record<string, string | string[] | undefined>;
 export function splitSportsPath(context: string[]) {
   const last = context.at(-1);
   const view =
-    context.length >= 3 ? sportsViews.find((v) => v === last) : undefined;
+    publicationViews.find((v) => v === last) ??
+    (context.length >= 3 ? sportsViews.find((v) => v === last) : undefined);
   return {
     context: view ? context.slice(0, -1) : context,
     view: view ?? ('resumen' as PortalView),
@@ -42,10 +63,59 @@ export function validateSelection(
   view: PortalView,
   query: Query,
 ): Selection | null {
-  const parsed = selectionSchema.safeParse(query);
+  const parsed = selectionSchema.safeParse(
+    view === 'sanciones'
+      ? Object.fromEntries(
+          Object.entries(query).filter(
+            ([key, value]) =>
+              !(
+                ['competicion', 'equipo', 'jornada'].includes(key) &&
+                value === ''
+              ),
+          ),
+        )
+      : query,
+  );
   if (!parsed.success) return null;
   const selection = parsed.data;
+  if (isPublicationView(view)) {
+    if (view !== 'sanciones')
+      return Object.keys(selection).length ? null : selection;
+    if (selection.tabla || selection.buscar !== undefined || selection.orden)
+      return null;
+    const rows = data.publications.sanctions;
+    if (
+      selection.competicion &&
+      !data.catalog.competitions.some((c) => c.id === selection.competicion)
+    )
+      return null;
+    const filtered = rows.filter(
+      (s) =>
+        !selection.competicion || s.competitionId === selection.competicion,
+    );
+    if (
+      selection.equipo &&
+      !filtered.some((s) => s.teamId === selection.equipo)
+    )
+      return null;
+    if (
+      selection.jornada &&
+      !filtered.some((s) => s.roundId === selection.jornada)
+    )
+      return null;
+    return selection;
+  }
+  if (selection.competicion) return null;
+  if (view === 'cruces')
+    return Object.keys(selection).length ? null : selection;
   if (view === 'resumen' && Object.keys(selection).length) return null;
+  if (
+    view !== 'goleadores' &&
+    (selection.buscar !== undefined || selection.orden)
+  )
+    return null;
+  if (view === 'goleadores' && (selection.jornada || selection.tabla))
+    return null;
   if (view === 'clasificacion' && (selection.jornada || selection.equipo))
     return null;
   if (view !== 'clasificacion' && selection.tabla) return null;
@@ -236,6 +306,25 @@ export function standingsForScope(
       newerResults: false,
       error:
         'No se puede calcular una tabla conjunta con fuentes oficiales y sintéticas mezcladas o sin procedencia.',
+    };
+  if (
+    competition.winPoints === null ||
+    competition.drawPoints === null ||
+    competition.lossPoints === null
+  )
+    return {
+      scope,
+      stage,
+      competition,
+      participants,
+      rounds,
+      matches,
+      published,
+      calculated: null,
+      comparison: null,
+      newerResults: false,
+      error:
+        'Reglas de puntuación desconocidas; no se calcula ni se muestra una clasificación inferida.',
     };
   const kind = [...kinds][0] ?? data.catalog.organization.dataKind;
   const cutoff =

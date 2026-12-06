@@ -1,0 +1,59 @@
+{
+  "dataKind": "synthetic",
+  "checkedAt": "2026-12-05T10:19:57.352Z",
+  "groups": [
+    {
+      "id": "ace8a1ba-99bf-4710-88d3-65e05dc19b93",
+      "teams": 4,
+      "matches": 6,
+      "publishedCalculationDifferences": 0
+    },
+    {
+      "id": "54027f85-55d3-4e3d-9bb6-61b90ce87a1c",
+      "teams": 4,
+      "matches": 6,
+      "publishedCalculationDifferences": 0
+    }
+  ],
+  "cup": {
+    "matches": 20,
+    "ties": 7,
+    "publishedQualifiers": 2,
+    "unresolvedQualifiers": 5,
+    "penaltyMatches": 1
+  },
+  "publications": {
+    "documents": 4,
+    "bulletins": 3,
+    "sanctions": 3,
+    "recognitions": 2,
+    "contact": true
+  },
+  "organizations": [
+    {
+      "slug": "demo-a",
+      "documents": 1,
+      "sanctions": 0,
+      "adjustments": [-1]
+    },
+    {
+      "slug": "demo-b",
+      "documents": 1,
+      "sanctions": 0,
+      "adjustments": []
+    }
+  ],
+  "routes": {
+    "cup": "/o/liga-del-parque/2026-27/copa",
+    "knockout": "/o/liga-del-parque/2026-27/copa/cruces",
+    "groups": [
+      "/o/liga-del-parque/2026-27/copa/2c60065f-bdf9-4aa5-9b85-c3f15c919f68/ace8a1ba-99bf-4710-88d3-65e05dc19b93/clasificacion",
+      "/o/liga-del-parque/2026-27/copa/2c60065f-bdf9-4aa5-9b85-c3f15c919f68/54027f85-55d3-4e3d-9bb6-61b90ce87a1c/clasificacion"
+    ],
+    "documents": "/o/liga-del-parque/2026-27/documentos",
+    "committee": "/o/liga-del-parque/2026-27/comite",
+    "sanctions": "/o/liga-del-parque/2026-27/sanciones",
+    "information": "/o/liga-del-parque/2026-27/informacion",
+    "recognitions": "/o/liga-del-parque/2026-27/copa/destacados"
+  }
+}

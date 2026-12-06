@@ -40,6 +40,12 @@ export function calculateStandings(
   input: CompetitionInput,
 ): CalculatedStandings {
   const data = competitionInputSchema.parse(input);
+  if (
+    data.rules.points.win === null ||
+    data.rules.points.draw === null ||
+    data.rules.points.loss === null
+  )
+    throw new Error('Cannot calculate standings without scoring rules');
   const issues = auditParsedCompetition(data);
   if (issues.some((i) => i.severity === 'error'))
     throw new CompetitionIntegrityError(issues);

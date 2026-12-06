@@ -90,6 +90,8 @@ export function auditParsedCompetition(data: CompetitionInput): Issue[] {
       const key = JSON.stringify([
         m.roundId,
         ...[m.homeParticipantId, m.awayParticipantId].sort(),
+        m.tieId ?? null,
+        m.leg ?? null,
       ]);
       if (pairings.has(key))
         add(

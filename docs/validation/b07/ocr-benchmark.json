@@ -1,0 +1,772 @@
+{
+  "dataKind": "synthetic",
+  "engine": "tesseract.js-7.0.0-eng-1.0.0-grid-v2",
+  "segmentation": "cells",
+  "node": "v22.16.0",
+  "platform": "win32",
+  "elapsedMilliseconds": 3642.8445,
+  "metricsDefinition": "Strict text equality after whitespace normalization only. Rows use manually calibrated grid coordinates. Validation detections exclude the blanket OCR review gate. No real Estadi sample or real-world accuracy claim.",
+  "total": {
+    "rows": 24,
+    "correctlyExtractedRows": 3,
+    "cells": 180,
+    "correctlyRecognizedCells": 146,
+    "incorrectRowsDetectedByValidation": 21,
+    "incorrectRowsNotDetectedByValidation": 0,
+    "highConfidenceIncorrectCells": 19
+  },
+  "results": [
+    {
+      "sample": "calendar-normal.png",
+      "variant": "normal",
+      "milliseconds": 1210.2553999999998,
+      "rows": 4,
+      "correctlyExtractedRows": 0,
+      "cells": 24,
+      "correctlyRecognizedCells": 18,
+      "incorrectCells": 6,
+      "incorrectCellsWithConfidenceAtLeast85": 4,
+      "incorrectRowsDetectedByValidation": 4,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 4,
+      "differences": [
+        {
+          "row": "1",
+          "field": "away",
+          "expected": "Unión del Mirador",
+          "actual": "Unién del Mirador",
+          "confidence": 71,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "home",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva del Puente Largo",
+          "confidence": 92,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "away",
+          "expected": "Peña del Olivo",
+          "actual": "Pena del Olivo",
+          "confidence": 95,
+          "correct": false
+        },
+        {
+          "row": "3",
+          "field": "home",
+          "expected": "Unión del Mirador",
+          "actual": "Unién del Mirador",
+          "confidence": 71,
+          "correct": false
+        },
+        {
+          "row": "3",
+          "field": "away",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva del Puente Largo",
+          "confidence": 92,
+          "correct": false
+        },
+        {
+          "row": "4",
+          "field": "home",
+          "expected": "Peña del Olivo",
+          "actual": "Pena del Olivo",
+          "confidence": 95,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-normal",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Unién del Mirador",
+          "resource": "calendar-normal",
+          "row": "1",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-normal",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asociacion Deportiva del Puente Largo",
+          "resource": "calendar-normal",
+          "row": "2",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-normal",
+          "row": "3"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Unién del Mirador",
+          "resource": "calendar-normal",
+          "row": "3",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-normal",
+          "row": "4"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Pena del Olivo",
+          "resource": "calendar-normal",
+          "row": "4",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "calendar-low-resolution-jpeg.jpg",
+      "variant": "low-resolution-jpeg",
+      "milliseconds": 388.7431999999999,
+      "rows": 4,
+      "correctlyExtractedRows": 0,
+      "cells": 24,
+      "correctlyRecognizedCells": 15,
+      "incorrectCells": 9,
+      "incorrectCellsWithConfidenceAtLeast85": 4,
+      "incorrectRowsDetectedByValidation": 4,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 4,
+      "differences": [
+        {
+          "row": "1",
+          "field": "id",
+          "expected": "m1",
+          "actual": "mt",
+          "confidence": 74,
+          "correct": false
+        },
+        {
+          "row": "1",
+          "field": "round",
+          "expected": "1",
+          "actual": "",
+          "confidence": null,
+          "correct": false
+        },
+        {
+          "row": "1",
+          "field": "away",
+          "expected": "Unión del Mirador",
+          "actual": "Union del Mirador",
+          "confidence": 91,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "home",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva def Puente Largo",
+          "confidence": 84,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "away",
+          "expected": "Peña del Olivo",
+          "actual": "Peiia del Oliva",
+          "confidence": 66,
+          "correct": false
+        },
+        {
+          "row": "3",
+          "field": "home",
+          "expected": "Unión del Mirador",
+          "actual": "Union del Mirador",
+          "confidence": 90,
+          "correct": false
+        },
+        {
+          "row": "3",
+          "field": "away",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva del Puente Largo",
+          "confidence": 89,
+          "correct": false
+        },
+        {
+          "row": "4",
+          "field": "home",
+          "expected": "Peña del Olivo",
+          "actual": "Pefia del Olivo",
+          "confidence": 91,
+          "correct": false
+        },
+        {
+          "row": "4",
+          "field": "date",
+          "expected": "17/12/2026",
+          "actual": "17112i2026",
+          "confidence": 61,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Union del Mirador",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "1",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asociacion Deportiva def Puente Largo",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "2",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "3"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Union del Mirador",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "3",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "4"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Pefia del Olivo",
+          "resource": "calendar-low-resolution-jpeg",
+          "row": "4",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "results-normal.png",
+      "variant": "normal",
+      "milliseconds": 332.02199999999993,
+      "rows": 2,
+      "correctlyExtractedRows": 0,
+      "cells": 12,
+      "correctlyRecognizedCells": 9,
+      "incorrectCells": 3,
+      "incorrectCellsWithConfidenceAtLeast85": 3,
+      "incorrectRowsDetectedByValidation": 2,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 2,
+      "differences": [
+        {
+          "row": "1",
+          "field": "away",
+          "expected": "Unión del Mirador",
+          "actual": "Unién del Mirador",
+          "confidence": 86,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "home",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva del Puente Largo",
+          "confidence": 88,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "away",
+          "expected": "Peña del Olivo",
+          "actual": "Pena del Olivo",
+          "confidence": 95,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "results-normal",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Unién del Mirador",
+          "resource": "results-normal",
+          "row": "1",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "results-normal",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asociacion Deportiva del Puente Largo",
+          "resource": "results-normal",
+          "row": "2",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "results-low-resolution-jpeg.jpg",
+      "variant": "low-resolution-jpeg",
+      "milliseconds": 159.49479999999994,
+      "rows": 2,
+      "correctlyExtractedRows": 0,
+      "cells": 12,
+      "correctlyRecognizedCells": 7,
+      "incorrectCells": 5,
+      "incorrectCellsWithConfidenceAtLeast85": 3,
+      "incorrectRowsDetectedByValidation": 2,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 2,
+      "differences": [
+        {
+          "row": "1",
+          "field": "id",
+          "expected": "m1",
+          "actual": "mt",
+          "confidence": 85,
+          "correct": false
+        },
+        {
+          "row": "1",
+          "field": "home",
+          "expected": "Atlético de la Alameda",
+          "actual": "Allético de fa Alameda",
+          "confidence": 80,
+          "correct": false
+        },
+        {
+          "row": "1",
+          "field": "away",
+          "expected": "Unión del Mirador",
+          "actual": "Union del Mirador",
+          "confidence": 94,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "home",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacién Deportiva del Puente Largo",
+          "confidence": 88,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "away",
+          "expected": "Peña del Olivo",
+          "actual": "Pena del Olivo",
+          "confidence": 78,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "results-low-resolution-jpeg",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Allético de fa Alameda",
+          "resource": "results-low-resolution-jpeg",
+          "row": "1",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "results-low-resolution-jpeg",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asociacién Deportiva del Puente Largo",
+          "resource": "results-low-resolution-jpeg",
+          "row": "2",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "standings-normal.png",
+      "variant": "normal",
+      "milliseconds": 614.8443000000002,
+      "rows": 4,
+      "correctlyExtractedRows": 1,
+      "cells": 44,
+      "correctlyRecognizedCells": 41,
+      "incorrectCells": 3,
+      "incorrectCellsWithConfidenceAtLeast85": 2,
+      "incorrectRowsDetectedByValidation": 3,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 4,
+      "differences": [
+        {
+          "row": "2",
+          "field": "team",
+          "expected": "Unión del Mirador",
+          "actual": "Unién del Mirador",
+          "confidence": 87,
+          "correct": false
+        },
+        {
+          "row": "3",
+          "field": "team",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva del Puente Largo",
+          "confidence": 84,
+          "correct": false
+        },
+        {
+          "row": "4",
+          "field": "team",
+          "expected": "Peña del Olivo",
+          "actual": "Pena del Olivo",
+          "confidence": 95,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-normal",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-normal",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Unién del Mirador",
+          "resource": "standings-normal",
+          "row": "2",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-normal",
+          "row": "3"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asociacion Deportiva del Puente Largo",
+          "resource": "standings-normal",
+          "row": "3",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-normal",
+          "row": "4"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Pena del Olivo",
+          "resource": "standings-normal",
+          "row": "4",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "standings-low-resolution-jpeg.jpg",
+      "variant": "low-resolution-jpeg",
+      "milliseconds": 367.8738999999996,
+      "rows": 4,
+      "correctlyExtractedRows": 1,
+      "cells": 44,
+      "correctlyRecognizedCells": 39,
+      "incorrectCells": 5,
+      "incorrectCellsWithConfidenceAtLeast85": 1,
+      "incorrectRowsDetectedByValidation": 3,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 4,
+      "differences": [
+        {
+          "row": "2",
+          "field": "id",
+          "expected": "tabla-mirador",
+          "actual": "tabla:mirador",
+          "confidence": 27,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "team",
+          "expected": "Unión del Mirador",
+          "actual": "Unién del Mirador",
+          "confidence": 75,
+          "correct": false
+        },
+        {
+          "row": "3",
+          "field": "team",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asaciacion Deportiva del Puente Largo",
+          "confidence": 88,
+          "correct": false
+        },
+        {
+          "row": "4",
+          "field": "team",
+          "expected": "Peña del Olivo",
+          "actual": "Pefia del Ofivo",
+          "confidence": 82,
+          "correct": false
+        },
+        {
+          "row": "4",
+          "field": "lost",
+          "expected": "1",
+          "actual": "",
+          "confidence": null,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Unién del Mirador",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "2",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "3"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asaciacion Deportiva del Puente Largo",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "3",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "4"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Pefia del Ofivo",
+          "resource": "standings-low-resolution-jpeg",
+          "row": "4",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "scorers-normal.png",
+      "variant": "normal",
+      "milliseconds": 306.4291999999996,
+      "rows": 2,
+      "correctlyExtractedRows": 1,
+      "cells": 10,
+      "correctlyRecognizedCells": 9,
+      "incorrectCells": 1,
+      "incorrectCellsWithConfidenceAtLeast85": 1,
+      "incorrectRowsDetectedByValidation": 1,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 2,
+      "differences": [
+        {
+          "row": "2",
+          "field": "team",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asociacion Deportiva del Puente Largo",
+          "confidence": 92,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "scorers-normal",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "scorers-normal",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asociacion Deportiva del Puente Largo",
+          "resource": "scorers-normal",
+          "row": "2",
+          "field": "team"
+        }
+      ]
+    },
+    {
+      "sample": "scorers-low-resolution-jpeg.jpg",
+      "variant": "low-resolution-jpeg",
+      "milliseconds": 191.09250000000065,
+      "rows": 2,
+      "correctlyExtractedRows": 0,
+      "cells": 10,
+      "correctlyRecognizedCells": 8,
+      "incorrectCells": 2,
+      "incorrectCellsWithConfidenceAtLeast85": 1,
+      "incorrectRowsDetectedByValidation": 2,
+      "incorrectRowsNotDetectedByValidation": 0,
+      "rowsRequiringHumanReview": 2,
+      "differences": [
+        {
+          "row": "1",
+          "field": "team",
+          "expected": "Atlético de la Alameda",
+          "actual": "Atigtico de la Alameda",
+          "confidence": 86,
+          "correct": false
+        },
+        {
+          "row": "2",
+          "field": "team",
+          "expected": "Asociación Deportiva del Puente Largo",
+          "actual": "Asoclacion Deportiva del Puente Largo",
+          "confidence": 83,
+          "correct": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "scorers-low-resolution-jpeg",
+          "row": "1"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Atigtico de la Alameda",
+          "resource": "scorers-low-resolution-jpeg",
+          "row": "1",
+          "field": "team"
+        },
+        {
+          "severity": "review",
+          "code": "row-confirmation-required",
+          "message": "Human confirmation of the original row/cells is required, regardless of OCR confidence",
+          "resource": "scorers-low-resolution-jpeg",
+          "row": "2"
+        },
+        {
+          "severity": "review",
+          "code": "normalization",
+          "message": "Team name has 0 explicit correspondences: Asoclacion Deportiva del Puente Largo",
+          "resource": "scorers-low-resolution-jpeg",
+          "row": "2",
+          "field": "team"
+        }
+      ]
+    }
+  ]
+}

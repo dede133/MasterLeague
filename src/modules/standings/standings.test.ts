@@ -93,6 +93,20 @@ function published(data: CompetitionInput): PublishedStandings {
 }
 
 describe('deterministic standings', () => {
+  it('accepts entirely unknown scoring rules but never calculates a table from them', () => {
+    const data = input();
+    data.rules.points = { win: null, draw: null, loss: null };
+    expect(competitionInputSchema.safeParse(data).success).toBe(true);
+    expect(() => calculateStandings(data)).toThrow(
+      'Cannot calculate standings without scoring rules',
+    );
+    expect(
+      competitionInputSchema.safeParse({
+        ...data,
+        rules: { ...data.rules, points: { win: 3, draw: null, loss: 0 } },
+      }).success,
+    ).toBe(false);
+  });
   it('calculates both sides, points and goal difference without mutating input', () => {
     const data = input();
     const before = structuredClone(data);

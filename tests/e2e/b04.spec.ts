@@ -344,12 +344,12 @@ for (const viewport of [
       await page.evaluate(() => window.scrollTo(0, 0));
       await noOverflow(page);
       await page.screenshot({
-        path: `docs/validation/b04/${name}-${viewport.width}.png`,
+        path: `docs/validation/b05/regression/${name}-${viewport.width}.png`,
         fullPage: true,
         animations: 'disabled',
       });
       await page.screenshot({
-        path: `docs/validation/b04/${name}-${viewport.width}-viewport.png`,
+        path: `docs/validation/b05/regression/${name}-${viewport.width}-viewport.png`,
         animations: 'disabled',
       });
     };

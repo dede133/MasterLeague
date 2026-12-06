@@ -10,6 +10,7 @@ import { createFixtures, fixtureId } from '../../src/db/fixtures';
 import { seedDatabase } from '../../src/db/seed';
 import { getSportsSummary } from '../../src/db/sports';
 import { loadPortal } from '../../src/db/portal';
+import { scorerRows, scorerScopes } from '../../src/application/scorers-view';
 import {
   fixtureSelection,
   standingsScopes,
@@ -458,7 +459,7 @@ describe('B03.1 representative import on real PostgreSQL', () => {
     const { file } = createRepresentativeDemo();
     const preview = await previewImport(db, file);
     expect(preview.errors).toEqual([]);
-    expect(preview.created).toBe(539);
+    expect(preview.created).toBe(552);
     expect(await listOrganizations(db)).toHaveLength(2);
     const applied = await applyImport(db, file);
     expect(applied.errors).toEqual([]);
@@ -664,5 +665,128 @@ describe('B04 scoped sports pages on PostgreSQL', () => {
       standingsScopes((await loadPortal('liga-del-parque', context, db))!)[0]!
         .newerResults,
     ).toBe(true);
+  });
+});
+
+describe('B05 accumulated scorer rankings on PostgreSQL', () => {
+  it('uses the same reader for three divisions and selects the latest partial publication without merging history', async () => {
+    const home = (await loadPortal(
+      'liga-del-parque',
+      ['2026-27', 'liga'],
+      db,
+    ))!;
+    for (const [slug, count, rounds, games] of [
+      ['primera', 24, 14, 56],
+      ['segunda', 33, 22, 110],
+      ['tercera', 12, 14, 56],
+    ] as const) {
+      const division = home.divisions.find((d) => d.slug === slug)!;
+      const stage = home.stages.find((s) => s.divisionId === division.id)!;
+      const data = (await loadPortal(
+        'liga-del-parque',
+        ['2026-27', 'liga', stage.id],
+        db,
+      ))!;
+      const scope = scorerScopes(data)[0]!;
+      expect(scope.record!.rows).toHaveLength(count);
+      expect(data.sports.rounds).toHaveLength(rounds);
+      expect(data.sports.matches).toHaveLength(games);
+      expect(
+        scope.record!.rows.every(
+          ({ row }) =>
+            row.organizationId === home.catalog.organization.id &&
+            row.stageId === stage.id,
+        ),
+      ).toBe(true);
+      if (slug === 'tercera') {
+        expect(
+          data.sports.scorers.map((r) => r.rows.length).sort((a, b) => a - b),
+        ).toEqual([12, 24]);
+        expect(
+          new Set(scope.record!.rows.map(({ row }) => row.participantId)).size,
+        ).toBe(6);
+      }
+      for (const participant of data.sports.participants) {
+        const sum = scope
+          .record!.rows.filter(
+            ({ row }) => row.participantId === participant.id,
+          )
+          .reduce((total, { row }) => total + row.goals, 0);
+        const publishedTeamGoals = data.sports.snapshots[0]!.rows.find(
+          (r) => r.participantId === participant.id,
+        )!.goalsFor!;
+        expect(sum).toBeLessThanOrEqual(publishedTeamGoals);
+      }
+    }
+  });
+  it('preserves both homonyms, ranks while filtering, unknown positions and row evidence', async () => {
+    const home = (await loadPortal(
+      'liga-del-parque',
+      ['2026-27', 'liga'],
+      db,
+    ))!;
+    const stage = home.stages.find(
+      (s) =>
+        s.divisionId === home.divisions.find((d) => d.slug === 'segunda')!.id,
+    )!;
+    const data = (await loadPortal(
+      'liga-del-parque',
+      ['2026-27', 'liga', stage.id],
+      db,
+    ))!;
+    const record = scorerScopes(data)[0]!.record!;
+    const names = scorerRows(
+      record,
+      { buscar: 'alex cerezo' },
+      data.sports.participants,
+    ).rows;
+    expect(names).toHaveLength(2);
+    expect(new Set(names.map(({ row }) => row.sourcePlayerKey)).size).toBe(2);
+    const item = names[1]!;
+    const team = data.sports.participants.find(
+      (p) => p.id === item.row.participantId,
+    )!.teamId;
+    expect(
+      scorerRows(
+        record,
+        { equipo: team, buscar: 'alex cerezo' },
+        data.sports.participants,
+      ).rows.map((r) => r.position),
+    ).toEqual([item.position]);
+    expect(record.rows.filter(({ row }) => row.rank === null)).toHaveLength(1);
+    expect(
+      record.rows.every(
+        (r) =>
+          r.locator && r.source && r.observedAt && r.sourceKind === 'synthetic',
+      ),
+    ).toBe(true);
+    expect(
+      await loadPortal('demo-a', ['a-2099', 'liga-a', stage.id], db),
+    ).toBeNull();
+  });
+  it('keeps A ties, scopes without individuals and other seasons isolated', async () => {
+    const a = (await loadPortal(
+      'demo-a',
+      ['a-2099', 'liga-a', fixtureId('a-stage-1')],
+      db,
+    ))!;
+    expect(
+      scorerRows(
+        scorerScopes(a)[0]!.record!,
+        {},
+        a.sports.participants,
+      ).rows.map((r) => r.position),
+    ).toEqual([1, 1]);
+    const b = (await loadPortal(
+      'demo-b',
+      ['b-2098', 'torneo-b', fixtureId('b-groups'), fixtureId('b-group-1')],
+      db,
+    ))!;
+    expect(b.sports.scorers).toHaveLength(0);
+    expect(scorerScopes(b)[0]!.record).toBeUndefined();
+    const nextSeason = (await loadPortal('demo-b', ['b-2099', 'liga-b'], db))!;
+    expect(nextSeason.sports.scorers).toHaveLength(0);
+    const cup = (await loadPortal('liga-del-parque', ['2026-27', 'copa'], db))!;
+    expect(cup.sports.scorers).toHaveLength(0);
   });
 });

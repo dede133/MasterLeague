@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { getDatabase } from '../db/client';
 import { listOrganizations } from '../db/catalog';
-import { organizationPath } from '../db/portal';
 import { brandStyle } from '../config/branding';
+import { organizationPath } from '../db/portal';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +18,7 @@ export default async function Home() {
       <nav aria-label="Organizaciones">
         <ul>
           {organizations.map((org) => (
-            <li key={org.id} style={brandStyle(org.slug)}>
+            <li key={org.id} style={brandStyle(org.branding?.primaryColor)}>
               <Link href={organizationPath(org.slug)}>
                 <strong>{org.name}</strong>
                 <span>

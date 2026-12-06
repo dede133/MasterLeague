@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
+  type AnyPgColumn,
   pgTable,
   pgEnum,
   uuid,
@@ -77,9 +78,9 @@ export const competitions = pgTable(
     seasonId: uuid('season_id').notNull(),
     slug: text('slug').notNull(),
     name: text('name').notNull(),
-    winPoints: integer('win_points').notNull(),
-    drawPoints: integer('draw_points').notNull(),
-    lossPoints: integer('loss_points').notNull(),
+    winPoints: integer('win_points'),
+    drawPoints: integer('draw_points'),
+    lossPoints: integer('loss_points'),
     tieBreakers: text('tie_breakers').array().$type<Rules['tieBreakers']>(),
   },
   (t) => [
@@ -125,6 +126,7 @@ export const stages = pgTable(
     name: text('name').notNull(),
     order: integer('sort_order').notNull(),
     kind: stageKind('kind').notNull(),
+    qualification: text('qualification'),
   },
   (t) => [
     unique().on(t.organizationId, t.id),
@@ -333,11 +335,48 @@ export const rounds = pgTable(
   (t) => [
     unique().on(t.organizationId, t.stageId, t.id),
     unique().on(t.stageId, t.order),
+    unique().on(t.organizationId, t.id),
     foreignKey({
       columns: [t.organizationId, t.stageId],
       foreignColumns: [stages.organizationId, stages.id],
     }),
     check('positive_round_order', sql`${t.order} > 0`),
+  ],
+);
+
+export const ties = pgTable(
+  'ties',
+  {
+    ...stageColumns(),
+    roundId: uuid('round_id').notNull(),
+    label: text('label').notNull(),
+    order: integer('sort_order').notNull(),
+    expectedMatches: integer('expected_matches').notNull(),
+    winnerParticipantId: uuid('winner_participant_id'),
+    evidenceId: uuid('evidence_id').notNull(),
+  },
+  (t) => [
+    unique().on(t.organizationId, t.stageId, t.roundId, t.id),
+    foreignKey({
+      columns: [t.organizationId, t.stageId, t.roundId],
+      foreignColumns: [rounds.organizationId, rounds.stageId, rounds.id],
+    }),
+    foreignKey({
+      columns: [t.organizationId, t.stageId, t.winnerParticipantId],
+      foreignColumns: [
+        stageEntries.organizationId,
+        stageEntries.stageId,
+        stageEntries.id,
+      ],
+    }),
+    foreignKey({
+      columns: [t.organizationId, t.evidenceId],
+      foreignColumns: [evidence.organizationId, evidence.id],
+    }),
+    check(
+      'tie_positive_counts',
+      sql`${t.order} > 0 AND ${t.expectedMatches} > 0`,
+    ),
   ],
 );
 
@@ -347,6 +386,10 @@ export const matches = pgTable(
     ...stageColumns(),
     groupId: uuid('group_id'),
     roundId: uuid('round_id').notNull(),
+    tieId: uuid('tie_id'),
+    leg: integer('leg'),
+    homePenalties: integer('home_penalties'),
+    awayPenalties: integer('away_penalties'),
     homeParticipantId: uuid('home_participant_id'),
     awayParticipantId: uuid('away_participant_id'),
     homeSlot: text('home_slot'),
@@ -364,6 +407,24 @@ export const matches = pgTable(
   },
   (t) => [
     unique().on(t.organizationId, t.id),
+    foreignKey({
+      columns: [t.organizationId, t.stageId, t.roundId, t.tieId],
+      foreignColumns: [
+        ties.organizationId,
+        ties.stageId,
+        ties.roundId,
+        ties.id,
+      ],
+    }),
+    unique().on(t.tieId, t.leg),
+    check(
+      'match_leg',
+      sql`(${t.tieId} IS NULL AND ${t.leg} IS NULL) OR (${t.tieId} IS NOT NULL AND ${t.leg} IS NOT NULL AND ${t.leg} > 0)`,
+    ),
+    check(
+      'match_penalties',
+      sql`(${t.homePenalties} IS NULL AND ${t.awayPenalties} IS NULL) OR (${t.status} = 'finished' AND ${t.homePenalties} IS NOT NULL AND ${t.awayPenalties} IS NOT NULL AND ${t.homePenalties} >= 0 AND ${t.awayPenalties} >= 0 AND ${t.homePenalties} <> ${t.awayPenalties})`,
+    ),
     foreignKey({
       columns: [t.organizationId, t.stageId, t.roundId],
       foreignColumns: [rounds.organizationId, rounds.stageId, rounds.id],
@@ -633,7 +694,7 @@ export const externalIdentities = pgTable(
     index('external_identity_target_idx').on(t.organizationId, t.targetId),
     check(
       'identity_entity_type',
-      sql`${t.entityType} IN ('season','competition','division','stage','group','team','facility','pitch','entry','participant','round','match','bye','adjustment','ranking','standing','scorer')`,
+      sql`${t.entityType} IN ('season','competition','division','stage','group','team','facility','pitch','entry','participant','round','match','bye','adjustment','ranking','standing','scorer','tie','document','bulletin','sanction','recognition','organizationInfo')`,
     ),
   ],
 );
@@ -679,5 +740,135 @@ export const teamAliases = pgTable(
       t.competitionId,
       t.normalizedName,
     ),
+  ],
+);
+
+// Small public-information records; optional scope retains organization-wide publications.
+const publicationColumns = () => ({
+  ...base(),
+  seasonId: uuid('season_id'),
+  competitionId: uuid('competition_id'),
+  publishedAt: timestamp('published_at', { withTimezone: true }),
+  evidenceId: uuid('evidence_id').notNull(),
+});
+const publicationKeys = (t: {
+  organizationId: AnyPgColumn;
+  id: AnyPgColumn;
+  seasonId: AnyPgColumn;
+  competitionId: AnyPgColumn;
+  evidenceId: AnyPgColumn;
+}) => [
+  unique().on(t.organizationId, t.id),
+  foreignKey({
+    columns: [t.organizationId, t.seasonId],
+    foreignColumns: [seasons.organizationId, seasons.id],
+  }),
+  foreignKey({
+    columns: [t.organizationId, t.competitionId],
+    foreignColumns: [competitions.organizationId, competitions.id],
+  }),
+  foreignKey({
+    columns: [t.organizationId, t.evidenceId],
+    foreignColumns: [evidence.organizationId, evidence.id],
+  }),
+];
+export const documents = pgTable(
+  'documents',
+  {
+    ...publicationColumns(),
+    title: text('title').notNull(),
+    category: text('category').notNull(),
+    description: text('description'),
+    version: text('version'),
+    href: text('href').notNull(),
+  },
+  (t) => publicationKeys(t),
+);
+export const bulletins = pgTable(
+  'bulletins',
+  {
+    ...publicationColumns(),
+    title: text('title').notNull(),
+    kind: text('kind').notNull(),
+    body: text('body').notNull(),
+    documentId: uuid('document_id'),
+    href: text('href'),
+  },
+  (t) => [
+    ...publicationKeys(t),
+    foreignKey({
+      columns: [t.organizationId, t.documentId],
+      foreignColumns: [documents.organizationId, documents.id],
+    }),
+  ],
+);
+export const sanctions = pgTable(
+  'sanctions',
+  {
+    ...publicationColumns(),
+    roundId: uuid('round_id'),
+    teamId: uuid('team_id'),
+    playerName: text('player_name'),
+    kind: text('kind').notNull(),
+    description: text('description').notNull(),
+    status: text('status'),
+    documentId: uuid('document_id'),
+  },
+  (t) => [
+    ...publicationKeys(t),
+    foreignKey({
+      columns: [t.organizationId, t.roundId],
+      foreignColumns: [rounds.organizationId, rounds.id],
+    }),
+    foreignKey({
+      columns: [t.organizationId, t.teamId],
+      foreignColumns: [teams.organizationId, teams.id],
+    }),
+    foreignKey({
+      columns: [t.organizationId, t.documentId],
+      foreignColumns: [documents.organizationId, documents.id],
+    }),
+  ],
+);
+export const recognitions = pgTable(
+  'recognitions',
+  {
+    ...publicationColumns(),
+    rankingName: text('ranking_name').notNull(),
+    playerName: text('player_name').notNull(),
+    teamId: uuid('team_id'),
+    rank: integer('rank'),
+    value: text('value'),
+    unit: text('unit'),
+  },
+  (t) => [
+    ...publicationKeys(t),
+    foreignKey({
+      columns: [t.organizationId, t.teamId],
+      foreignColumns: [teams.organizationId, teams.id],
+    }),
+    check('recognition_rank', sql`${t.rank} IS NULL OR ${t.rank} > 0`),
+  ],
+);
+export const organizationInfo = pgTable(
+  'organization_info',
+  {
+    ...base(),
+    description: text('description'),
+    contact: text('contact'),
+    email: text('email'),
+    phone: text('phone'),
+    address: text('address'),
+    website: text('website'),
+    hours: text('hours'),
+    links: jsonb('links').$type<{ label: string; href: string }[]>(),
+    evidenceId: uuid('evidence_id').notNull(),
+  },
+  (t) => [
+    unique().on(t.organizationId),
+    foreignKey({
+      columns: [t.organizationId, t.evidenceId],
+      foreignColumns: [evidence.organizationId, evidence.id],
+    }),
   ],
 );

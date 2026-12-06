@@ -33,7 +33,7 @@ Para crear una organización se requiere `organization.data` con `name`, `timezo
 
 `source.key` es estable dentro de la organización; nombre, URI y adaptador son metadatos modificables. `source.targetId` sirve para vincular explícitamente una fuente previa sin clave, como la del seed B01. No se identifica una fuente automáticamente por una URL mutable. Una clave ya vinculada no se reasigna a otra fuente.
 
-La fuente y organización deben conservar la misma clase de datos. No se permite relabelar datos sintéticos como oficiales. Una declaración oficial exige `permission: "authorized"` y `authorizationReference` no vacío. Esto comprueba la declaración del operador, **no acredita jurídicamente una licencia**. La autorización y extracción real de Estadi siguen pendientes; los ejemplos de este proyecto son sintéticos.
+La fuente y organización deben conservar la misma clase de datos. No se permite relabelar datos sintéticos como oficiales. Una declaración oficial exige `permission: "authorized"` y `authorizationReference` no vacío. La referencia puede documentar una licencia o una base legal autoevaluada; el motor solo valida la declaración del operador, **no acredita permiso del titular ni legalidad**. B08.1 registró en un lote privado y acotado la evaluación del art. 134.1–3 para hechos no sustanciales; no implica licencia expresa ni habilita otras extracciones.
 
 ## Registros y referencias
 
@@ -72,6 +72,29 @@ Los tipos de organización general usan claves por fuente/organización. Los tip
 Los campos se envían con los nombres del contrato, no los nombres SQL. Por ejemplo, `result` es una pareja atómica `{ "homeGoals": 0, "awayGoals": 0 }`; no se aceptan `homeGoals` o `awayGoals` sueltos en `data`. Los campos exigidos al crear un registro corresponden al modelo B01. No se rellenan nombres, puntos, estados o zonas horarias ausentes: una creación incompleta queda bloqueada en preview/apply. `timezone` debe ser una zona reconocida; fechas `YYYY-MM-DD`, horas `HH:mm` o `HH:mm:ss`, timestamps ISO con zona. No se convierte una fecha/hora local incompleta a un instante.
 
 ## Actualización parcial: omitido, desconocido y borrado
+
+### Extensión compatible B06
+
+El contrato sigue en v1: todos los archivos anteriores siguen siendo válidos. Se añaden seis tipos, sin sustituir el motor, identidades, preview, transacciones ni evidencias. Los registros nuevos también admiten parches y `null`/`$clear` en campos opcionales.
+
+| Tipo               | Ámbito de identidad | Datos                                                                                                                                    |
+| ------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `tie`              | Competición         | `stage`, `round`, `label`, `order`, `expectedMatches` positivos, `winner` opcional (participante de fase publicado)                      |
+| `document`         | Organización        | `title`, `category` competition/disciplinary/specific/information, `href`; `description`, `version`, `season`, `publishedAt` opcionales  |
+| `bulletin`         | Organización        | `title`, `kind` general/announcement/resolution, `body`; `season`, `publishedAt`, `document`, `href` opcionales                          |
+| `sanction`         | Organización        | `kind`, `description`; `season`, `publishedAt`, `round`, `team`, `playerName`, `status`, `document` opcionales                           |
+| `recognition`      | Organización        | `rankingName`, `playerName`; `season`, `publishedAt`, `team`, `rank` positivo, `value` textual y `unit` opcionales                       |
+| `organizationInfo` | Organización        | Una fila por organización; `description`, `contact`, `email`, `phone`, `address`, `website`, `hours`, `links: [{label,href}]` opcionales |
+
+Las cuatro publicaciones admiten `competition` opcional en el encabezado del registro. No se repite dentro de `data`. Su identidad sigue siendo de organización aunque estén vinculadas a competición; no se reubican mediante parches. Si una publicación ya vinculada se corrige, hay que conservar ese encabezado. La temporada debe corresponder con la competición cuando ambas consten; una jornada disciplinaria exige su competición. Los documentos asociados pueden ser generales o compartir ámbito. No se admiten enlaces entre organizaciones.
+
+`stage.data.qualification` añade información publicada de acceso a fases posteriores, sin cálculo de clasificados. `match.data.tie` y `leg` se aportan juntos: vinculan encuentros a una eliminatoria de la misma fase/ronda; `leg` es positivo, único dentro del cruce y no supera `expectedMatches`. Se admiten varios encuentros por ronda si están diferenciados por cruce/encuentro; el rechazo B01 de duplicados sin esa información permanece. Más de dos participantes distintos en un cruce se bloquea. Los participantes pendientes siguen usando `homeSlot`/`awaySlot`, sin equipos inventados.
+
+`homePenalties` y `awayPenalties` son cantidades opcionales independientes de los goles del encuentro. Cuando existen, ambas deben constar, ser distintas y pertenecer a un finalizado de fase eliminatoria. No se exige empate en ese encuentro: puede decidir una eliminatoria de varios partidos. Un cambio a pendiente exige retirar expresamente los penaltis, además del resultado. `winner` es exclusivamente el clasificado publicado; no se deduce del marcador, suma ni penaltis. Debe participar en el cruce, pero se conserva la decisión publicada sin sustituirla por un cálculo.
+
+Los enlaces públicos aceptan HTTP(S) y archivos autorizados bajo `/examples/` o `/documents/`, sin segmentos de recorrido ni protocolos ejecutables. No se presupone extensión o MIME PDF. El importador registra referencias, no descarga archivos. La autorización se declara y revisa como en B02; no se comprueba jurídicamente. No hay carga de archivos, CMS, votaciones, sincronización ni borrados implícitos. Una sanción no crea, modifica ni replica ajustes de puntos.
+
+Ejemplos completos generables: [representative.json](../fixtures/imports/representative.json), `src/adapters/b06-synthetic.ts` y `npm run demo:b06` (Parque más información sintética A/B). Las pruebas usan bases temporales para rechazos e importaciones repetidas.
 
 Todos los `data` son parches. La validez deportiva se evalúa después de combinarlos con PostgreSQL:
 
@@ -153,6 +176,14 @@ Códigos: 0 operación correcta (incluida consulta de un lote fallido), 2 contra
 
 ## Adaptadores y límites
 
-`src/adapters/local-synthetic.ts` transforma los fixtures B01 y no escribe PostgreSQL. El motor no lo importa. El futuro adaptador de Estadi vivirá en `src/adapters/estadi-atletisme/`, producirá este contrato y no escribirá directamente tablas deportivas. Ese directorio no se crea hasta disponer de trabajo autorizado que lo necesite.
+`src/adapters/local-synthetic.ts` transforma los fixtures B01 y no escribe PostgreSQL. El motor no lo importa. B07 incorpora `src/adapters/estadi-atletisme.ts`: inventario y configuración aislados, bloqueados por permiso pendiente; no datos deportivos reales ni escrituras directas.
 
-No hay scraper, OCR, IA externa, CSV genérico, cron, cola, sincronización periódica, UI administrativa o resolución de cuadros. Se carga en memoria el estado de una organización: suficiente para V1 amateur, sin prueba de carga a gran escala. Las referencias polimórficas del mapa de identidades se validan en el motor; sus padres organización/fuente/competición/evidencia tienen FK. Un editor SQL privilegiado sigue pudiendo dañar manualmente un mapa y será detectado al resolverlo. No se implementa autorización multiusuario.
+El motor B02 no obtiene fuentes ni hace OCR. B07 añade esas etapas fuera del motor, con CSV/HTML/JSON configurados y OCR local revisado. Sin IA externa, cron, cola, sincronización programada o UI administrativa. Se carga en memoria el estado de una organización: suficiente para V1 amateur, sin prueba de carga a gran escala. Las referencias polimórficas del mapa de identidades se validan en el motor; sus padres organización/fuente/competición/evidencia tienen FK. Un editor SQL privilegiado sigue pudiendo dañar manualmente un mapa y será detectado al resolverlo. No se implementa autorización multiusuario.
+
+## Integración B07 sin cambiar el contrato
+
+La extracción produce el mismo JSON v1, incluidos tipos B06. No se cambian esquema PostgreSQL, registro de entidades ni motor B02. La CLI original sigue disponible con los mismos códigos y garantías. El manifiesto de extracción y el archivo de revisión son formatos de staging separados, no nuevas versiones del contrato. El marcador tabular `~` se traduce a clear explícito antes de generar JSON; nunca llega como un valor deportivo literal.
+
+El flujo [EXTRACTION](EXTRACTION.md) conserva originales/localizadores, exige revisión de OCR y fuentes oficiales, vuelve a normalizar antes de preview/apply y bloquea candidatos manipulados. Advertencias publicadas/calculadas siguen conservando ambos valores. El formato genérico de registros permite alimentar todas las entidades admitidas por B02; no acredita un parser de cada página real.
+
+Una compensación acotada reconstruye un parche inverso del último lote aceptado de organización/fuente, solo si no creó entidades, alias o vinculaciones y los valores actuales coinciden con sus after-images. Reutiliza preview/apply B02 y bloqueo transaccional. No borra entidades ni historial y rechaza lotes anteriores o modificados después. Para otras correcciones debe prepararse un nuevo parche explícito. La atomicidad de PostgreSQL no incluye los archivos locales de staging; ante interrupción tras commit, consultar el lote y repetir de forma idempotente.

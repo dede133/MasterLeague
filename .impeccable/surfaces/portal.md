@@ -44,3 +44,17 @@ FIRST VIEWPORT: contexto aceptado compacto, pestaña activa y controles etiqueta
 FORM: extensión en código de la dirección aceptada; ninguna comp nueva. Referencia visual principal Liga del Parque; A/B verifican reglas alternativas, discrepancias y aislamiento. Goleadores/B05 y cuadros completos/B06 siguen pendientes.
 
 FINISH: capturas reales 390/768/1440/1920, revisión acotada, reviewer fresco y comprobación documental, sin ampliar el alcance.
+
+## B05 — goleadores y consolidación; extensión de B03.1/B04 aceptados
+
+THESIS: consultar goleadores de la publicación y encontrar un jugador o equipo sin alterar sus posiciones ni perder el contexto deportivo.
+
+OWN-WORLD: mismos tokens, tablas compactas, escudos, números y navegación. Sin rediseño, fotos de jugadores ni elementos decorativos nuevos. Implementación en código, sin comp ni raster nuevos.
+
+STORY: pestaña Goleadores operativa; filtro de equipo y búsqueda GET con URL, orden publicado o posiciones por goles explícitamente limitadas a las filas disponibles. Homónimos conservan filas distintas. Una publicación parcial no acredita plantillas completas; vacíos sin relleno. Resumen de tres filas bajo la clasificación solo si hay datos. Divisiones/temporadas/organizaciones comparten lectura y componentes; no clasificación de liga en navegación eliminatoria.
+
+FIRST VIEWPORT: en 390×844, pestaña Goleadores completa y primer jugador visible antes de 700px; buscar/equipo etiquetados, cobertura breve y fuente antes de tabla. Equipo debajo del jugador en móvil; escritorio en columna propia. Resto del portal conserva jerarquía B04 y prioridad de resultados, encuentros y tabla.
+
+FORM: tabla deportiva, cuatro columnas en escritorio y tres visuales en móvil con equipo bajo jugador. Posición y goles alineados, nombres largos envueltos, sin podio ni perfiles. Liga del Parque con 24/33/12 filas disponibles y A/B para vacíos/empates/temporadas. B06 y demás funciones siguen pendientes.
+
+FINISH: capturas reales 390/768/1440/1920, revisión acotada, reviewer fresco y comprobación documental. Sin commits, pushes, publicaciones ni B06.

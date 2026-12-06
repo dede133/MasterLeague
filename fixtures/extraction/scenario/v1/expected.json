@@ -1,0 +1,44 @@
+{
+  "calendar": [
+    {
+      "id": "m1",
+      "round": "1",
+      "home": "Atletico Alameda",
+      "away": "Unión del Mirador",
+      "date": "10/12/2026",
+      "time": "18:00",
+      "pitch": "Principal",
+      "status": "pending"
+    },
+    {
+      "id": "m2",
+      "round": "1",
+      "home": "Asociación Deportiva del Puente Largo",
+      "away": "Peña del Olivo",
+      "date": "10/12/2026",
+      "time": "19:00",
+      "pitch": "Principal",
+      "status": "pending"
+    },
+    {
+      "id": "m3",
+      "round": "2",
+      "home": "Unión del Mirador",
+      "away": "Asociación Deportiva del Puente Largo",
+      "date": "17/12/2026",
+      "time": "",
+      "pitch": "",
+      "status": "pending"
+    },
+    {
+      "id": "m4",
+      "round": "2",
+      "home": "Peña del Olivo",
+      "away": "Atlético de la Alameda",
+      "date": "17/12/2026",
+      "time": "20:00",
+      "pitch": "Principal",
+      "status": "pending"
+    }
+  ]
+}

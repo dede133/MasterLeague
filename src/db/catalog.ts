@@ -16,6 +16,7 @@ export function listOrganizations(db: Database) {
       slug: organizations.slug,
       name: organizations.name,
       dataKind: organizations.dataKind,
+      branding: organizations.branding,
     })
     .from(organizations)
     .orderBy(asc(organizations.name));

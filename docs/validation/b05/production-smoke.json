@@ -1,0 +1,26 @@
+[
+  {
+    "division": "Primera División",
+    "url": "/o/liga-del-parque/2026-27/liga/302904cd-289d-48b8-a512-e04113f8cae4/goleadores",
+    "status": 200,
+    "rows": 24,
+    "overflow": false,
+    "firstNameTop": 671.4375
+  },
+  {
+    "division": "Segunda División",
+    "url": "/o/liga-del-parque/2026-27/liga/df7d745b-2d14-4894-8337-2a49f1ce1f5d/goleadores",
+    "status": 200,
+    "rows": 33,
+    "overflow": false,
+    "firstNameTop": 671.4375
+  },
+  {
+    "division": "Tercera División",
+    "url": "/o/liga-del-parque/2026-27/liga/ee4d8d4f-47f5-408f-b363-fede882c9c6e/goleadores",
+    "status": 200,
+    "rows": 12,
+    "overflow": false,
+    "firstNameTop": 671.4375
+  }
+]

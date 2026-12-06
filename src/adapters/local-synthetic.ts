@@ -7,6 +7,12 @@ import {
 } from '../modules/imports/contract';
 
 const fields: Record<EntityType, string[]> = {
+  tie: [],
+  document: [],
+  bulletin: [],
+  sanction: [],
+  recognition: [],
+  organizationInfo: [],
   season: ['slug', 'label', 'startsOn', 'endsOn'],
   competition: [
     'slug',
@@ -110,6 +116,12 @@ export function adaptSyntheticFixtures(
     (source) => source.organizationId === organization.id,
   )!;
   const collections: Record<EntityType, Record<string, unknown>[]> = {
+    tie: [],
+    document: [],
+    bulletin: [],
+    sanction: [],
+    recognition: [],
+    organizationInfo: [],
     season: fixtures.seasons,
     competition: fixtures.competitions,
     division: fixtures.divisions,

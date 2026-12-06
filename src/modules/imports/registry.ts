@@ -26,6 +26,16 @@ function definition(
 const stage = { type: 'stage', column: 'stageId' } as const;
 const group = { type: 'group', column: 'groupId', nullable: true } as const;
 const participant = { type: 'participant', column: 'participantId' } as const;
+const publicationNullable = ['seasonId', 'competitionId', 'publishedAt'];
+const publicationLinks = {
+  season: { type: 'season', column: 'seasonId', nullable: true },
+} as const;
+const teamLink = { type: 'team', column: 'teamId', nullable: true } as const;
+const documentLink = {
+  type: 'document',
+  column: 'documentId',
+  nullable: true,
+} as const;
 export const registry: Record<EntityType, Definition> = {
   season: definition(
     tables.seasons,
@@ -36,8 +46,8 @@ export const registry: Record<EntityType, Definition> = {
   competition: definition(
     tables.competitions,
     false,
-    ['seasonId', 'slug', 'name', 'winPoints', 'drawPoints', 'lossPoints'],
-    ['tieBreakers'],
+    ['seasonId', 'slug', 'name'],
+    ['winPoints', 'drawPoints', 'lossPoints', 'tieBreakers'],
     { season: { type: 'season', column: 'seasonId' } },
     ['seasonId'],
   ),
@@ -51,7 +61,7 @@ export const registry: Record<EntityType, Definition> = {
     tables.stages,
     true,
     ['competitionId', 'name', 'order', 'kind'],
-    ['divisionId'],
+    ['divisionId', 'qualification'],
     { division: { type: 'division', column: 'divisionId', nullable: true } },
   ),
   group: definition(
@@ -91,6 +101,23 @@ export const registry: Record<EntityType, Definition> = {
     { stage },
     ['stageId'],
   ),
+  tie: definition(
+    tables.ties,
+    true,
+    ['stageId', 'roundId', 'label', 'order', 'expectedMatches'],
+    ['winnerParticipantId'],
+    {
+      stage,
+      round: { type: 'round', column: 'roundId' },
+      winner: {
+        type: 'participant',
+        column: 'winnerParticipantId',
+        nullable: true,
+      },
+    },
+    ['stageId', 'roundId'],
+    true,
+  ),
   match: definition(
     tables.matches,
     true,
@@ -108,9 +135,14 @@ export const registry: Record<EntityType, Definition> = {
       'homeGoals',
       'awayGoals',
       'resultEvidenceId',
+      'tieId',
+      'leg',
+      'homePenalties',
+      'awayPenalties',
     ],
     {
       stage,
+      tie: { type: 'tie', column: 'tieId', nullable: true },
       group,
       round: { type: 'round', column: 'roundId' },
       home: {
@@ -172,6 +204,72 @@ export const registry: Record<EntityType, Definition> = {
     ],
     { stage, snapshot: { type: 'ranking', column: 'snapshotId' }, participant },
     ['stageId', 'snapshotId', 'participantId'],
+    true,
+  ),
+  document: definition(
+    tables.documents,
+    false,
+    ['title', 'category', 'href'],
+    [...publicationNullable, 'description', 'version'],
+    publicationLinks,
+    ['seasonId', 'competitionId'],
+    true,
+  ),
+  bulletin: definition(
+    tables.bulletins,
+    false,
+    ['title', 'kind', 'body'],
+    [...publicationNullable, 'documentId', 'href'],
+    { ...publicationLinks, document: documentLink },
+    ['seasonId', 'competitionId'],
+    true,
+  ),
+  sanction: definition(
+    tables.sanctions,
+    false,
+    ['kind', 'description'],
+    [
+      ...publicationNullable,
+      'roundId',
+      'teamId',
+      'playerName',
+      'status',
+      'documentId',
+    ],
+    {
+      ...publicationLinks,
+      round: { type: 'round', column: 'roundId', nullable: true },
+      team: teamLink,
+      document: documentLink,
+    },
+    ['seasonId', 'competitionId'],
+    true,
+  ),
+  recognition: definition(
+    tables.recognitions,
+    false,
+    ['rankingName', 'playerName'],
+    [...publicationNullable, 'teamId', 'rank', 'value', 'unit'],
+    { ...publicationLinks, team: teamLink },
+    ['seasonId', 'competitionId'],
+    true,
+  ),
+  organizationInfo: definition(
+    tables.organizationInfo,
+    false,
+    [],
+    [
+      'description',
+      'contact',
+      'email',
+      'phone',
+      'address',
+      'website',
+      'hours',
+      'links',
+    ],
+    {},
+    [],
     true,
   ),
   scorer: definition(

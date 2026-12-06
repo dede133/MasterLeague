@@ -1,19 +1,11 @@
 import type { CSSProperties } from 'react';
 
 // Presentation configuration only. Database branding takes precedence; no sporting logic.
-const organizationThemes: Record<string, string> = {
-  'demo-a': '#166348',
-  'demo-b': '#314ca0',
-};
-
-export function brandStyle(
-  slug: string,
-  configuredColor?: string,
-): CSSProperties {
+export function brandStyle(configuredColor?: string): CSSProperties {
   const accent =
     configuredColor && /^#[0-9a-f]{6}$/i.test(configuredColor)
       ? configuredColor
-      : (organizationThemes[slug] ?? '#166348');
+      : '#166348';
   const rgb = [1, 3, 5].map(
     (offset) => parseInt(accent.slice(offset, offset + 2), 16) / 255,
   );

@@ -1,8 +1,8 @@
-# Arquitectura implementada — B01, B02 y B03
+# Arquitectura implementada — B01 a B07
 
 B03.1 refina la presentación sin modificar stack, esquema, migraciones, dominio o motor. `src/db/portal.ts` carga la navegación de toda la temporada y valida explícitamente que la fase seleccionada pertenece a la competición antes de consultar resúmenes; las consultas deportivas siguen acotadas. `src/adapters/representative-synthetic.ts` genera un tercer contrato B02 propio, aplicado con la CLI existente. Datos/reproducción en [DEMO_DATA](DEMO_DATA.md), componentes y composición en [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 
-Monolito modular: una aplicación Next.js, una base PostgreSQL y un único proyecto npm. Sin servicios adicionales, autenticación, RLS, panel de administración ni conexiones a fuentes deportivas externas. B00 queda como evidencia histórica en [su informe](B00_REPORT.md); la autorización del usuario de B01 amplía el núcleo inicial para incluir fases, grupos y rankings en persistencia, sin desarrollar las vistas de B05/B06.
+Monolito modular: una aplicación Next.js, una base PostgreSQL y un único proyecto npm. Sin servicios adicionales, autenticación, RLS ni panel de administración. B07 prepara obtención externa autorizada; no existe conexión deportiva real habilitada. B00 queda como evidencia histórica en [su informe](B00_REPORT.md). B01 incorporó fases, grupos y rankings en persistencia; B03–B06 añaden vistas públicas e información complementaria; B07 incorpora extracción y actualización local descritas abajo.
 
 ## Stack verificado
 
@@ -37,7 +37,8 @@ src/config/                      configuración visual por organización
 src/modules/competitions/        contratos Zod y auditoría de coherencia
 src/modules/standings/           cálculo y comparación puros
 src/modules/imports/             contrato, resolución, plan, validación y transacción
-src/adapters/                    adaptador local sintético, sin llamadas externas
+src/modules/extraction/          adquisición permitida, parsing/OCR, revisión, pipeline y recuperación B07
+src/adapters/                    fixtures propios y configuración aislada de Estadi bloqueada por defecto
 src/db/                         esquema, conexión, catálogo, fixtures y seed
 scripts/                        entorno local, migraciones, seed, Playwright
 drizzle/                        migraciones y snapshots de esquema
@@ -93,7 +94,7 @@ FK y CHECK protegen organización, temporada, división, fase, grupo, campo, evi
 
 Índices para catálogo por organización/temporada, fases y participaciones por ámbito, partidos por fase/grupo/jornada y fecha, rankings por fase/tipo y observaciones de fuente. Las PK y restricciones únicas aportan índices adicionales. No se imponen identidades numéricas, diez equipos, dos campos, treinta jornadas ni 3/1/0.
 
-Las fechas y horas son campos independientes y anulables. Se guarda zona y texto original, sin asumir año, convertir una hora incompleta a UTC ni inventar precisión. PostgreSQL valida los tipos DATE/TIME. No hay todavía normalización de fechas procedentes de fuentes externas.
+Las fechas y horas son campos independientes y anulables. Se guarda zona y texto original, sin asumir año, convertir una hora incompleta a UTC ni inventar precisión. PostgreSQL valida los tipos DATE/TIME. B07 normaliza ISO o día/mes/año completo según configuración explícita, sin deducir año ni zona.
 
 ### Procedencia y clasificaciones
 
@@ -123,11 +124,31 @@ El seed inserta dentro de una transacción con IDs estables y onConflictDoNothin
 
 Los tests de persistencia crean una base temporal local propia, aplican los archivos originales, vuelven a migrar y ejecutar seed y eliminan solo esa base. No se sustituyó PostgreSQL por SQLite o una simulación.
 
-## Extensión de B06, no implementada
+## Extensión B06
 
-Añadir documentos versionados/enlaces con organización, ámbito opcional temporada/competición, tipo (competición, disciplina, comité o comunicado), título, versión, vigencia conocida y evidencia. El contenido solo se conserva o publica con permiso.
+La migración `0004_safe_unicorn` añade seis tablas: `ties`, `documents`, `bulletins`, `sanctions`, `recognitions` y `organization_info`. Las eliminatorias agrupan los partidos existentes por fase/ronda; no duplican encuentros, equipos ni competiciones. `matches` recibe cruce/encuentro y penaltis opcionales; `stages` recibe información publicada de clasificación a fases siguientes. Los formatos se componen con fases `round_robin`, `groups` y `knockout`, sin un enum de Copa ni reglas por organización.
 
-Las sanciones individuales tendrán ámbito, destinatario conocido, resolución/evidencia y efecto acreditado. Un ajuste de puntos podrá referenciar esa resolución; no se convertirá automáticamente un texto disciplinario en una penalización. No se añaden ahora tablas vacías de documentos o expedientes.
+`ties` contiene etiqueta, orden, número de encuentros configurado y participante clasificado publicado opcional. Se muestran rondas horizontales en escritorio y listado vertical en móvil. No hay cálculo de avance, reglas de goles visitantes ni suma automática. El dominio conserva el rechazo de duplicados B01 y admite encuentros de la misma pareja cuando están diferenciados explícitamente por cruce y número de encuentro.
+
+Las publicaciones tienen organización, temporada/competición opcionales, fecha y evidencia; documentos añaden categoría, descripción, versión y enlace; comité añade tipo/texto/documento o enlace; sanciones añaden destinatario opcional, jornada, tipo/texto/estado y documento; reconocimientos añaden nombre de ranking, jugador, equipo, posición, valor y unidad opcionales. No hay identidad global de jugador ni cálculo de MVP. Una única fila de información contiene los contactos y enlaces opcionales de la organización; las instalaciones reutilizan `facilities`.
+
+FK compuestas protegen organización/fase/ronda y evidencia. Restricciones y triggers diferidos verifican configuración de eliminatorias, miembros, cantidades, penaltis y compatibilidad temporal/competitiva de publicaciones y documentos asociados al final de la transacción. Las migraciones anteriores se conservan. La asociación de una sanción a un documento no produce ajustes; el modelo B01 de ajustes explícitos permanece independiente, sin duplicación.
+
+`getPublications` lee registros de una sola organización, filtra sus ámbitos temporales/competitivos y recupera solo las evidencias referenciadas. No se agregan consultas por documento o jugador. Sigue siendo una lectura en memoria por organización, sin paginación ni benchmark masivo. La navegación omite documentos/comité/sanciones/destacados cuando no existen datos aplicables; los enlaces directos muestran vacíos reales. Los filtros disciplinarios son un formulario GET nativo con envío conjunto para evitar carreras entre cambios dependientes. El contrato B02 se amplía de forma compatible; detalle propietario en [IMPORTS](IMPORTS.md#extensión-compatible-b06).
+
+No se descargan documentos reales. Los archivos HTML de `public/examples/` son propios y sintéticos; se admiten enlaces a otros formatos autorizados. No se implementan CMS, expedientes internos ni formularios externos.
+
+## Extracción y actualización B07
+
+`src/modules/extraction` contiene contratos de staging, adquisición autorizada acotada, parsing CSV/HTML/JSON, OCR local, normalización, orquestación y compensación. El adaptador `src/adapters/estadi-atletisme.ts` concentra inventario y reglas de acceso específicas; ningún módulo de dominio o importación lo importa. No hay framework de crawling, servidor nuevo, cola ni CMS.
+
+El directorio local de trabajo conserva recursos por SHA-256, validadores HTTP/errores, caché de extracción por contenido/configuración/versión y revisiones por fingerprint. Los archivos se reemplazan atómicamente y un lock evita procesos simultáneos sobre el mismo trabajo. B02 conserva la autoridad transaccional y el historial de PostgreSQL; el filesystem no comparte su transacción. No se añaden tablas ni migraciones en B07.
+
+La promoción recalcula el JSON v1, exige revisión de OCR/datos oficiales y rechaza artefactos alterados o recursos requeridos fallidos. Las correcciones son literales, sin fuzzy matching ni inferencia deportiva. La compensación usa los before/after B02 para el último lote con solo actualizaciones y estado actual coincidente; no es un sistema general de undo.
+
+`parse5` interpreta HTML por cabeceras explícitas; Tesseract.js con modelo inglés local interpreta regiones PNG/JPEG/WebP preprocesadas con Sharp. Son dependencias fijadas y un único motor OCR, sin API o modelo remoto durante ejecución. La precisión sintética obliga a mantener revisión humana. Operación y límites en [EXTRACTION](EXTRACTION.md).
+
+`loadPortal` añade una consulta acotada al último `import_runs.appliedAt` aceptado de la organización. La cabecera de procedencia del pie muestra esa fecha, sin confundirla con publicación oficial o comprobación de red. No cambia el diseño general.
 
 ## Lectura deportiva B04
 
@@ -138,3 +159,11 @@ El catch-all App Router resuelve el contexto y reconoce los sufijos `calendario`
 `SportsPage` comparte filtros y filas entre calendario/resultados y presenta la tabla completa con fuentes separadas. Los datos se leen en servidor y los selects nativos navegan mediante URL; no se añaden endpoints, tablas, dependencias ni un estado global cliente. Las páginas cargan el conjunto acotado de una competición/fase para filtrar y calcular, no todas las organizaciones. No hay paginación SQL ni benchmark de competiciones masivas; la referencia probada es 110 encuentros de una división.
 
 Los E2E crean su propia base temporal local a través del runner, aplican las migraciones y seed originales y añaden Liga del Parque mediante B02. Los casos de una competición vacía y temporada sin disputar pertenecen solo a esa base. Se elimina únicamente el nombre aleatorio validado creado por ese proceso. Las pruebas PostgreSQL siguen usando sus bases independientes. Sin cambios de esquema, dominio, importador o fixtures A/B/C de trabajo.
+
+## Rankings individuales B05
+
+El mismo modelo `ranking_snapshots`/`scorer_rows` cubre publicaciones acumuladas, sin una entidad nueva de jugador ni eventos de gol por partido. La lectura deportiva incorpora metadatos de ambos tipos de ranking en la consulta existente y lee las filas de goleadores con evidencia propia en un conjunto acotado por organización/fase. Grupos conservan coincidencia exacta. No hay consultas por jugador ni agregación entre snapshots: se elige la publicación más reciente por fecha publicada, observación y desempate estable por ID.
+
+`application/scorers-view.ts` prepara posiciones y filtra. Conserva cada fila y clave de fuente; ni nombres iguales ni claves repetidas en distintos equipos fusionan registros. El orden publicado conserva posiciones incluso cuando no siguen los goles. Por goles calcula puestos compartidos entre las filas de esa publicación antes de filtrar, y se etiqueta como cálculo limitado a esa selección. Sin posición publicada se muestra guion al elegir ese orden. No se deduce cobertura exhaustiva porque el esquema no la declara.
+
+La búsqueda está limitada a 100 caracteres, validada junto con equipo/orden, y normaliza mayúsculas y diacríticos solo para comparar, sin modificar el nombre publicado. El formulario GET comparte URL y funciona con navegación del navegador. Se mantienen los campos deportivos originales; no se calculan medias, asistencias, traspasos ni goles por partido. B05 no modifica esquema ni motor B02. La demostración se amplía de forma determinista con el mismo contrato, preservando A/B y las competiciones existentes.

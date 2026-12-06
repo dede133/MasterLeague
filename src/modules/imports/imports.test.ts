@@ -44,6 +44,13 @@ describe('versioned import contract', () => {
       }).success,
     ).toBe(false);
   });
+  it('accepts a source-configured brand and rejects invalid colors', () => {
+    const file = adaptSyntheticFixtures('demo-a');
+    file.organization.data.branding = { primaryColor: '#8437b1' };
+    expect(importSchema.safeParse(file).success).toBe(true);
+    file.organization.data.branding = { primaryColor: 'purple' };
+    expect(importSchema.safeParse(file).success).toBe(false);
+  });
   it('preserves omission, null and explicit clear as different input intents', () => {
     const file = adaptSyntheticFixtures('demo-a');
     const match = file.records.find((r) => r.type === 'match')!;

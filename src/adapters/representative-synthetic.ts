@@ -321,7 +321,8 @@ export function createRepresentativeDemo() {
         group: null,
         kind: 'scorers',
         throughRoundOrder: 9,
-        publishedAt: '2026-11-30T12:00:00Z',
+        publishedAt:
+          key === 'tercera' ? '2026-11-30T11:00:00Z' : '2026-11-30T12:00:00Z',
       },
       'liga',
     );
@@ -335,7 +336,12 @@ export function createRepresentativeDemo() {
         return goals.map((count, j) => ({
           participant: row.participantId,
           goals: count,
-          displayName: `${['Álex', 'Nico', 'Dani'][j]} ${['Lomas', 'Cerezo', 'Arce', 'Niebla', 'Saucedo', 'Linar', 'Olmeda', 'Abedul', 'Aliseda', 'Vallejo', 'Acebo'][i]}`,
+          displayName:
+            j === 0 && i < 2
+              ? 'Álex Cerezo'
+              : j === 0 && i === 2
+                ? 'Alejandro de la Fuente del Olivar'
+                : `${['Álex', 'Nico', 'Dani'][j]} ${['Lomas', 'Cerezo', 'Arce', 'Niebla', 'Saucedo', 'Linar', 'Olmeda', 'Abedul', 'Aliseda', 'Vallejo', 'Acebo'][i]}`,
           key: `${key}-goleador-${i}-${j}`,
         }));
       })
@@ -351,11 +357,49 @@ export function createRepresentativeDemo() {
           participant: ref(scorer.participant),
           displayName: scorer.displayName,
           sourcePlayerKey: scorer.key,
-          rank,
+          rank: key === 'segunda' && scorer === scorers.at(-1) ? null : rank,
           goals: scorer.goals,
         },
         'liga',
       );
+    }
+    // A later partial publication retains sporting positions from its complete predecessor.
+    // The old snapshot remains intact; missing players are not treated as having zero goals.
+    if (key === 'tercera') {
+      const partialSnapshot = `${key}-seleccion-goles-j9`;
+      add(
+        'ranking',
+        partialSnapshot,
+        {
+          stage: ref(key),
+          group: null,
+          kind: 'scorers',
+          throughRoundOrder: 9,
+          publishedAt: '2026-11-30T12:00:00Z',
+        },
+        'liga',
+      );
+      const included = new Set(
+        standings.rows.slice(0, 6).map((r) => r.participantId),
+      );
+      for (const scorer of scorers.filter(
+        (s) => included.has(s.participant) && !s.key.endsWith('-2'),
+      )) {
+        add(
+          'scorer',
+          `${scorer.key}-seleccion`,
+          {
+            stage: ref(key),
+            snapshot: ref(partialSnapshot),
+            participant: ref(scorer.participant),
+            displayName: scorer.displayName,
+            sourcePlayerKey: scorer.key,
+            rank: scorers.findIndex((s) => s.goals === scorer.goals) + 1,
+            goals: scorer.goals,
+          },
+          'liga',
+        );
+      }
     }
     leagues.push(input);
   }
@@ -488,7 +532,7 @@ export function createRepresentativeDemo() {
       key: 'representative-v1',
       name: 'Demostración propia · calendario y resultados generados',
       adapter: 'representative-synthetic',
-      adapterVersion: '1',
+      adapterVersion: '2',
       uri: 'fixture:src/adapters/representative-synthetic.ts#v1',
       dataKind: 'synthetic',
       permission: 'synthetic',

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T14:22:21.729Z",
+  "generatedAt": "2026-12-04T15:11:02.000Z",
   "title": "Design System: Football League",
   "extensions": {
     "colorMeta": {
@@ -273,7 +273,7 @@
   ],
   "narrative": {
     "northStar": "Portal deportivo compacto",
-    "overview": "Índice de integración del sistema B03.1, extendido en B04 para herramientas. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) es propietario de las decisiones visuales, componentes, accesibilidad y navegación; este archivo expone sus tokens observados. La fuente ejecutable es [globals.css](src/app/globals.css), con marca resuelta por [branding.ts](src/config/branding.ts). La dirección vigente está en la [extensión B04 del portal](.impeccable/surfaces/portal.md#b04--extensión-funcional-autorizada-conservar-b031-aceptado).",
+    "overview": "Índice de integración del sistema B03.1, extendido en B04 y B05 para herramientas. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) es propietario de las decisiones visuales, componentes, accesibilidad y navegación; este archivo expone sus tokens observados. La fuente ejecutable es [globals.css](src/app/globals.css), con marca resuelta por [branding.ts](src/config/branding.ts). La dirección vigente está en la [extensión B05 del portal](.impeccable/surfaces/portal.md#b05--goleadores-y-consolidación-extensión-de-b031b04-aceptados).",
     "keyCharacteristics": [
       "Consulta deportiva densa con contexto explícito.",
       "Superficies neutras y acento configurable.",

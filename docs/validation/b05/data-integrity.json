@@ -1,0 +1,51 @@
+{
+  "organization": "liga-del-parque",
+  "dataKind": "synthetic",
+  "divisions": [
+    {
+      "division": "Primera División",
+      "scope": "302904cd-289d-48b8-a512-e04113f8cae4",
+      "url": "/o/liga-del-parque/2026-27/liga/302904cd-289d-48b8-a512-e04113f8cae4/goleadores",
+      "publications": 1,
+      "publishedRows": 24,
+      "representedTeams": 8,
+      "teams": 8,
+      "unknownPositions": 0,
+      "totalAttributedGoals": 159,
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "sourceKind": "synthetic",
+      "teamTotalsCoherent": true,
+      "positionsPreservedAfterFiltering": true
+    },
+    {
+      "division": "Segunda División",
+      "scope": "df7d745b-2d14-4894-8337-2a49f1ce1f5d",
+      "url": "/o/liga-del-parque/2026-27/liga/df7d745b-2d14-4894-8337-2a49f1ce1f5d/goleadores",
+      "publications": 1,
+      "publishedRows": 33,
+      "representedTeams": 11,
+      "teams": 11,
+      "unknownPositions": 1,
+      "totalAttributedGoals": 191,
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "sourceKind": "synthetic",
+      "teamTotalsCoherent": true,
+      "positionsPreservedAfterFiltering": true
+    },
+    {
+      "division": "Tercera División",
+      "scope": "ee4d8d4f-47f5-408f-b363-fede882c9c6e",
+      "url": "/o/liga-del-parque/2026-27/liga/ee4d8d4f-47f5-408f-b363-fede882c9c6e/goleadores",
+      "publications": 2,
+      "publishedRows": 12,
+      "representedTeams": 6,
+      "teams": 8,
+      "unknownPositions": 0,
+      "totalAttributedGoals": 97,
+      "publishedAt": "2026-11-30T12:00:00.000Z",
+      "sourceKind": "synthetic",
+      "teamTotalsCoherent": true,
+      "positionsPreservedAfterFiltering": true
+    }
+  ]
+}

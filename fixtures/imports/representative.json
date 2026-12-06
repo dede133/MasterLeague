@@ -14,12 +14,12 @@
     "key": "representative-v1",
     "name": "Demostración propia · calendario y resultados generados",
     "adapter": "representative-synthetic",
-    "adapterVersion": "1",
+    "adapterVersion": "3",
     "uri": "fixture:src/adapters/representative-synthetic.ts#v1",
     "dataKind": "synthetic",
     "permission": "synthetic"
   },
-  "observedAt": "2026-11-30T12:00:00Z",
+  "observedAt": "2026-12-05T10:00:00Z",
   "records": [
     {
       "type": "season",
@@ -1856,7 +1856,7 @@
         "stage": { "externalId": "primera" },
         "snapshot": { "externalId": "primera-goles-j9" },
         "participant": { "externalId": "primera-club-7" },
-        "displayName": "Álex Lomas",
+        "displayName": "Álex Cerezo",
         "sourcePlayerKey": "primera-goleador-0-0",
         "rank": 1,
         "goals": 13
@@ -1901,7 +1901,7 @@
         "stage": { "externalId": "primera" },
         "snapshot": { "externalId": "primera-goles-j9" },
         "participant": { "externalId": "primera-club-6" },
-        "displayName": "Álex Arce",
+        "displayName": "Alejandro de la Fuente del Olivar",
         "sourcePlayerKey": "primera-goleador-2-0",
         "rank": 3,
         "goals": 11
@@ -5689,7 +5689,7 @@
         "stage": { "externalId": "segunda" },
         "snapshot": { "externalId": "segunda-goles-j9" },
         "participant": { "externalId": "segunda-club-8" },
-        "displayName": "Álex Lomas",
+        "displayName": "Álex Cerezo",
         "sourcePlayerKey": "segunda-goleador-0-0",
         "rank": 2,
         "goals": 11
@@ -5734,7 +5734,7 @@
         "stage": { "externalId": "segunda" },
         "snapshot": { "externalId": "segunda-goles-j9" },
         "participant": { "externalId": "segunda-club-10" },
-        "displayName": "Álex Arce",
+        "displayName": "Alejandro de la Fuente del Olivar",
         "sourcePlayerKey": "segunda-goleador-2-0",
         "rank": 5,
         "goals": 10
@@ -6156,7 +6156,7 @@
         "participant": { "externalId": "segunda-club-2" },
         "displayName": "Dani Vallejo",
         "sourcePlayerKey": "segunda-goleador-9-2",
-        "rank": 33,
+        "rank": null,
         "goals": 1
       }
     },
@@ -7940,7 +7940,7 @@
         "group": null,
         "kind": "scorers",
         "throughRoundOrder": 9,
-        "publishedAt": "2026-11-30T12:00:00Z"
+        "publishedAt": "2026-11-30T11:00:00Z"
       }
     },
     {
@@ -7967,7 +7967,7 @@
         "stage": { "externalId": "tercera" },
         "snapshot": { "externalId": "tercera-goles-j9" },
         "participant": { "externalId": "tercera-club-2" },
-        "displayName": "Álex Lomas",
+        "displayName": "Álex Cerezo",
         "sourcePlayerKey": "tercera-goleador-0-0",
         "rank": 2,
         "goals": 11
@@ -7982,7 +7982,7 @@
         "stage": { "externalId": "tercera" },
         "snapshot": { "externalId": "tercera-goles-j9" },
         "participant": { "externalId": "tercera-club-3" },
-        "displayName": "Álex Arce",
+        "displayName": "Alejandro de la Fuente del Olivar",
         "sourcePlayerKey": "tercera-goleador-2-0",
         "rank": 3,
         "goals": 10
@@ -8304,6 +8304,199 @@
       }
     },
     {
+      "type": "ranking",
+      "externalId": "tercera-seleccion-goles-j9",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/ranking/tercera-seleccion-goles-j9",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "group": null,
+        "kind": "scorers",
+        "throughRoundOrder": 9,
+        "publishedAt": "2026-11-30T12:00:00Z"
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-1-0-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-1-0-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-4" },
+        "displayName": "Álex Cerezo",
+        "sourcePlayerKey": "tercera-goleador-1-0",
+        "rank": 1,
+        "goals": 12
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-0-0-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-0-0-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-2" },
+        "displayName": "Álex Cerezo",
+        "sourcePlayerKey": "tercera-goleador-0-0",
+        "rank": 2,
+        "goals": 11
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-2-0-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-2-0-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-3" },
+        "displayName": "Alejandro de la Fuente del Olivar",
+        "sourcePlayerKey": "tercera-goleador-2-0",
+        "rank": 3,
+        "goals": 10
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-4-0-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-4-0-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-8" },
+        "displayName": "Álex Saucedo",
+        "sourcePlayerKey": "tercera-goleador-4-0",
+        "rank": 3,
+        "goals": 10
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-3-0-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-3-0-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-1" },
+        "displayName": "Álex Niebla",
+        "sourcePlayerKey": "tercera-goleador-3-0",
+        "rank": 6,
+        "goals": 9
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-1-1-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-1-1-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-4" },
+        "displayName": "Nico Cerezo",
+        "sourcePlayerKey": "tercera-goleador-1-1",
+        "rank": 7,
+        "goals": 8
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-5-0-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-5-0-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-7" },
+        "displayName": "Álex Linar",
+        "sourcePlayerKey": "tercera-goleador-5-0",
+        "rank": 7,
+        "goals": 8
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-0-1-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-0-1-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-2" },
+        "displayName": "Nico Lomas",
+        "sourcePlayerKey": "tercera-goleador-0-1",
+        "rank": 9,
+        "goals": 7
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-2-1-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-2-1-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-3" },
+        "displayName": "Nico Arce",
+        "sourcePlayerKey": "tercera-goleador-2-1",
+        "rank": 11,
+        "goals": 6
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-4-1-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-4-1-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-8" },
+        "displayName": "Nico Saucedo",
+        "sourcePlayerKey": "tercera-goleador-4-1",
+        "rank": 11,
+        "goals": 6
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-3-1-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-3-1-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-1" },
+        "displayName": "Nico Niebla",
+        "sourcePlayerKey": "tercera-goleador-3-1",
+        "rank": 14,
+        "goals": 5
+      }
+    },
+    {
+      "type": "scorer",
+      "externalId": "tercera-goleador-5-1-seleccion",
+      "competition": { "externalId": "liga" },
+      "locator": "v1/scorer/tercera-goleador-5-1-seleccion",
+      "data": {
+        "stage": { "externalId": "tercera" },
+        "snapshot": { "externalId": "tercera-seleccion-goles-j9" },
+        "participant": { "externalId": "tercera-club-7" },
+        "displayName": "Nico Linar",
+        "sourcePlayerKey": "tercera-goleador-5-1",
+        "rank": 14,
+        "goals": 5
+      }
+    },
+    {
       "type": "competition",
       "externalId": "copa",
       "locator": "v1/competition/copa",
@@ -8326,7 +8519,8 @@
         "division": null,
         "name": "Fase de grupos",
         "order": 1,
-        "kind": "groups"
+        "kind": "groups",
+        "qualification": "Los cuatro equipos de cada grupo acceden a cuartos de final en esta demostraci?n. Orden según las reglas configuradas; no se asignan plazas automáticamente."
       }
     },
     {
@@ -8446,12 +8640,12 @@
         "round": { "externalId": "copa-j1" },
         "home": { "externalId": "segunda-club-1" },
         "away": { "externalId": "segunda-club-4" },
-        "scheduledDate": "2026-12-12",
+        "scheduledDate": "2026-11-10",
         "scheduledTime": "18:30:00",
         "timezone": "Europe/Madrid",
         "pitch": { "externalId": "olivar" },
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8465,12 +8659,12 @@
         "round": { "externalId": "copa-j1" },
         "home": { "externalId": "segunda-club-2" },
         "away": { "externalId": "segunda-club-3" },
-        "scheduledDate": "2026-12-12",
+        "scheduledDate": "2026-11-10",
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8495,12 +8689,12 @@
         "round": { "externalId": "copa-j2" },
         "home": { "externalId": "segunda-club-3" },
         "away": { "externalId": "segunda-club-1" },
-        "scheduledDate": "2026-12-19",
+        "scheduledDate": "2026-11-17",
         "scheduledTime": "18:30:00",
         "timezone": "Europe/Madrid",
         "pitch": { "externalId": "olivar" },
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8514,12 +8708,12 @@
         "round": { "externalId": "copa-j2" },
         "home": { "externalId": "segunda-club-2" },
         "away": { "externalId": "segunda-club-4" },
-        "scheduledDate": "2026-12-19",
+        "scheduledDate": "2026-11-17",
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8544,12 +8738,12 @@
         "round": { "externalId": "copa-j3" },
         "home": { "externalId": "segunda-club-1" },
         "away": { "externalId": "segunda-club-2" },
-        "scheduledDate": "2026-12-26",
+        "scheduledDate": "2026-11-24",
         "scheduledTime": "18:30:00",
         "timezone": "Europe/Madrid",
         "pitch": { "externalId": "olivar" },
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8563,12 +8757,12 @@
         "round": { "externalId": "copa-j3" },
         "home": { "externalId": "segunda-club-3" },
         "away": { "externalId": "segunda-club-4" },
-        "scheduledDate": "2026-12-26",
+        "scheduledDate": "2026-11-24",
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8665,12 +8859,12 @@
         "round": { "externalId": "copa-j1" },
         "home": { "externalId": "segunda-club-5" },
         "away": { "externalId": "segunda-club-8" },
-        "scheduledDate": "2026-12-12",
+        "scheduledDate": "2026-11-10",
         "scheduledTime": "18:30:00",
         "timezone": "Europe/Madrid",
         "pitch": { "externalId": "olivar" },
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8684,12 +8878,12 @@
         "round": { "externalId": "copa-j1" },
         "home": { "externalId": "segunda-club-6" },
         "away": { "externalId": "segunda-club-7" },
-        "scheduledDate": "2026-12-12",
+        "scheduledDate": "2026-11-10",
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8703,12 +8897,12 @@
         "round": { "externalId": "copa-j2" },
         "home": { "externalId": "segunda-club-7" },
         "away": { "externalId": "segunda-club-5" },
-        "scheduledDate": "2026-12-19",
+        "scheduledDate": "2026-11-17",
         "scheduledTime": "18:30:00",
         "timezone": "Europe/Madrid",
         "pitch": { "externalId": "olivar" },
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8722,12 +8916,12 @@
         "round": { "externalId": "copa-j2" },
         "home": { "externalId": "segunda-club-6" },
         "away": { "externalId": "segunda-club-8" },
-        "scheduledDate": "2026-12-19",
+        "scheduledDate": "2026-11-17",
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8741,12 +8935,12 @@
         "round": { "externalId": "copa-j3" },
         "home": { "externalId": "segunda-club-5" },
         "away": { "externalId": "segunda-club-6" },
-        "scheduledDate": "2026-12-26",
+        "scheduledDate": "2026-11-24",
         "scheduledTime": "18:30:00",
         "timezone": "Europe/Madrid",
         "pitch": { "externalId": "olivar" },
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8760,12 +8954,12 @@
         "round": { "externalId": "copa-j3" },
         "home": { "externalId": "segunda-club-7" },
         "away": { "externalId": "segunda-club-8" },
-        "scheduledDate": "2026-12-26",
+        "scheduledDate": "2026-11-24",
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
-        "status": "pending",
-        "result": null
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
       }
     },
     {
@@ -8776,7 +8970,7 @@
       "data": {
         "stage": { "externalId": "copa-cruces" },
         "label": "Semifinales",
-        "order": 1
+        "order": 2
       }
     },
     {
@@ -8790,8 +8984,10 @@
         "round": { "externalId": "copa-semifinal" },
         "home": null,
         "away": null,
-        "homeSlot": "1.º Grupo A",
-        "awaySlot": "2.º Grupo B",
+        "tie": { "externalId": "sf-a" },
+        "leg": 1,
+        "homeSlot": "Ganador cuartos A",
+        "awaySlot": "Ganador cuartos B",
         "scheduledDate": null,
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
@@ -8811,14 +9007,711 @@
         "round": { "externalId": "copa-semifinal" },
         "home": null,
         "away": null,
-        "homeSlot": "1.º Grupo B",
-        "awaySlot": "2.º Grupo A",
+        "tie": { "externalId": "sf-b" },
+        "leg": 1,
+        "homeSlot": "Ganador cuartos C",
+        "awaySlot": "Ganador cuartos D",
         "scheduledDate": null,
         "scheduledTime": null,
         "timezone": "Europe/Madrid",
         "pitch": null,
         "status": "pending",
         "result": null
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "copa-cuartos",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/round/copa-cuartos",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "label": "Cuartos de final",
+        "order": 1
+      }
+    },
+    {
+      "type": "round",
+      "externalId": "copa-final",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/round/copa-final",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "label": "Final",
+        "order": 3
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-1",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-1",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-1" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-2",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-2",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-2" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-3",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-3",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-3" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-4",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-4",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-4" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-5",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-5",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-5" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-6",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-6",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-6" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-7",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-7",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-7" },
+        "group": null
+      }
+    },
+    {
+      "type": "participant",
+      "externalId": "ko-8",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/participant/ko-8",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "entry": { "externalId": "segunda-club-8" },
+        "group": null
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "qf-a",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/qf-a",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "label": "Cruce de ida y vuelta",
+        "order": 1,
+        "expectedMatches": 2,
+        "winner": { "externalId": "ko-1" }
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "qf-b",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/qf-b",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "label": "Cruce decidido por penaltis",
+        "order": 2,
+        "expectedMatches": 1,
+        "winner": { "externalId": "ko-3" }
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "qf-c",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/qf-c",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "label": "Cruce aplazado",
+        "order": 3,
+        "expectedMatches": 1
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "qf-d",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/qf-d",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "label": "Cruce pendiente",
+        "order": 4,
+        "expectedMatches": 1
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "sf-a",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/sf-a",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-semifinal" },
+        "label": "Semifinal A",
+        "order": 1,
+        "expectedMatches": 1
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "sf-b",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/sf-b",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-semifinal" },
+        "label": "Semifinal B",
+        "order": 2,
+        "expectedMatches": 1
+      }
+    },
+    {
+      "type": "tie",
+      "externalId": "final",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/tie/final",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-final" },
+        "label": "Final de Copa",
+        "order": 1,
+        "expectedMatches": 1
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "qfa-ida",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/match/qfa-ida",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "home": { "externalId": "ko-1" },
+        "away": { "externalId": "ko-2" },
+        "tie": { "externalId": "qf-a" },
+        "leg": 1,
+        "scheduledDate": "2026-12-03",
+        "scheduledTime": "19:30",
+        "timezone": "Europe/Madrid",
+        "pitch": { "externalId": "olivar" },
+        "status": "finished",
+        "result": { "homeGoals": 2, "awayGoals": 1 }
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "qfa-vuelta",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/match/qfa-vuelta",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "home": { "externalId": "ko-2" },
+        "away": { "externalId": "ko-1" },
+        "tie": { "externalId": "qf-a" },
+        "leg": 2,
+        "scheduledDate": "2026-12-04",
+        "scheduledTime": "19:30",
+        "timezone": "Europe/Madrid",
+        "pitch": { "externalId": "olivar" },
+        "status": "finished",
+        "result": { "homeGoals": 0, "awayGoals": 0 }
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "qfb",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/match/qfb",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "home": { "externalId": "ko-3" },
+        "away": { "externalId": "ko-4" },
+        "tie": { "externalId": "qf-b" },
+        "leg": 1,
+        "homePenalties": 4,
+        "awayPenalties": 3,
+        "scheduledDate": "2026-12-03",
+        "scheduledTime": "19:30",
+        "timezone": "Europe/Madrid",
+        "pitch": { "externalId": "olivar" },
+        "status": "finished",
+        "result": { "homeGoals": 1, "awayGoals": 1 }
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "qfc",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/match/qfc",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "home": { "externalId": "ko-5" },
+        "away": { "externalId": "ko-6" },
+        "tie": { "externalId": "qf-c" },
+        "leg": 1,
+        "scheduledDate": "2026-12-03",
+        "scheduledTime": "19:30",
+        "timezone": "Europe/Madrid",
+        "pitch": { "externalId": "olivar" },
+        "status": "postponed",
+        "result": null
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "qfd",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/match/qfd",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-cuartos" },
+        "home": { "externalId": "ko-7" },
+        "away": { "externalId": "ko-8" },
+        "tie": { "externalId": "qf-d" },
+        "leg": 1,
+        "scheduledDate": "2026-12-03",
+        "scheduledTime": "19:30",
+        "timezone": "Europe/Madrid",
+        "pitch": { "externalId": "olivar" },
+        "status": "pending",
+        "result": null
+      }
+    },
+    {
+      "type": "match",
+      "externalId": "copa-final",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/match/copa-final",
+      "data": {
+        "stage": { "externalId": "copa-cruces" },
+        "round": { "externalId": "copa-final" },
+        "tie": { "externalId": "final" },
+        "leg": 1,
+        "homeSlot": "Ganador semifinal A",
+        "awaySlot": "Ganador semifinal B",
+        "timezone": "Europe/Madrid",
+        "status": "pending"
+      }
+    },
+    {
+      "type": "document",
+      "externalId": "competicion",
+      "locator": "b06/document/competicion",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Reglamento de competición · ejemplo propio",
+        "category": "competition",
+        "description": "Documento HTML original para probar la consulta. Sin validez oficial.",
+        "version": "1 · sintética",
+        "href": "/examples/competicion.html"
+      }
+    },
+    {
+      "type": "document",
+      "externalId": "disciplina",
+      "locator": "b06/document/disciplina",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Reglamento disciplinario · ejemplo propio",
+        "category": "disciplinary",
+        "description": "Documento HTML original para probar la consulta. Sin validez oficial.",
+        "version": "1 · sintética",
+        "href": "/examples/disciplina.html"
+      }
+    },
+    {
+      "type": "document",
+      "externalId": "copa",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/document/copa",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Normativa específica de Copa · ejemplo propio",
+        "category": "specific",
+        "description": "Documento HTML original para probar la consulta. Sin validez oficial.",
+        "version": "1 · sintética",
+        "href": "/examples/copa.html"
+      }
+    },
+    {
+      "type": "document",
+      "externalId": "resolucion",
+      "locator": "b06/document/resolucion",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Resolución de ejemplo del comité",
+        "category": "information",
+        "description": "Documento HTML original para probar la consulta. Sin validez oficial.",
+        "version": "1 · sintética",
+        "href": "/examples/resolucion.html"
+      }
+    },
+    {
+      "type": "bulletin",
+      "externalId": "general",
+      "locator": "b06/bulletin/general",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Comité de la demostración",
+        "kind": "general",
+        "body": "Información ficticia del comité. Las publicaciones de este portal de prueba no tienen efectos deportivos."
+      }
+    },
+    {
+      "type": "bulletin",
+      "externalId": "comunicado",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/bulletin/comunicado",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Comunicado de calendario de Copa",
+        "kind": "announcement",
+        "body": "Ejemplo propio: los horarios no publicados continúan pendientes.",
+        "document": { "externalId": "copa" }
+      }
+    },
+    {
+      "type": "bulletin",
+      "externalId": "resolucion",
+      "locator": "b06/bulletin/resolucion",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "title": "Resolución sintética 01",
+        "kind": "resolution",
+        "body": "Amonestación de ejemplo. No conlleva ajuste de puntos.",
+        "document": { "externalId": "resolucion" }
+      }
+    },
+    {
+      "type": "sanction",
+      "externalId": "aviso-copa",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/sanction/aviso-copa",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "round": { "externalId": "copa-j1" },
+        "team": { "externalId": "segunda-club-1" },
+        "kind": "Amonestación de ejemplo",
+        "description": "Advertencia ficticia por retraso. Sin deducción de puntos.",
+        "status": "Publicada",
+        "document": { "externalId": "resolucion" }
+      }
+    },
+    {
+      "type": "sanction",
+      "externalId": "aviso-liga",
+      "competition": { "externalId": "liga" },
+      "locator": "b06/sanction/aviso-liga",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "team": { "externalId": "segunda-club-2" },
+        "playerName": "Alex Ficticio",
+        "kind": "Suspensión de ejemplo",
+        "description": "Escenario sintético de suspensión individual. Sin ajuste de clasificación.",
+        "status": "Cumplida",
+        "document": { "externalId": "resolucion" }
+      }
+    },
+    {
+      "type": "sanction",
+      "externalId": "aviso-general",
+      "locator": "b06/sanction/aviso-general",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "kind": "Aviso general de ejemplo",
+        "description": "Registro sin equipo, jugador, jornada ni estado publicados."
+      }
+    },
+    {
+      "type": "recognition",
+      "externalId": "mvp",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/recognition/mvp",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "rankingName": "Reconocimiento MVP · sintético",
+        "playerName": "Aina Ejemplo",
+        "team": { "externalId": "segunda-club-1" }
+      }
+    },
+    {
+      "type": "recognition",
+      "externalId": "porteros",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/recognition/porteros",
+      "data": {
+        "season": { "externalId": "2026-27" },
+        "publishedAt": "2026-12-02T12:00:00Z",
+        "rankingName": "Porteros destacados · publicación sintética",
+        "playerName": "Nil Ficticio",
+        "team": { "externalId": "segunda-club-3" },
+        "rank": 1,
+        "value": "2",
+        "unit": "reconocimientos publicados"
+      }
+    },
+    {
+      "type": "organizationInfo",
+      "externalId": "contacto",
+      "locator": "b06/organizationInfo/contacto",
+      "data": {
+        "description": "Organización ficticia para demostrar competiciones amateur.",
+        "contact": "Oficina de demostración (ficticia)",
+        "email": "contacto@liga-del-parque.example",
+        "phone": "+00 000 000 000",
+        "address": "Dirección ficticia: Paseo del Ejemplo, s/n",
+        "website": "https://liga-del-parque.example",
+        "hours": "Horario ficticio: lunes, 18:00–20:00",
+        "links": [
+          {
+            "label": "Información de ejemplo",
+            "href": "/examples/informacion.html"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ranking",
+      "externalId": "copa-tabla-A",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/ranking/copa-tabla-A",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "group": { "externalId": "copa-A" },
+        "kind": "standings",
+        "throughRoundOrder": 3,
+        "publishedAt": "2026-12-02T12:00:00Z"
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-A-segunda-club-1",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-A-segunda-club-1",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-A" },
+        "participant": { "externalId": "segunda-club-1" },
+        "rank": 1,
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "goalDifference": 1,
+        "points": 6
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-A-segunda-club-2",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-A-segunda-club-2",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-A" },
+        "participant": { "externalId": "segunda-club-2" },
+        "rank": 1,
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "goalDifference": 1,
+        "points": 6
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-A-segunda-club-3",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-A-segunda-club-3",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-A" },
+        "participant": { "externalId": "segunda-club-3" },
+        "rank": 1,
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "goalDifference": 1,
+        "points": 6
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-A-segunda-club-4",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-A-segunda-club-4",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-A" },
+        "participant": { "externalId": "segunda-club-4" },
+        "rank": 4,
+        "played": 3,
+        "won": 0,
+        "drawn": 0,
+        "lost": 3,
+        "goalsFor": 3,
+        "goalsAgainst": 6,
+        "goalDifference": -3,
+        "points": 0
+      }
+    },
+    {
+      "type": "ranking",
+      "externalId": "copa-tabla-B",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/ranking/copa-tabla-B",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "group": { "externalId": "copa-B" },
+        "kind": "standings",
+        "throughRoundOrder": 3,
+        "publishedAt": "2026-12-02T12:00:00Z"
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-B-segunda-club-5",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-B-segunda-club-5",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-B" },
+        "participant": { "externalId": "segunda-club-5" },
+        "rank": 1,
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "goalDifference": 1,
+        "points": 6
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-B-segunda-club-6",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-B-segunda-club-6",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-B" },
+        "participant": { "externalId": "segunda-club-6" },
+        "rank": 1,
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "goalDifference": 1,
+        "points": 6
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-B-segunda-club-7",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-B-segunda-club-7",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-B" },
+        "participant": { "externalId": "segunda-club-7" },
+        "rank": 1,
+        "played": 3,
+        "won": 2,
+        "drawn": 0,
+        "lost": 1,
+        "goalsFor": 5,
+        "goalsAgainst": 4,
+        "goalDifference": 1,
+        "points": 6
+      }
+    },
+    {
+      "type": "standing",
+      "externalId": "copa-B-segunda-club-8",
+      "competition": { "externalId": "copa" },
+      "locator": "b06/standing/copa-B-segunda-club-8",
+      "data": {
+        "stage": { "externalId": "copa-grupos" },
+        "snapshot": { "externalId": "copa-tabla-B" },
+        "participant": { "externalId": "segunda-club-8" },
+        "rank": 4,
+        "played": 3,
+        "won": 0,
+        "drawn": 0,
+        "lost": 3,
+        "goalsFor": 3,
+        "goalsAgainst": 6,
+        "goalDifference": -3,
+        "points": 0
       }
     }
   ],

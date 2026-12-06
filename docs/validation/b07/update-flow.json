@@ -1,0 +1,77 @@
+{
+  "dataKind": "synthetic",
+  "checkedAt": "2026-12-05T21:06:46.419Z",
+  "preservedOrganizations": 3,
+  "preservedSnapshotBefore": "2e7f1d7bd9990e459b7dbc385f3738b78f1dd580e6c60fe4ed7aab9af64fb76c",
+  "preservedSnapshotAfter": "2e7f1d7bd9990e459b7dbc385f3738b78f1dd580e6c60fe4ed7aab9af64fb76c",
+  "observations": [
+    {
+      "test": "fourth-organization-and-idempotent-update",
+      "created": 50,
+      "updated": 1,
+      "repeat": "unchanged",
+      "isolated": true
+    },
+    {
+      "test": "three-publications-and-exact-repeat",
+      "publications": [
+        {
+          "status": "applied",
+          "created": 24,
+          "updated": 0,
+          "unchanged": 0,
+          "runId": "3984b0fb-e09b-460d-b14a-6537418da917"
+        },
+        {
+          "status": "applied",
+          "created": 13,
+          "updated": 2,
+          "unchanged": 22,
+          "runId": "cbde63ab-ddc4-4209-9546-1ae9e7e93b23"
+        },
+        {
+          "status": "applied",
+          "created": 0,
+          "updated": 9,
+          "unchanged": 28,
+          "runId": "7a1c5caa-508a-4843-92ea-7b7fab25379b"
+        }
+      ],
+      "stableMatchId": "26fec8b3-0327-44d0-a42f-2bd5264a49e2",
+      "finalScore": 1,
+      "extractionRuns": 10,
+      "repeat": {
+        "status": "unchanged",
+        "created": 0,
+        "updated": 0,
+        "hash": "70de4ed03b224f4f59f59a1270bb360582b1bef789983756d5cf9ffcd5861f7a"
+      },
+      "snapshotBefore": "d4de46091ba38f362fc163befd6e2f0d50575e3162fbecb0fdfc3a347e767bb5",
+      "snapshotAfter": "d4de46091ba38f362fc163befd6e2f0d50575e3162fbecb0fdfc3a347e767bb5"
+    },
+    {
+      "test": "ambiguous-data-and-resource-failure",
+      "blockedUntilExplicitCellCorrection": true,
+      "lastAppliedMatchesRetained": true
+    },
+    {
+      "test": "compensating-recovery",
+      "revertedRun": "4594530c-6946-4021-b996-92f6a0a95e31",
+      "compensationRun": "c24055c4-a534-4c0f-871e-b7d5f112a1a3",
+      "preservedMatchCount": 4,
+      "scoreAfterRecovery": 2
+    },
+    {
+      "test": "real-local-ocr-and-authored-review",
+      "rows": 4,
+      "unreviewedPromotionBlocked": true,
+      "correctedFromAuthoredGroundTruth": true,
+      "isRealWorldHumanAccuracyStudy": false
+    },
+    {
+      "test": "cli-preview-apply-repeat-inspect",
+      "status": "passed",
+      "runId": "e51f014c-b7ae-43a1-8de5-711e61531289"
+    }
+  ]
+}

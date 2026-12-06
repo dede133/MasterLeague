@@ -2,11 +2,22 @@ import { z } from 'zod';
 
 const id = z.string().min(1);
 export const dataKindSchema = z.enum(['official', 'synthetic']);
-export const pointsSchema = z.strictObject({
-  win: z.number().int(),
-  draw: z.number().int(),
-  loss: z.number().int(),
-});
+export const pointsSchema = z
+  .strictObject({
+    win: z.number().int().nullable(),
+    draw: z.number().int().nullable(),
+    loss: z.number().int().nullable(),
+  })
+  .superRefine((points, ctx) => {
+    const known = [points.win, points.draw, points.loss].filter(
+      (value) => value !== null,
+    ).length;
+    if (known !== 0 && known !== 3)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Scoring rules must be fully known or entirely unknown',
+      });
+  });
 export const tieBreakerSchema = z.enum([
   'goalDifference',
   'goalsFor',
@@ -42,6 +53,8 @@ export const matchSchema = scopeSchema
   .extend({
     id,
     roundId: id,
+    tieId: id.nullable().optional(),
+    leg: z.number().int().positive().nullable().optional(),
     homeParticipantId: id.nullable(),
     awayParticipantId: id.nullable(),
     status: matchStatusSchema,
@@ -49,6 +62,11 @@ export const matchSchema = scopeSchema
     awayGoals: z.number().int().nonnegative().nullable(),
   })
   .superRefine((m, ctx) => {
+    if ((m.tieId == null) !== (m.leg == null))
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Tie and leg must be provided together',
+      });
     if (m.status === 'finished') {
       if (
         m.homeGoals === null ||

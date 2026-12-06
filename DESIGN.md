@@ -76,7 +76,7 @@ components:
 
 **Creative North Star: "Portal deportivo compacto"**
 
-Índice de integración del sistema B03.1, extendido en B04 para herramientas. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) es propietario de las decisiones visuales, componentes, accesibilidad y navegación; este archivo expone sus tokens observados. La fuente ejecutable es [globals.css](src/app/globals.css), con marca resuelta por [branding.ts](src/config/branding.ts). La dirección vigente está en la [extensión B04 del portal](.impeccable/surfaces/portal.md#b04--extensión-funcional-autorizada-conservar-b031-aceptado).
+Índice de integración del sistema B03.1, extendido en B04 y B05 para herramientas. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) es propietario de las decisiones visuales, componentes, accesibilidad y navegación; este archivo expone sus tokens observados. La fuente ejecutable es [globals.css](src/app/globals.css), con marca resuelta por [branding.ts](src/config/branding.ts). La dirección vigente está en la [extensión B05 del portal](.impeccable/surfaces/portal.md#b05--goleadores-y-consolidación-extensión-de-b031b04-aceptados).
 
 **Key Characteristics:**
 
@@ -109,6 +109,8 @@ Controles y paneles usan los radios de frontmatter y bordes de 1 px. Los escudos
 Cabecera blanca con organización en disclosure y temporada discreta. Navegación de divisiones desde los datos; partidos agrupados por jornada y fecha, con equipos y cifras en las mismas filas. Tabla resumida de hasta 12 filas, con avisos visibles cuando el ámbito publicado contiene inconsistencias o partidos sin finalizar; procedencia y detalle permanecen desplegables. Véase [componentes y densidad deportiva](docs/DESIGN_SYSTEM.md#componentes-y-densidad-deportiva).
 
 B04 conserva esas filas y añade selectores nativos etiquetados de equipo/jornada, anterior/siguiente y temporada completa agrupada en disclosures. Hora/estado y campo son secundarios; los descansos quedan fuera de partidos y los desconocidos tienen texto explícito. La tabla completa distingue Publicada/Calculada, conserva todos los equipos y sus diez columnas, y presenta comparación, reglas y procedencia bajo demanda. A 1100 px o menos, el scroll queda dentro de una región enfocable: posición, equipo, PJ y puntos permanecen visibles. La temporada en cabecera abre su selector bajo demanda. Véase [extensión funcional B04](docs/DESIGN_SYSTEM.md#extensión-funcional-b04).
+
+B05 extiende la misma tabla deportiva a posición, jugador, equipo y goles; a 700 px o menos el equipo con escudo queda bajo el nombre completo. Equipo y búsqueda etiquetada mediante GET conservan el estado en URL. Las posiciones publicadas se distinguen del cálculo por goles entre las filas disponibles; los filtros mantienen los puestos, los empates y los homónimos conservan sus filas y la cobertura parcial se explica visiblemente. Fuente y alcance permanecen accesibles bajo demanda. El resumen muestra hasta tres filas bajo la clasificación solo si hay datos. Las pestañas revelan horizontalmente el enlace activo al entrar o cambiar anchura sin desplazar el documento. Se reutilizan tokens, escudos, controles y numerales, sin fotos de jugadores ni recursos raster nuevos. Véase [extensión funcional B05](docs/DESIGN_SYSTEM.md#extensión-funcional-b05).
 
 La extensión [.impeccable/design.json](.impeccable/design.json) conserva muestras aisladas para la herramienta y rampas generadas de previsualización, ajenas a los tokens del producto.
 

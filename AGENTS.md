@@ -4,7 +4,7 @@
 
 Proyecto de plataforma reutilizable para fútbol amateur. Estadi Atletisme es una organización y un adaptador de datos, no el dominio del producto. Consultar [README](README.md), [requisitos](docs/REQUIREMENTS.md) y [tareas](docs/TASKS.md) antes de trabajar.
 
-El usuario aceptó B00, B01, B02 y B03.1 tras revisar B03, y autorizó B04: calendario, resultados y clasificación completos conservando la dirección visual aceptada. Conservar dominio, persistencia, importador, A/B y sus pruebas; Liga del Parque es la referencia visual principal. Detenerse al terminar B04 para revisión; no comenzar B05 ni bloques posteriores sin aceptación y nueva autorización. La autorización de reutilización, extracción real y validación deportiva de Estadi sigue pendiente. No hacer commits, pushes, publicaciones o despliegues sin autorización.
+B00–B07 aceptados funcionalmente por el usuario. B08 y B08.1 autorizados y completados para revisión. B08.2 autorizado para preparar una demo local privada con hechos deportivos de Estadi Atletisme, sin cambios de producto. B08.1 solo sustenta la muestra puntual de una jornada y no se extiende automáticamente al conjunto de la temporada. Revisar condiciones y robots; acceso público no equivale a licencia. No extraer/reutilizar partes sustanciales ni recomponer la base mediante extracciones repetidas sin autorización escrita del titular pertinente o un archivo suministrado con permiso suficiente. No perjudicar la explotación normal ni copiar diseño, código, imágenes/documentos protegidos o datos personales. Si el alcance excede la base documentada, conservar la demo local ya validada y especificar qué autorización/exportación se necesita; no continuar la adquisición amplia. Mantener dominio/adaptadores separados, importador B02 y revisión humana; no calcular reglas desconocidas. Conservar A/B y sus pruebas. Sin rediseño ni funcionalidades nuevas. No iniciar B09. Sin commits, pushes, publicaciones ni despliegues.
 
 ## Criterios de trabajo
 
@@ -18,7 +18,7 @@ El usuario aceptó B00, B01, B02 y B03.1 tras revisar B03, y autorizó B04: cale
 ## Fuentes y calidad
 
 - Revisar condiciones y robots antes de acceder a fuentes. Respetar exclusiones y controles de acceso. No enumerar endpoints, descargar masivamente ni usar API privadas.
-- La fuente inicial restringe la reutilización: ver [fuentes](docs/DATA_SOURCES.md). Hasta contar con autorización suficiente, trabajar con metadatos de investigación y ejemplos propios claramente sintéticos; no copiar imágenes, documentos ni datos deportivos reales al proyecto.
+- La fuente inicial no ofrece una licencia general: ver [fuentes](docs/DATA_SOURCES.md). Para la muestra delimitada B08.1, el usuario autoriza una evaluación de extracción no sustancial de hechos objetivos bajo el art. 134, sujeta a acceso legítimo, no perjuicio, consulta ordinaria y revisión. No copiar imágenes, documentos, código, diseño o datos personales; no extender esta base a extracción repetida/sistemática ni a otras categorías.
 - Identificar por separado datos oficiales, cálculos y datos sintéticos, incluyendo cálculos sobre muestras sintéticas. Mantener URL, fecha de consulta y localizador de cada dato cuando esté permitido.
 - Conservar valores originales, alias explícitos y discrepancias. No fusionar equipos por parecido ni reemplazar una clasificación oficial por un cálculo sin explicación.
 - Ausencia no equivale a cero, descanso, aplazamiento ni eliminación. No inventar temporada, fecha, resultado o regla de desempate.

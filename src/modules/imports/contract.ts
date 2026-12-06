@@ -42,12 +42,18 @@ export const entityTypes = [
   'entry',
   'participant',
   'round',
+  'tie',
   'match',
   'bye',
   'adjustment',
   'ranking',
   'standing',
   'scorer',
+  'document',
+  'bulletin',
+  'sanction',
+  'recognition',
+  'organizationInfo',
 ] as const;
 export type EntityType = (typeof entityTypes)[number];
 
@@ -77,6 +83,27 @@ function record<T extends EntityType, S extends z.ZodRawShape>(
     data: z.strictObject(shape).partial(),
   });
 }
+export const publicLinkSchema = z
+  .string()
+  .max(2000)
+  .refine((value) => {
+    if (
+      /^\/(?:examples|documents)\/[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*$/i.test(
+        value,
+      )
+    )
+      return true;
+    try {
+      return ['http:', 'https:'].includes(new URL(value).protocol);
+    } catch {
+      return false;
+    }
+  }, 'Expected a public HTTP(S) URL or authorized /examples/ or /documents/ file');
+const publication = {
+  season: nullable(referenceSchema),
+  publishedAt: nullable(z.iso.datetime({ offset: true })),
+};
+const longText = z.string().trim().min(1).max(10000);
 const recordSchema = z
   .discriminatedUnion('type', [
     record('season', {
@@ -89,9 +116,9 @@ const recordSchema = z
       season: referenceSchema,
       slug: key,
       name: text,
-      winPoints: int,
-      drawPoints: int,
-      lossPoints: int,
+      winPoints: nullable(int),
+      drawPoints: nullable(int),
+      lossPoints: nullable(int),
       tieBreakers: nullable(rulesSchema.shape.tieBreakers.unwrap()),
     }),
     record('division', { slug: key, name: text, order: int }),
@@ -100,6 +127,7 @@ const recordSchema = z
       name: text,
       order: int,
       kind: z.enum(['round_robin', 'groups', 'knockout']),
+      qualification: nullable(longText),
     }),
     record('group', { stage: referenceSchema, name: text, order: int }),
     z.strictObject({
@@ -117,12 +145,24 @@ const recordSchema = z
       group: nullable(referenceSchema),
     }),
     record('round', { stage: referenceSchema, label: text, order }),
+    record('tie', {
+      stage: referenceSchema,
+      round: referenceSchema,
+      label: text,
+      order,
+      expectedMatches: order,
+      winner: nullable(referenceSchema),
+    }),
     record('match', {
       stage: referenceSchema,
       group: nullable(referenceSchema),
       round: referenceSchema,
       home: nullable(referenceSchema),
       away: nullable(referenceSchema),
+      tie: nullable(referenceSchema),
+      leg: nullable(order),
+      homePenalties: nullable(count),
+      awayPenalties: nullable(count),
       homeSlot: nullable(text),
       awaySlot: nullable(text),
       scheduledDate: nullable(date),
@@ -176,6 +216,60 @@ const recordSchema = z
       rank: nullable(order),
       goals: count,
     }),
+    record('document', {
+      ...publication,
+      title: text,
+      category: z.enum([
+        'competition',
+        'disciplinary',
+        'specific',
+        'information',
+      ]),
+      description: nullable(longText),
+      version: nullable(text),
+      href: publicLinkSchema,
+    }),
+    record('bulletin', {
+      ...publication,
+      title: text,
+      kind: z.enum(['general', 'announcement', 'resolution']),
+      body: longText,
+      document: nullable(referenceSchema),
+      href: nullable(publicLinkSchema),
+    }),
+    record('sanction', {
+      ...publication,
+      round: nullable(referenceSchema),
+      team: nullable(referenceSchema),
+      playerName: nullable(text),
+      kind: text,
+      description: longText,
+      status: nullable(text),
+      document: nullable(referenceSchema),
+    }),
+    record('recognition', {
+      ...publication,
+      rankingName: text,
+      playerName: text,
+      team: nullable(referenceSchema),
+      rank: nullable(order),
+      value: nullable(text),
+      unit: nullable(text),
+    }),
+    record('organizationInfo', {
+      description: nullable(longText),
+      contact: nullable(text),
+      email: nullable(z.email()),
+      phone: nullable(text),
+      address: nullable(text),
+      website: nullable(publicLinkSchema),
+      hours: nullable(text),
+      links: nullable(
+        z
+          .array(z.strictObject({ label: text, href: publicLinkSchema }))
+          .max(30),
+      ),
+    }),
   ])
   .superRefine((r, ctx) => {
     if (!r.externalId && !r.targetId && !(r.type === 'team' && r.lookupName))
@@ -198,7 +292,10 @@ export const importSchema = z.strictObject({
         dataKind: dataKindSchema,
         branding: nullable(
           z.strictObject({
-            primaryColor: text.optional(),
+            primaryColor: z
+              .string()
+              .regex(/^#[0-9a-f]{6}$/i)
+              .optional(),
             logoUrl: z.url().optional(),
           }),
         ),

@@ -139,6 +139,14 @@ export function MatchList({
                       </span>
                     )}
                   </div>
+                  {m.leg && <p className="match-extra">Encuentro {m.leg}</p>}
+                  {m.homePenalties !== null &&
+                    m.homePenalties !== undefined && (
+                      <p className="match-extra">
+                        Penaltis: {home} {m.homePenalties} – {away}{' '}
+                        {m.awayPenalties}
+                      </p>
+                    )}
                 </li>
               );
             })}

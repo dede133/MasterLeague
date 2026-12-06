@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-05",
+  "platform": "win32",
+  "node": "22.16.0",
+  "typecheck": { "command": "npm run typecheck", "exitCode": 0 },
+  "lint": { "command": "npm run lint", "exitCode": 0, "warnings": 0 },
+  "format": { "command": "npm run format:check", "exitCode": 0 },
+  "build": { "command": "npm run build", "exitCode": 0 },
+  "unit": {
+    "command": "npm run test",
+    "passed": 85,
+    "failed": 0,
+    "extractionIncluded": 16
+  },
+  "postgresql": {
+    "command": "npm run test:db",
+    "passed": 73,
+    "failed": 0,
+    "updateIncluded": 8,
+    "temporaryDatabase": true
+  },
+  "playwright": {
+    "command": "npm run test:e2e:production",
+    "passed": 38,
+    "failed": 1,
+    "note": "B07 full suite before B08 additions; the B08 report records corrected isolated B07/B08 tests.",
+    "temporaryDatabase": true
+  },
+  "screenshotRegeneration": {
+    "command": "npm run test:e2e:production -- tests/e2e/b07.spec.ts",
+    "passed": 1,
+    "failed": 0,
+    "waitsForVisibleContent": true,
+    "openedForInspection": [390, 1440]
+  },
+  "externalSportingRequests": 0,
+  "realSportingAccuracyVerified": false,
+  "scope": "Final observed command results; synthetic local fixtures and PostgreSQL. Legal/robots metadata review is separate from automated tests."
+}

@@ -1,0 +1,221 @@
+{
+  "calendar": [
+    {
+      "id": "m1",
+      "round": "1",
+      "home": "Atletico Alameda",
+      "away": "Unión del Mirador",
+      "date": "10/12/2026",
+      "time": "18:00",
+      "pitch": "Principal",
+      "status": "pending"
+    },
+    {
+      "id": "m2",
+      "round": "1",
+      "home": "Asociación Deportiva del Puente Largo",
+      "away": "Peña del Olivo",
+      "date": "10/12/2026",
+      "time": "19:00",
+      "pitch": "Principal",
+      "status": "pending"
+    },
+    {
+      "id": "m3",
+      "round": "2",
+      "home": "Unión del Mirador",
+      "away": "Asociación Deportiva del Puente Largo",
+      "date": "17/12/2026",
+      "time": "",
+      "pitch": "",
+      "status": "pending"
+    },
+    {
+      "id": "m4",
+      "round": "2",
+      "home": "Peña del Olivo",
+      "away": "Atlético de la Alameda",
+      "date": "17/12/2026",
+      "time": "20:00",
+      "pitch": "Principal",
+      "status": "pending"
+    }
+  ],
+  "results": [
+    {
+      "id": "m1",
+      "round": "1",
+      "home": "Atlético de la Alameda",
+      "away": "Union Mirador",
+      "homeGoals": "2",
+      "awayGoals": "1",
+      "status": "finished"
+    },
+    {
+      "id": "m2",
+      "round": "1",
+      "home": "AD Puente",
+      "away": "Peña del Olivo",
+      "homeGoals": "~",
+      "awayGoals": "~",
+      "status": "postponed"
+    }
+  ],
+  "standings": [
+    {
+      "id": "tabla-alameda",
+      "rank": "1",
+      "team": "Atlético de la Alameda",
+      "played": "1",
+      "won": "1",
+      "drawn": "0",
+      "lost": "0",
+      "goalsFor": "2",
+      "goalsAgainst": "1",
+      "goalDifference": "1",
+      "points": "3"
+    },
+    {
+      "id": "tabla-mirador",
+      "rank": "2",
+      "team": "Unión del Mirador",
+      "played": "1",
+      "won": "0",
+      "drawn": "0",
+      "lost": "1",
+      "goalsFor": "1",
+      "goalsAgainst": "2",
+      "goalDifference": "-1",
+      "points": "0"
+    },
+    {
+      "id": "tabla-puente",
+      "rank": "3",
+      "team": "Asociación Deportiva del Puente Largo",
+      "played": "0",
+      "won": "0",
+      "drawn": "0",
+      "lost": "0",
+      "goalsFor": "0",
+      "goalsAgainst": "0",
+      "goalDifference": "0",
+      "points": "0"
+    },
+    {
+      "id": "tabla-olivo",
+      "rank": "4",
+      "team": "Peña del Olivo",
+      "played": "0",
+      "won": "0",
+      "drawn": "0",
+      "lost": "0",
+      "goalsFor": "0",
+      "goalsAgainst": "0",
+      "goalDifference": "0",
+      "points": "0"
+    }
+  ],
+  "scorers": [
+    {
+      "id": "goleador-1",
+      "rank": "1",
+      "player": "Aina Ejemplo",
+      "team": "Atlético de la Alameda",
+      "goals": "2"
+    },
+    {
+      "id": "goleador-2",
+      "rank": "2",
+      "player": "Vera Ficticia",
+      "team": "Unión del Mirador",
+      "goals": "1"
+    }
+  ],
+  "publications": [
+    {
+      "type": "document",
+      "externalId": "reglamento",
+      "locator": "export/document",
+      "data": {
+        "season": {
+          "externalId": "temporada"
+        },
+        "publishedAt": "2026-12-11T12:00:00Z",
+        "title": "Normativa sintética de extracción",
+        "category": "disciplinary",
+        "href": "/examples/disciplina.html",
+        "version": "1"
+      }
+    },
+    {
+      "type": "bulletin",
+      "externalId": "comunicado",
+      "locator": "export/committee",
+      "data": {
+        "season": {
+          "externalId": "temporada"
+        },
+        "publishedAt": "2026-12-11T12:00:00Z",
+        "title": "Comunicado del ensayo",
+        "kind": "announcement",
+        "body": "Información completamente ficticia. Sin efectos deportivos.",
+        "document": {
+          "externalId": "reglamento"
+        }
+      }
+    },
+    {
+      "type": "sanction",
+      "externalId": "aviso",
+      "competition": {
+        "externalId": "torneo"
+      },
+      "locator": "export/sanction",
+      "data": {
+        "season": {
+          "externalId": "temporada"
+        },
+        "publishedAt": "2026-12-11T12:00:00Z",
+        "team": {
+          "externalId": "alameda"
+        },
+        "round": {
+          "externalId": "j1"
+        },
+        "kind": "Advertencia sintética",
+        "description": "Ejemplo propio; sin ajustes de puntos.",
+        "document": {
+          "externalId": "reglamento"
+        }
+      }
+    },
+    {
+      "type": "recognition",
+      "externalId": "reconocimiento",
+      "competition": {
+        "externalId": "torneo"
+      },
+      "locator": "export/recognition",
+      "data": {
+        "season": {
+          "externalId": "temporada"
+        },
+        "publishedAt": "2026-12-11T12:00:00Z",
+        "rankingName": "Reconocimiento publicado · ensayo",
+        "playerName": "Vera Ficticia",
+        "team": {
+          "externalId": "mirador"
+        }
+      }
+    },
+    {
+      "type": "organizationInfo",
+      "externalId": "contacto",
+      "locator": "export/contact",
+      "data": {
+        "description": "Organización aislada para validar actualizaciones B07.",
+        "email": "ensayo@futbol.example"
+      }
+    }
+  ]
+}
